@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+/*
+  Site tasarımı yalnızca açık tema için yapıldı. Önceden burada bulunan
+  "prefers-color-scheme: dark" bloğu, cihaz koyu moddayken metin rengini
+  açık griye (#ededed) çeviriyordu; beyaz kutulardaki girdiler bu yüzden
+  okunmuyordu. Renkler artık layout.tsx'teki tasarım renkleriyle aynı.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f5f0;
+  --foreground: #1c2520;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -12,15 +19,23 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  /* Girilen metin her zaman koyu ve okunur, ipucu metni ondan belirgin şekilde açık. */
+  input,
+  textarea,
+  select {
+    color: var(--foreground);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7280;
+    opacity: 1;
+  }
 }
