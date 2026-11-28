@@ -1,0 +1,458 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import {
+  durumBilgisi,
+  ILAN_DURUM_ETIKET,
+  ilanTuruBilgisi,
+  kategoriEtiketi,
+  TALEP_ETIKET,
+  YER_TUTUCU_GORSEL,
+  zamanOnce,
+} from "@/lib/ilan";
+import TalepFormu from "@/components/TalepFormu";
+import MesajKutusu from "@/components/MesajKutusu";
+import TeslimatFormu from "@/components/TeslimatFormu";
+import IlanKarti, { type IlanOzet } from "@/components/IlanKarti";
+import IlanGaleri from "./IlanGaleri";
+import { talepKarar } from "./actions";
+
+type GelenTalep = {
+  id: string;
+  note: string | null;
+  status: string;
+  requester_id: string;
+  profiles: { username: string; trust_score: number | null } | null;
+};
+
+export default async function IlanDetay({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { data: ilan } = await supabase
+    .from("listings")
+    .select(
+      "id, owner_id, title, description, category, condition, campus_or_district, listing_type, created_at, story, images, status, profiles!listings_owner_id_fkey(username, campus_or_district, trust_score, given_count, received_count)"
+    )
+    .eq("id", id)
+    .maybeSingle();
+
+  if (!ilan) notFound();
+
+  const sahip = ilan.profiles as unknown as {
+    username: string;
+    campus_or_district: string;
+    trust_score: number | null;
+    given_count: number | null;
+    received_count: number | null;
+  } | null;
+  const durum = durumBilgisi(ilan.condition);
+  const ilanDurum = ILAN_DURUM_ETIKET[ilan.status];
+  const tur = ilanTuruBilgisi(ilan.listing_type);
+  const sahibiMi = !!user && user.id === ilan.owner_id;
+  const gorseller: string[] = ilan.images?.length
+    ? ilan.images
+    : [YER_TUTUCU_GORSEL];
+
+  let gelenTalepler: GelenTalep[] = [];
+  let benimTalebim: {
+    id: string;
+    note: string | null;
+    status: string;
+    delivery_code: string | null;
+  } | null = null;
+
+  if (sahibiMi) {
+    const { data } = await supabase
+      .from("requests")
+      .select(
+        "id, note, status, requester_id, profiles!requests_requester_id_fkey(username, trust_score)"
+      )
+      .eq("listing_id", id)
+      .order("created_at", { ascending: true });
+    gelenTalepler = (data ?? []) as unknown as GelenTalep[];
+  } else if (user) {
+    const { data } = await supabase
+      .from("requests")
+      .select("id, note, status, delivery_code")
+      .eq("listing_id", id)
+      .eq("requester_id", user.id)
+      .maybeSingle();
+    benimTalebim = data;
+  }
+
+  // Benzer ilanlar (aynı kategorideki veya son eklenen diğer aktif ilanlar)
+  const { data: benzerData } = await supabase
+    .from("listings")
+    .select(
+      "id, title, category, condition, campus_or_district, listing_type, created_at, images, profiles!listings_owner_id_fkey(username, trust_score)"
+    )
+    .eq("status", "aktif")
+    .neq("id", id)
+    .order("created_at", { ascending: false })
+    .limit(4);
+  const benzerIlanlar = (benzerData ?? []) as unknown as IlanOzet[];
+
+  const sahipBasHarf = (sahip?.username ?? "K").charAt(0).toUpperCase();
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      {/* Breadcrumb */}
+      <nav className="mb-5 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+        <Link href="/" className="hover:text-[#1B4332] hover:underline">
+          🏠 İlanlar
+        </Link>
+        <span>›</span>
+        <Link
+          href={`/?kategori=${ilan.category}`}
+          className="hover:text-[#1B4332] hover:underline"
+        >
+          {kategoriEtiketi(ilan.category)}
+        </Link>
+        <span>›</span>
+        <span className="truncate font-medium text-gray-800">{ilan.title}</span>
+      </nav>
+
+      {/* ÜST 3 SÜTUNLU DETAY ALANI */}
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+        {/* SOL SÜTUN: Fotoğraf Galerisi */}
+        <div className="lg:col-span-5">
+          <IlanGaleri
+            gorseller={gorseller}
+            baslik={ilan.title}
+            turEtiket={tur.etiket}
+            turRozetRenk={tur.rozetRenk}
+            takasMi={tur.deger === "takas"}
+          />
+        </div>
+
+        {/* ORTA SÜTUN: Başlık, Açıklama, Özellik Tablosu ve Satılmaz İlkesi */}
+        <div className="space-y-5 lg:col-span-4">
+          <div className="flex items-start justify-between gap-3">
+            <h1 className="text-2xl font-bold leading-snug text-[#1C2520]">
+              {ilan.title}
+            </h1>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 rounded-xl border border-[#E5E2D9] bg-white px-3 py-1.5 text-xs font-medium text-gray-700">
+                🔗 Paylaş
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500">
+            <span className="flex items-center gap-1">
+              📍 {ilan.campus_or_district}
+            </span>
+            <span className="flex items-center gap-1">
+              🕒 {zamanOnce(ilan.created_at)}
+            </span>
+            {ilan.status !== "aktif" && ilanDurum && (
+              <span
+                className={`rounded-full px-2.5 py-0.5 font-semibold ${ilanDurum.renk}`}
+              >
+                {ilanDurum.etiket}
+              </span>
+            )}
+          </div>
+
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#E8F5EC] px-3 py-1.5 text-xs font-semibold text-[#1B4332]">
+              <span>📖</span>
+              <span>{kategoriEtiketi(ilan.category)}</span>
+            </span>
+          </div>
+
+          <div className="space-y-3">
+            <p className="whitespace-pre-line text-sm leading-relaxed text-gray-800">
+              {ilan.description}
+            </p>
+            {ilan.story && (
+              <div className="rounded-xl border border-[#E5E2D9] bg-[#FAF9F5] p-3.5 text-xs text-gray-700">
+                <p className="mb-1 font-bold text-[#1C2520]">Eşyanın Hikayesi</p>
+                <p className="whitespace-pre-line">{ilan.story}</p>
+              </div>
+            )}
+          </div>
+
+          {/* Özellik Tablosu */}
+          <div className="divide-y divide-[#E5E2D9] rounded-2xl border border-[#E5E2D9] bg-white px-4 text-sm">
+            <div className="flex items-center justify-between py-2.5">
+              <span className="text-gray-500">▸ Durum</span>
+              <span className="font-medium text-[#1C2520]">{durum.etiket}</span>
+            </div>
+            <div className="flex items-center justify-between py-2.5">
+              <span className="text-gray-500">▸ İlan Türü</span>
+              <span className="font-medium text-[#1C2520]">{tur.etiket}</span>
+            </div>
+            <div className="flex items-center justify-between py-2.5">
+              <span className="text-gray-500">▸ Teslimat</span>
+              <span className="font-medium text-[#1C2520]">
+                Yüz yüze ({ilan.campus_or_district} ve çevresi)
+              </span>
+            </div>
+          </div>
+
+          {/* Satılmaz İlkesi Kutusu */}
+          <div className="flex items-start gap-3 rounded-2xl border border-[#C7E5D2] bg-[#EBF7EE] p-4">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#D8F3DC] text-lg text-[#1B4332]">
+              🌱
+            </div>
+            <div>
+              <p className="text-sm font-bold text-[#1B4332]">Satılmaz İlkesi</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-gray-700">
+                Bu platformda para ile satış yapılmaz. Eşyalar ücretsiz paylaşılır
+                veya parasız olarak takas edilir.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* SAĞ SÜTUN: İlan Sahibi, Talep/Teslimat Alanı ve Güvenli Kullanım */}
+        <aside className="space-y-4 lg:col-span-3">
+          {/* İlan Sahibi Kartı */}
+          <div className="rounded-2xl border border-[#E5E2D9] bg-white p-5 shadow-xs">
+            <p className="mb-3 text-sm font-bold text-[#1C2520]">İlan Sahibi</p>
+
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E8F5EC] text-lg font-bold text-[#1B4332]">
+                {sahipBasHarf}
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  {sahip ? (
+                    <Link
+                      href={`/profil/${sahip.username}`}
+                      className="truncate text-base font-bold text-[#1C2520] hover:text-[#1B4332] hover:underline"
+                    >
+                      {sahip.username}
+                    </Link>
+                  ) : (
+                    <span className="text-base font-bold text-[#1C2520]">
+                      kullanıcı
+                    </span>
+                  )}
+                  <span
+                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#2D6A4F] text-[10px] text-white"
+                    title="Onaylı Üye"
+                  >
+                    ✓
+                  </span>
+                </div>
+                <p className="text-xs text-gray-500">
+                  {sahip?.campus_or_district ?? ilan.campus_or_district}
+                </p>
+              </div>
+            </div>
+
+            <div className="my-4 grid grid-cols-3 divide-x divide-[#E5E2D9] border-y border-[#E5E2D9] py-3 text-center">
+              <div>
+                <p className="text-base font-bold text-[#1C2520]">
+                  {sahip?.given_count ?? 0}
+                </p>
+                <p className="text-[11px] text-gray-500">Paylaşım</p>
+              </div>
+              <div>
+                <p className="text-base font-bold text-[#1C2520]">
+                  {sahip?.received_count ?? 0}
+                </p>
+                <p className="text-[11px] text-gray-500">Takas</p>
+              </div>
+              <div>
+                <p className="text-base font-bold text-[#1C2520]">
+                  ⭐ {sahip?.trust_score ?? 0}
+                </p>
+                <p className="text-[11px] text-gray-500">Güven Puanı</p>
+              </div>
+            </div>
+
+            {/* Talep / Durum Alanı */}
+            <div className="space-y-2.5">
+              {!user && (
+                <Link
+                  href="/giris"
+                  className="block w-full rounded-xl bg-[#1B4332] py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#2D6A4F]"
+                >
+                  💬 Talep Göndermek İçin Giriş Yap
+                </Link>
+              )}
+
+              {user && !sahibiMi && benimTalebim && (
+                <div className="rounded-xl border border-[#E5E2D9] bg-[#FAF9F5] p-3 text-xs">
+                  <p className="font-bold text-[#1C2520]">
+                    Talebin: {TALEP_ETIKET[benimTalebim.status] ?? benimTalebim.status}
+                  </p>
+                  {benimTalebim.note && (
+                    <p className="mt-1 text-gray-600">“{benimTalebim.note}”</p>
+                  )}
+                  {benimTalebim.status === "kabul" && benimTalebim.delivery_code && (
+                    <p className="mt-2 rounded-lg bg-[#E8F5EC] p-2.5 text-[#1B4332]">
+                      Teslimat kodun:{" "}
+                      <span className="font-mono text-base font-bold">
+                        {benimTalebim.delivery_code}
+                      </span>{" "}
+                      - Eşyayı teslim alırken ilan sahibine bu kodu söyle
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {user && !sahibiMi && !benimTalebim && ilan.status === "aktif" && (
+                <TalepFormu listingId={ilan.id} ilanTuru={ilan.listing_type} />
+              )}
+
+              {user && !sahibiMi && !benimTalebim && ilan.status !== "aktif" && (
+                <p className="rounded-xl bg-[#FAF9F5] p-3 text-center text-xs text-gray-600">
+                  Bu ilan şu an talep almıyor.
+                </p>
+              )}
+
+              {sahip && (
+                <Link
+                  href={`/profil/${sahip.username}`}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#E5E2D9] bg-[#FAF9F5] py-2.5 text-xs font-semibold text-gray-700 transition hover:bg-[#EFECE4]"
+                >
+                  <span>👤</span>
+                  <span>Profili Görüntüle</span>
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {/* Güvenli Kullanım Kartı */}
+          <div className="rounded-2xl border border-[#C7E5D2] bg-[#EBF7EE] p-4 text-xs text-[#1B4332]">
+            <p className="mb-2.5 flex items-center gap-1.5 text-sm font-bold">
+              <span>🛡️</span>
+              <span>Güvenli Kullanım</span>
+            </p>
+            <ul className="space-y-2 text-gray-700">
+              <li className="flex items-start gap-2">
+                <span className="font-bold text-[#2D6A4F]">✓</span>
+                <span>Sadece ücretsiz paylaşım ve takas</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="font-bold text-[#2D6A4F]">✓</span>
+                <span>Gerçek kişilerle iletişim</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="font-bold text-[#2D6A4F]">✓</span>
+                <span>4 haneli teslimat kodu ile güvenli onay</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* İlana Tepkiler Kartı */}
+          <div className="rounded-2xl border border-[#E5E2D9] bg-white p-4 text-xs">
+            <p className="font-bold text-[#1C2520]">♡ İlana Tepkiler</p>
+            <p className="mt-1.5 text-gray-600">
+              ♡ Topluluk üyeleri tarafından inceleniyor
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      {/* TALEP SAHİBİ: Mesajlaşma */}
+      {user && !sahibiMi && benimTalebim && (
+        <section className="mt-8 rounded-2xl border border-[#E5E2D9] bg-white p-5 shadow-xs">
+          <h2 className="mb-2 text-lg font-bold text-[#1C2520]">
+            İlan Sahibiyle Mesajlaş
+          </h2>
+          <MesajKutusu
+            requestId={benimTalebim.id}
+            userId={user.id}
+            aktif={["beklemede", "kabul"].includes(benimTalebim.status)}
+          />
+        </section>
+      )}
+
+      {/* İLAN SAHİBİ: Gelen Talepler & 4 Haneli Kod Doğrulama */}
+      {sahibiMi && (
+        <section className="mt-8 rounded-2xl border border-[#E5E2D9] bg-white p-5 shadow-xs">
+          <h2 className="mb-3 text-lg font-bold text-[#1C2520]">
+            Gelen Talepler ({gelenTalepler.length})
+          </h2>
+          {gelenTalepler.length === 0 && (
+            <p className="text-sm text-gray-500">Henüz bu ilana gelen talep yok.</p>
+          )}
+          <div className="space-y-4">
+            {gelenTalepler.map((t) => (
+              <div
+                key={t.id}
+                className="rounded-2xl border border-[#E5E2D9] bg-[#FAF9F5] p-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm">
+                    {t.profiles ? (
+                      <Link
+                        href={`/profil/${t.profiles.username}`}
+                        className="font-bold text-[#1B4332] hover:underline"
+                      >
+                        {t.profiles.username}
+                      </Link>
+                    ) : (
+                      <span className="font-bold">kullanıcı</span>
+                    )}{" "}
+                    · ⭐ {t.profiles?.trust_score ?? 0}
+                  </p>
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-gray-700 border border-[#E5E2D9]">
+                    {TALEP_ETIKET[t.status] ?? t.status}
+                  </span>
+                </div>
+                {t.note && (
+                  <p className="mt-2 text-sm text-gray-700">“{t.note}”</p>
+                )}
+
+                {t.status === "beklemede" && ilan.status === "aktif" && (
+                  <form action={talepKarar} className="mt-3 flex gap-2">
+                    <input type="hidden" name="request_id" value={t.id} />
+                    <button
+                      name="karar"
+                      value="kabul"
+                      className="rounded-xl bg-[#1B4332] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2D6A4F]"
+                    >
+                      Kabul Et
+                    </button>
+                    <button
+                      name="karar"
+                      value="reddedildi"
+                      className="rounded-xl border border-[#E5E2D9] bg-white px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                    >
+                      Reddet
+                    </button>
+                  </form>
+                )}
+
+                {/* Yalnızca İlan Sahibi 4 Haneli Teslimat Kodunu Girip Onaylar */}
+                {t.status === "kabul" && ilan.status === "rezerve" && (
+                  <TeslimatFormu requestId={t.id} />
+                )}
+
+                {["beklemede", "kabul"].includes(t.status) && (
+                  <MesajKutusu requestId={t.id} userId={user!.id} aktif />
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* BENZER İLANLAR */}
+      {benzerIlanlar.length > 0 && (
+        <section className="mt-10">
+          <h2 className="mb-4 text-xl font-bold text-[#1C2520]">Benzer İlanlar</h2>
+          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {benzerIlanlar.map((b) => (
+              <IlanKarti key={b.id} ilan={b} />
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}
