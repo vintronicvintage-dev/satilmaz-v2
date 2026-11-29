@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ilkGorsel, ilanTuruBilgisi, zamanOnce } from "@/lib/ilan";
+import { ilceAdi } from "@/lib/location";
 
 export type IlanOzet = {
   id: string;
@@ -7,7 +8,9 @@ export type IlanOzet = {
   category: string;
   condition: string;
   campus_or_district: string;
+  district_id?: number | null;
   listing_type?: string | null;
+  quantity?: number | null;
   created_at?: string | null;
   images: string[] | null;
   profiles: { username: string; trust_score: number | null } | null;
@@ -17,6 +20,7 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
   const tur = ilanTuruBilgisi(ilan.listing_type);
   const kullanici = ilan.profiles?.username;
   const basHarf = (kullanici ?? "K").charAt(0).toUpperCase();
+  const gorunenKonum = ilceAdi(ilan.district_id) || ilan.campus_or_district;
 
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-[#E5E2D9] bg-white shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
@@ -51,15 +55,6 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
           {tur.kisaEtiket}
         </span>
 
-        {/* Sağ üst: Favori kalp ikonu */}
-        <span
-          className="pointer-events-none absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/25 text-white backdrop-blur-xs"
-          aria-hidden="true"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
-            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-          </svg>
-        </span>
       </div>
 
       <div className="flex flex-1 flex-col justify-between space-y-2.5 p-3.5">
@@ -76,7 +71,7 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              <span className="truncate">{ilan.campus_or_district}</span>
+              <span className="truncate">{gorunenKonum}</span>
             </span>
             <span className="flex shrink-0 items-center gap-1">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 text-gray-400">
@@ -86,6 +81,9 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
               {zamanOnce(ilan.created_at)}
             </span>
           </div>
+          {ilan.category === "kitap" && ilan.quantity && ilan.quantity > 1 && (
+            <p className="mt-1 text-xs font-medium text-gray-600">Adet: {ilan.quantity}</p>
+          )}
         </div>
 
         <div className="flex items-center justify-between border-t border-[#F0EEE9] pt-2.5 text-xs">
@@ -103,12 +101,6 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
             ) : (
               <span className="truncate font-semibold text-gray-700">kullanıcı</span>
             )}
-            <span
-              className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#2D6A4F] text-[10px] text-white"
-              title="Onaylı Topluluk Üyesi"
-            >
-              ✓
-            </span>
           </div>
           <span className="shrink-0 font-medium text-gray-500">
             ⭐ {ilan.profiles?.trust_score ?? 0}

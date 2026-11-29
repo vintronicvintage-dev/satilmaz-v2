@@ -15,7 +15,9 @@ import MesajKutusu from "@/components/MesajKutusu";
 import TeslimatFormu from "@/components/TeslimatFormu";
 import IlanKarti, { type IlanOzet } from "@/components/IlanKarti";
 import IlanGaleri from "./IlanGaleri";
-import { talepKarar } from "./actions";
+import IlanDuzenleForm from "./IlanDuzenleForm";
+import { ilanGeriCek, talepKarar } from "./actions";
+import { ilceAdi } from "@/lib/location";
 
 type GelenTalep = {
   id: string;
@@ -27,28 +29,47 @@ type GelenTalep = {
 
 export default async function IlanDetay({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ hata?: string; guncellendi?: string }>;
 }) {
   const { id } = await params;
+  const { hata, guncellendi } = await searchParams;
   const supabase = await createClient();
+  await supabase.rpc("expire_stale_reservations");
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const { data: ilan } = await supabase
+  const { data: yeniIlan, error: ilanHata } = await supabase
     .from("listings")
     .select(
-      "id, owner_id, title, description, category, condition, campus_or_district, listing_type, created_at, story, images, status, profiles!listings_owner_id_fkey(username, campus_or_district, trust_score, given_count, received_count)"
+      "id, owner_id, title, description, category, condition, campus_or_district, location_type, district_id, neighborhood_id, university_id, campus_name, listing_type, quantity, created_at, story, images, status, profiles!listings_owner_id_fkey(username, campus_or_district, district_id, trust_score, given_count, received_count)"
     )
     .eq("id", id)
     .maybeSingle();
+
+  const ilan = (
+    ilanHata
+      ? (
+          await supabase
+            .from("listings")
+            .select(
+              "id, owner_id, title, description, category, condition, campus_or_district, listing_type, created_at, story, images, status, profiles!listings_owner_id_fkey(username, campus_or_district, trust_score, given_count, received_count)"
+            )
+            .eq("id", id)
+            .maybeSingle()
+        ).data
+      : yeniIlan
+  ) as typeof yeniIlan;
 
   if (!ilan) notFound();
 
   const sahip = ilan.profiles as unknown as {
     username: string;
     campus_or_district: string;
+    district_id: number | null;
     trust_score: number | null;
     given_count: number | null;
     received_count: number | null;
@@ -89,18 +110,32 @@ export default async function IlanDetay({
   }
 
   // Benzer ilanlar (aynı kategorideki veya son eklenen diğer aktif ilanlar)
-  const { data: benzerData } = await supabase
+  const { data: yeniBenzer, error: benzerHata } = await supabase
     .from("listings")
     .select(
-      "id, title, category, condition, campus_or_district, listing_type, created_at, images, profiles!listings_owner_id_fkey(username, trust_score)"
+      "id, title, category, condition, campus_or_district, district_id, listing_type, quantity, created_at, images, profiles!listings_owner_id_fkey(username, trust_score)"
     )
     .eq("status", "aktif")
     .neq("id", id)
     .order("created_at", { ascending: false })
     .limit(4);
+  const benzerData = benzerHata
+    ? (
+        await supabase
+          .from("listings")
+          .select(
+            "id, title, category, condition, campus_or_district, listing_type, created_at, images, profiles!listings_owner_id_fkey(username, trust_score)"
+          )
+          .eq("status", "aktif")
+          .neq("id", id)
+          .order("created_at", { ascending: false })
+          .limit(4)
+      ).data
+    : yeniBenzer;
   const benzerIlanlar = (benzerData ?? []) as unknown as IlanOzet[];
 
   const sahipBasHarf = (sahip?.username ?? "K").charAt(0).toUpperCase();
+  const ilanIlce = ilceAdi(ilan.district_id);
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -139,11 +174,6 @@ export default async function IlanDetay({
             <h1 className="text-2xl font-bold leading-snug text-[#1C2520]">
               {ilan.title}
             </h1>
-            <div className="flex shrink-0 items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-xl border border-[#E5E2D9] bg-white px-3 py-1.5 text-xs font-medium text-gray-700">
-                🔗 Paylaş
-              </span>
-            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500">
@@ -191,6 +221,12 @@ export default async function IlanDetay({
               <span className="text-gray-500">▸ İlan Türü</span>
               <span className="font-medium text-[#1C2520]">{tur.etiket}</span>
             </div>
+            {ilan.category === "kitap" && (
+              <div className="flex items-center justify-between py-2.5">
+                <span className="text-gray-500">▸ Adet</span>
+                <span className="font-medium text-[#1C2520]">{ilan.quantity ?? 1}</span>
+              </div>
+            )}
             <div className="flex items-center justify-between py-2.5">
               <span className="text-gray-500">▸ Teslimat</span>
               <span className="font-medium text-[#1C2520]">
@@ -238,15 +274,9 @@ export default async function IlanDetay({
                       kullanıcı
                     </span>
                   )}
-                  <span
-                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#2D6A4F] text-[10px] text-white"
-                    title="Onaylı Üye"
-                  >
-                    ✓
-                  </span>
                 </div>
                 <p className="text-xs text-gray-500">
-                  {sahip?.campus_or_district ?? ilan.campus_or_district}
+                  {ilceAdi(sahip?.district_id) || ilanIlce || ilan.campus_or_district}
                 </p>
               </div>
             </div>
@@ -274,6 +304,33 @@ export default async function IlanDetay({
 
             {/* Talep / Durum Alanı */}
             <div className="space-y-2.5">
+              {sahibiMi && ilan.status === "aktif" && (
+                <>
+                  {hata && <p role="alert" className="text-sm text-red-700">{decodeURIComponent(hata.replaceAll("+", " "))}</p>}
+                  {guncellendi && <p role="status" className="text-sm text-emerald-700">İlan güncellendi.</p>}
+                  <details className="rounded-xl border border-[#E5E2D9] bg-white p-3">
+                    <summary className="cursor-pointer text-sm font-semibold">İlanı düzenle</summary>
+                    <IlanDuzenleForm
+                      listingId={ilan.id}
+                      title={ilan.title}
+                      description={ilan.description}
+                      category={ilan.category}
+                      quantity={ilan.quantity ?? 1}
+                      initialLocation={{
+                        location_type: ilan.location_type === "kampus" ? "kampus" : "mahalle",
+                        district_id: ilan.district_id ? String(ilan.district_id) : "",
+                        neighborhood_id: ilan.neighborhood_id ? String(ilan.neighborhood_id) : "",
+                        university_id: ilan.university_id ?? "",
+                        campus_name: ilan.campus_name ?? "",
+                      }}
+                    />
+                  </details>
+                  <form action={ilanGeriCek}>
+                    <input type="hidden" name="listing_id" value={ilan.id} />
+                    <button className="w-full rounded-xl border border-red-200 px-3 py-2 text-sm font-semibold text-red-700">İlanı geri çek</button>
+                  </form>
+                </>
+              )}
               {!user && (
                 <Link
                   href="/giris"
@@ -347,13 +404,6 @@ export default async function IlanDetay({
             </ul>
           </div>
 
-          {/* İlana Tepkiler Kartı */}
-          <div className="rounded-2xl border border-[#E5E2D9] bg-white p-4 text-xs">
-            <p className="font-bold text-[#1C2520]">♡ İlana Tepkiler</p>
-            <p className="mt-1.5 text-gray-600">
-              ♡ Topluluk üyeleri tarafından inceleniyor
-            </p>
-          </div>
         </aside>
       </div>
 

@@ -3,8 +3,92 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { konumFormdanOku, konumSeciminiDogrula } from "@/lib/location";
 
 export type TalepState = { hata?: string; bilgi?: string };
+
+export async function ilanGuncelle(formData: FormData) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/giris");
+
+  const id = String(formData.get("listing_id") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const konum = konumSeciminiDogrula(konumFormdanOku(formData));
+  if (title.length < 3 || title.length > 100 || description.length < 10 || description.length > 500 || !konum) {
+    redirect(`/ilan/${id}?hata=Alanları+kontrol+et`);
+  }
+
+  const { data: existing } = await supabase
+    .from("listings")
+    .select("category")
+    .eq("id", id)
+    .eq("owner_id", user.id)
+    .eq("status", "aktif")
+    .maybeSingle();
+  if (!existing) redirect(`/ilan/${id}?hata=İlan+güncellenemedi`);
+
+  const quantity = existing.category === "kitap" ? Number(formData.get("quantity") ?? 1) : 1;
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+    redirect(`/ilan/${id}?hata=Adet+1-99+arasında+olmalı`);
+  }
+
+  let { data: updated, error } = await supabase.from("listings").update({
+    title,
+    description,
+    campus_or_district: konum.campus_or_district,
+    location_type: konum.location_type,
+    district_id: konum.district_id,
+    neighborhood_id: konum.neighborhood_id,
+    university_id: konum.university_id,
+    campus_name: konum.campus_name,
+    quantity,
+  }).eq("id", id).eq("owner_id", user.id).eq("status", "aktif").select("id").maybeSingle();
+  if (error) {
+    const yedek = await supabase.from("listings").update({
+      title,
+      description,
+      campus_or_district: konum.campus_or_district,
+    }).eq("id", id).eq("owner_id", user.id).eq("status", "aktif").select("id").maybeSingle();
+    updated = yedek.data;
+    error = yedek.error;
+  }
+  if (error || !updated) redirect(`/ilan/${id}?hata=İlan+güncellenemedi`);
+  revalidatePath("/");
+  revalidatePath(`/ilan/${id}`);
+  redirect(`/ilan/${id}?guncellendi=1`);
+}
+
+export async function ilanGeriCek(formData: FormData) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/giris");
+
+  const id = String(formData.get("listing_id") ?? "");
+  const { data: result, error } = await supabase.rpc("withdraw_listing", { p_listing_id: id });
+  if (error) {
+    const { data: guncel, error: uErr } = await supabase
+      .from("listings")
+      .update({ status: "kaldirildi" })
+      .eq("id", id)
+      .eq("owner_id", user.id)
+      .eq("status", "aktif")
+      .select("id")
+      .maybeSingle();
+    if (uErr || !guncel) redirect(`/ilan/${id}?hata=İlan+geri+çekilemedi`);
+    await supabase
+      .from("requests")
+      .update({ status: "reddedildi" })
+      .eq("listing_id", id)
+      .eq("status", "beklemede");
+  } else if (result !== "ok") {
+    redirect(`/ilan/${id}?hata=İlan+geri+çekilemedi`);
+  }
+  revalidatePath("/");
+  revalidatePath("/taleplerim");
+  redirect(`/ilan/${id}`);
+}
 
 export async function talepGonder(
   _prev: TalepState,
@@ -89,48 +173,38 @@ export async function talepKarar(formData: FormData) {
     .maybeSingle();
   if (!talep) return;
 
-  const ilan = talep.listings as unknown as {
-    id: string;
-    owner_id: string;
-    status: string;
-  };
-  if (ilan.owner_id !== user.id) return; // sadece ilan sahibi
-  if (talep.status !== "beklemede") return;
-
-  if (karar === "reddedildi") {
-    await supabase
-      .from("requests")
-      .update({ status: "reddedildi" })
-      .eq("id", request_id);
-  } else {
-    if (ilan.status !== "aktif") return;
-
-    // 4 haneli teslimat kodu + 48 saatlik rezervasyon
-    const delivery_code = String(Math.floor(1000 + Math.random() * 9000));
-    const reserved_until = new Date(
-      Date.now() + 48 * 60 * 60 * 1000
-    ).toISOString();
-
-    await supabase
-      .from("requests")
-      .update({ status: "kabul", delivery_code })
-      .eq("id", request_id);
-
-    await supabase
-      .from("listings")
-      .update({ status: "rezerve", reserved_until })
-      .eq("id", ilan.id);
-
-    // Diğer bekleyen talepler otomatik reddedilir
-    await supabase
-      .from("requests")
-      .update({ status: "reddedildi" })
-      .eq("listing_id", ilan.id)
-      .eq("status", "beklemede")
-      .neq("id", request_id);
+  const { data: result, error } = await supabase.rpc("decide_listing_request", {
+    p_request_id: request_id,
+    p_decision: karar,
+  });
+  if (error) {
+    // 0004 RPC henüz uygulanmadıysa doğrudan tablo güncellemesiyle devam et
+    const ilan = talep.listings as unknown as {
+      id: string;
+      owner_id: string;
+      status: string;
+    };
+    if (ilan.owner_id !== user.id || talep.status !== "beklemede") return;
+    if (karar === "reddedildi") {
+      await supabase.from("requests").update({ status: "reddedildi" }).eq("id", request_id);
+    } else {
+      if (ilan.status !== "aktif") return;
+      const delivery_code = String(Math.floor(1000 + Math.random() * 9000));
+      const reserved_until = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString();
+      await supabase.from("requests").update({ status: "kabul", delivery_code }).eq("id", request_id);
+      await supabase.from("listings").update({ status: "rezerve", reserved_until }).eq("id", ilan.id);
+      await supabase
+        .from("requests")
+        .update({ status: "reddedildi" })
+        .eq("listing_id", ilan.id)
+        .eq("status", "beklemede")
+        .neq("id", request_id);
+    }
+  } else if (result !== "ok") {
+    return;
   }
 
-  revalidatePath(`/ilan/${ilan.id}`);
+  revalidatePath(`/ilan/${talep.listing_id}`);
   revalidatePath("/taleplerim");
   revalidatePath("/");
 }

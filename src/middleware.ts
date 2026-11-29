@@ -31,7 +31,10 @@ export async function middleware(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
 
-  if (!user && !path.startsWith("/giris")) {
+  const publicPath =
+    path === "/" || path.startsWith("/ilan/") || path.startsWith("/profil/");
+
+  if (!user && !path.startsWith("/giris") && !publicPath) {
     const url = request.nextUrl.clone();
     url.pathname = "/giris";
     return NextResponse.redirect(url);

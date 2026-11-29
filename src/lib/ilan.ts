@@ -35,6 +35,7 @@ export const ILAN_DURUM_ETIKET: Record<string, { etiket: string; renk: string }>
   aktif: { etiket: "Aktif", renk: "bg-[#E8F5EC] text-[#1B4332]" },
   rezerve: { etiket: "Rezerve", renk: "bg-amber-100 text-amber-800" },
   teslim_edildi: { etiket: "Teslim edildi", renk: "bg-gray-200 text-gray-700" },
+  kaldirildi: { etiket: "Geri çekildi", renk: "bg-gray-200 text-gray-700" },
 };
 
 export const TALEP_ETIKET: Record<string, string> = {
@@ -42,6 +43,7 @@ export const TALEP_ETIKET: Record<string, string> = {
   kabul: "Kabul edildi",
   reddedildi: "Reddedildi",
   tamamlandi: "Tamamlandı",
+  suresi_doldu: "Süresi doldu",
 };
 
 export const kategoriEtiketi = (d: string) =>

@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { konumFormdanOku, konumSeciminiDogrula } from "@/lib/location";
 
 export type FormState = { hata?: string; bilgi?: string };
 
@@ -31,13 +32,12 @@ export async function kayitOl(
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   const username = String(formData.get("username") ?? "").trim();
-  const campus_or_district = String(
-    formData.get("campus_or_district") ?? ""
-  ).trim();
+  const konum = konumSeciminiDogrula(konumFormdanOku(formData));
 
-  if (!email || !password || !username || !campus_or_district) {
+  if (!email || !password || !username) {
     return { hata: "Tüm alanları doldurmalısın." };
   }
+  if (!konum) return { hata: "İstanbul’da geçerli ilçe ve semt veya üniversite/kampüs seç." };
   if (password.length < 8) {
     return { hata: "Şifre en az 8 karakter olmalı." };
   }
@@ -60,7 +60,17 @@ export async function kayitOl(
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { username, campus_or_district } },
+    options: {
+      data: {
+        username,
+        campus_or_district: konum.campus_or_district,
+        location_type: konum.location_type,
+        district_id: konum.district_id,
+        neighborhood_id: konum.neighborhood_id,
+        university_id: konum.university_id,
+        campus_name: konum.campus_name,
+      },
+    },
   });
 
   if (error) return { hata: "Kayıt başarısız: " + error.message };

@@ -9,6 +9,8 @@ import {
   ilanTuruBilgisi,
 } from "@/lib/ilan";
 import FotoYukleyici from "@/components/FotoYukleyici";
+import KonumSecici from "@/components/KonumSecici";
+import { konumEtiketi, type KonumSecimi } from "@/lib/location";
 
 const baslangic: IlanFormState = {};
 const girdi =
@@ -20,7 +22,7 @@ export default function IlanForm({
   userId,
   username,
 }: {
-  varsayilanKonum: string;
+  varsayilanKonum: Partial<KonumSecimi> & { campus_or_district?: string | null };
   userId: string;
   username: string;
 }) {
@@ -28,7 +30,14 @@ export default function IlanForm({
   const [ilanTuru, setIlanTuru] = useState<"paylasim" | "takas">("paylasim");
   const [baslik, setBaslik] = useState("");
   const [aciklama, setAciklama] = useState("");
-  const [konum, setKonum] = useState(varsayilanKonum);
+  const [kategori, setKategori] = useState("kitap");
+  const [konum, setKonum] = useState<KonumSecimi>({
+    location_type: varsayilanKonum.location_type ?? "mahalle",
+    district_id: varsayilanKonum.district_id ? String(varsayilanKonum.district_id) : "",
+    neighborhood_id: varsayilanKonum.neighborhood_id ? String(varsayilanKonum.neighborhood_id) : "",
+    university_id: varsayilanKonum.university_id ?? "",
+    campus_name: varsayilanKonum.campus_name ?? "",
+  });
   const [adet, setAdet] = useState(1);
   const [fotolar, setFotolar] = useState<string[]>([]);
 
@@ -116,6 +125,8 @@ export default function IlanForm({
 
         <form action={aksiyon} className="space-y-6">
           <input type="hidden" name="listing_type" value={ilanTuru} />
+          <input type="hidden" name="quantity" value={kategori === "kitap" ? adet : 1} />
+          <input type="hidden" name="campus_or_district" value={konumEtiketi(konum)} />
 
           {/* 1. İlan Türü */}
           <div>
@@ -207,7 +218,7 @@ export default function IlanForm({
                   maxLength={100}
                   value={baslik}
                   onChange={(e) => setBaslik(e.target.value)}
-                  placeholder="Ör. Üniversite ders kitapları (3 adet)"
+                  placeholder="Ör. Üniversite ders kitapları"
                   className={`${girdi} pr-16`}
                 />
                 <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">
@@ -252,26 +263,28 @@ export default function IlanForm({
                 </select>
               </div>
 
-              <div>
-                <label className={etiket}>Adet</label>
+              {kategori === "kitap" && <div>
+                <label className={etiket} htmlFor="quantity">Adet</label>
                 <div className="flex items-center justify-between rounded-xl border border-[#E5E2D9] bg-white px-2 py-1.5">
                   <button
                     type="button"
                     onClick={() => setAdet((a) => Math.max(1, a - 1))}
+                    aria-label="Adedi azalt"
                     className="flex h-7 w-7 items-center justify-center rounded-lg text-base font-bold text-gray-600 hover:bg-gray-100"
                   >
                     −
                   </button>
-                  <span className="text-sm font-semibold">{adet}</span>
+                  <output id="quantity" className="text-sm font-semibold">{adet}</output>
                   <button
                     type="button"
-                    onClick={() => setAdet((a) => a + 1)}
+                    onClick={() => setAdet((a) => Math.min(99, a + 1))}
+                    aria-label="Adedi artır"
                     className="flex h-7 w-7 items-center justify-center rounded-lg text-base font-bold text-gray-600 hover:bg-gray-100"
                   >
                     +
                   </button>
                 </div>
-              </div>
+              </div>}
             </div>
 
             <div>
@@ -298,7 +311,7 @@ export default function IlanForm({
                 <label className={etiket} htmlFor="category">
                   Kategori <span className="text-red-500">*</span>
                 </label>
-                <select id="category" name="category" required className={girdi}>
+                <select id="category" name="category" required value={kategori} onChange={(event) => setKategori(event.target.value)} className={girdi}>
                   {KATEGORILER.map((k) => (
                     <option key={k.deger} value={k.deger}>
                       {k.etiket}
@@ -307,21 +320,8 @@ export default function IlanForm({
                 </select>
               </div>
 
-              <div>
-                <label className={etiket} htmlFor="campus_or_district">
-                  Şehir / İlçe / Kampüs <span className="text-red-500">*</span>
-                </label>
-                <input
-                  id="campus_or_district"
-                  name="campus_or_district"
-                  required
-                  value={konum}
-                  onChange={(e) => setKonum(e.target.value)}
-                  placeholder="Ör. İstanbul / Kadıköy"
-                  className={girdi}
-                />
-              </div>
             </div>
+            <KonumSecici initial={konum} onChange={setKonum} />
           </div>
 
           {/* 4. Fotoğraflar */}
@@ -384,9 +384,6 @@ export default function IlanForm({
               >
                 {turBilgi.etiket}
               </span>
-              <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/25 text-xs text-white">
-                ♡
-              </span>
             </div>
 
             <div className="space-y-2 p-3.5">
@@ -395,7 +392,7 @@ export default function IlanForm({
               </p>
               <div className="flex items-center justify-between text-xs text-gray-500">
                 <span className="truncate">
-                  📍 {konum.trim() || "İstanbul / Kadıköy"}
+                  📍 {konumEtiketi(konum) || varsayilanKonum.campus_or_district || "İstanbul’da konum seç"}
                 </span>
                 <span>🕒 Az önce</span>
               </div>
@@ -404,9 +401,6 @@ export default function IlanForm({
                   {basHarf}
                 </span>
                 <span className="font-semibold text-gray-800">{username}</span>
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#2D6A4F] text-[10px] text-white">
-                  ✓
-                </span>
               </div>
             </div>
           </div>

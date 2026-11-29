@@ -2,6 +2,8 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import IlanKarti, { type IlanOzet } from "@/components/IlanKarti";
 import { KATEGORILER } from "@/lib/ilan";
+import KonumFiltreFormu from "@/components/KonumFiltreFormu";
+import { ISTANBUL_UNIVERSITELERI, ilceAdi, mahalleAdi, type KonumTuru } from "@/lib/location";
 
 function KategoriIkon({ deger }: { deger: string }) {
   switch (deger) {
@@ -75,22 +77,32 @@ export default async function AnaSayfa({
   searchParams: Promise<{
     kategori?: string;
     konum?: string;
+    location_type?: string;
+    district_id?: string;
+    neighborhood_id?: string;
+    university_id?: string;
+    campus_name?: string;
     q?: string;
     tur?: string;
     siralama?: string;
+    sayfa?: string;
   }>;
 }) {
-  const { kategori, konum, q, tur, siralama } = await searchParams;
+  const { kategori, konum, location_type, district_id, neighborhood_id, university_id, campus_name, q, tur, siralama, sayfa } = await searchParams;
+  const sayfaNo = Math.max(1, Number.parseInt(sayfa ?? "1", 10) || 1);
+  const sayfaBoyutu = 24;
   const supabase = await createClient();
+  await supabase.rpc("expire_stale_reservations");
 
   let sorgu = supabase
     .from("listings")
     .select(
-      "id, title, category, condition, campus_or_district, listing_type, created_at, images, profiles!listings_owner_id_fkey(username, trust_score)"
+      "id, title, category, condition, campus_or_district, district_id, listing_type, quantity, created_at, images, profiles!listings_owner_id_fkey(username, trust_score)",
+      { count: "exact" }
     )
     .eq("status", "aktif")
     .order("created_at", { ascending: siralama === "eski" })
-    .limit(60);
+    .range((sayfaNo - 1) * sayfaBoyutu, sayfaNo * sayfaBoyutu - 1);
 
   if (kategori && KATEGORILER.some((k) => k.deger === kategori)) {
     sorgu = sorgu.eq("category", kategori);
@@ -102,17 +114,82 @@ export default async function AnaSayfa({
     const temiz = konum.trim().replace(/[%_,()]/g, "");
     if (temiz) sorgu = sorgu.ilike("campus_or_district", `%${temiz}%`);
   }
+  if (district_id && ilceAdi(district_id)) {
+    sorgu = sorgu.eq("district_id", Number(district_id));
+  }
+  if (location_type === "mahalle" && neighborhood_id && mahalleAdi(district_id, neighborhood_id)) {
+    sorgu = sorgu.eq("neighborhood_id", Number(neighborhood_id));
+  }
+  if (location_type === "kampus" && university_id && ISTANBUL_UNIVERSITELERI.some((item) => item.id === university_id)) {
+    sorgu = sorgu.eq("university_id", university_id);
+    const temizKampus = campus_name?.trim().replace(/[%_,()]/g, "");
+    if (temizKampus) sorgu = sorgu.ilike("campus_name", `%${temizKampus}%`);
+  }
   if (q?.trim()) {
     const temizQ = q.trim().replace(/[%_,()]/g, "");
     if (temizQ) sorgu = sorgu.ilike("title", `%${temizQ}%`);
   }
 
-  const { data } = await sorgu;
+  let { data, count, error } = await sorgu;
+  if (error) {
+    // 0004/0005 migration'ları henüz uygulanmadıysa mevcut sütunlarla yedek sorgu çalıştır
+    let yedek = supabase
+      .from("listings")
+      .select(
+        "id, title, category, condition, campus_or_district, listing_type, created_at, images, profiles!listings_owner_id_fkey(username, trust_score)",
+        { count: "exact" }
+      )
+      .eq("status", "aktif")
+      .order("created_at", { ascending: siralama === "eski" })
+      .range((sayfaNo - 1) * sayfaBoyutu, sayfaNo * sayfaBoyutu - 1);
+
+    if (kategori && KATEGORILER.some((k) => k.deger === kategori)) {
+      yedek = yedek.eq("category", kategori);
+    }
+    if (tur === "paylasim" || tur === "takas") {
+      yedek = yedek.eq("listing_type", tur);
+    }
+    const konumArama =
+      konum?.trim() ||
+      mahalleAdi(district_id, neighborhood_id) ||
+      ilceAdi(district_id) ||
+      campus_name?.trim() ||
+      "";
+    if (konumArama) {
+      const temiz = konumArama.replace(/[%_,()]/g, "");
+      if (temiz) yedek = yedek.ilike("campus_or_district", `%${temiz}%`);
+    }
+    if (q?.trim()) {
+      const temizQ = q.trim().replace(/[%_,()]/g, "");
+      if (temizQ) yedek = yedek.ilike("title", `%${temizQ}%`);
+    }
+    const yedekSonuc = await yedek;
+    data = yedekSonuc.data as typeof data;
+    count = yedekSonuc.count;
+    error = yedekSonuc.error;
+  }
   const ilanlar = (data ?? []) as unknown as IlanOzet[];
+  const toplamSayfa = Math.max(1, Math.ceil((count ?? 0) / sayfaBoyutu));
 
   const filtreUrl = (yeni: Record<string, string | undefined>) => {
     const p = new URLSearchParams();
-    const birlesik = { kategori, konum, q, tur, siralama, ...yeni };
+    const filtreDegisiyor = ["kategori", "konum", "location_type", "district_id", "neighborhood_id", "university_id", "campus_name", "q", "tur", "siralama"].some((k) =>
+      Object.prototype.hasOwnProperty.call(yeni, k)
+    );
+    const birlesik = {
+      kategori,
+      konum,
+      location_type,
+      district_id,
+      neighborhood_id,
+      university_id,
+      campus_name,
+      q,
+      tur,
+      siralama,
+      sayfa: filtreDegisiyor ? "1" : String(sayfaNo),
+      ...yeni,
+    };
     Object.entries(birlesik).forEach(([anahtar, deger]) => {
       if (deger && deger.trim() !== "") p.set(anahtar, deger);
     });
@@ -120,13 +197,61 @@ export default async function AnaSayfa({
     return str ? `/?${str}` : "/";
   };
 
-  const aktifFiltreVar = Boolean(kategori || konum || q || tur);
+  const aktifFiltreVar = Boolean(kategori || konum || location_type || district_id || neighborhood_id || university_id || campus_name || q || tur);
+  const konumBaslangic = {
+    location_type: (location_type === "mahalle" || location_type === "kampus" ? location_type : "") as KonumTuru | "",
+    district_id: district_id ?? "",
+    neighborhood_id: neighborhood_id ?? "",
+    university_id: university_id ?? "",
+    campus_name: campus_name ?? "",
+  };
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <section className="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-[#2D8A5F] via-[#1B6B48] to-[#124A35] px-5 py-7 text-white shadow-md sm:px-8 sm:py-9">
+        <div aria-hidden="true" className="absolute -right-12 -top-20 h-64 w-64 rounded-full border-[34px] border-white/10 sm:right-8 sm:top-[-7rem]" />
+        <div className="relative max-w-3xl">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-100">Paylaş, takas et, yeniden değerlendir</p>
+          <h1 className="max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">İyi eşyalar yeni sahiplerini bekliyor.</h1>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-emerald-50 sm:text-base">Aradığını bul, kullanmadığını toplulukla paylaş.</p>
+          <form method="get" className="mt-5 grid gap-2 rounded-2xl bg-white p-2 shadow-lg md:grid-cols-[minmax(0,1fr)_auto]">
+            {kategori && <input type="hidden" name="kategori" value={kategori} />}
+            {tur && <input type="hidden" name="tur" value={tur} />}
+            {location_type && <input type="hidden" name="location_type" value={location_type} />}
+            {district_id && <input type="hidden" name="district_id" value={district_id} />}
+            {neighborhood_id && <input type="hidden" name="neighborhood_id" value={neighborhood_id} />}
+            {university_id && <input type="hidden" name="university_id" value={university_id} />}
+            {campus_name && <input type="hidden" name="campus_name" value={campus_name} />}
+            <label className="flex min-w-0 items-center gap-2 rounded-xl border border-[#E5E2D9] px-3 text-[#1C2520] focus-within:border-[#2D8A5F] focus-within:ring-2 focus-within:ring-[#2D8A5F]/20">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5 shrink-0 text-[#2D6A4F]"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+              <input name="q" defaultValue={q ?? ""} placeholder="Ne arıyorsun?" aria-label="İlanlarda ara" className="min-w-0 flex-1 bg-transparent py-3 text-sm outline-none placeholder:text-gray-500" />
+            </label>
+            <button type="submit" className="min-h-12 rounded-xl bg-[#17603F] px-6 text-sm font-bold text-white transition hover:bg-[#104A31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17603F]">İlan ara</button>
+          </form>
+        </div>
+      </section>
+
+      <details className="mb-5 rounded-2xl border border-[#D9E5DC] bg-white p-4 shadow-xs lg:hidden">
+        <summary className="cursor-pointer list-none font-bold text-[#174F36] marker:hidden">Filtreler <span className="float-right text-sm font-medium text-gray-500">Aç / Kapat</span></summary>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <p className="mb-2 text-sm font-semibold text-[#1C2520]">İlan türü</p>
+            <div className="flex flex-wrap gap-2">
+              <Link href={filtreUrl({ tur: tur === "paylasim" ? undefined : "paylasim" })} className={`rounded-full border px-3 py-2 text-sm ${tur === "paylasim" ? "border-[#17603F] bg-[#E7F4EA] font-semibold text-[#174F36]" : "border-[#E5E2D9] text-gray-700"}`}>🎁 Ücretsiz</Link>
+              <Link href={filtreUrl({ tur: tur === "takas" ? undefined : "takas" })} className={`rounded-full border px-3 py-2 text-sm ${tur === "takas" ? "border-[#17603F] bg-[#E7F4EA] font-semibold text-[#174F36]" : "border-[#E5E2D9] text-gray-700"}`}>⇄ Takas</Link>
+            </div>
+          </div>
+          {aktifFiltreVar && <Link href="/" className="self-end text-sm font-semibold text-[#17603F] underline">Filtreleri temizle</Link>}
+        </div>
+        <div className="border-t border-[#E5E2D9] pt-4">
+          <p className="mb-2.5 text-sm font-bold text-[#1C2520]">Konuma göre ara</p>
+          <KonumFiltreFormu initial={konumBaslangic} kategori={kategori} tur={tur} q={q} siralama={siralama} />
+        </div>
+      </details>
+
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
         {/* SOL PANEL: Filtreler */}
-        <aside className="w-full shrink-0 rounded-2xl border border-[#E5E2D9] bg-[#FAF9F5] p-4 shadow-xs lg:w-64">
+        <aside className="hidden w-full shrink-0 rounded-2xl border border-[#E5E2D9] bg-[#FAF9F5] p-4 shadow-xs lg:block lg:w-64">
           <div className="mb-4 flex items-center justify-between border-b border-[#E5E2D9] pb-3">
             <div className="flex items-center gap-2 font-bold text-[#1C2520]">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 text-[#1B4332]">
@@ -228,86 +353,17 @@ export default async function AnaSayfa({
               <span className="text-sm font-bold text-[#1C2520]">Konum</span>
               <span className="text-xs text-gray-400">⌃</span>
             </div>
-            <form method="get" className="space-y-2">
-              {kategori && <input type="hidden" name="kategori" value={kategori} />}
-              {tur && <input type="hidden" name="tur" value={tur} />}
-              {q && <input type="hidden" name="q" value={q} />}
-              <input
-                name="konum"
-                defaultValue={konum ?? ""}
-                placeholder="Şehir / İlçe / Kampüs"
-                className="w-full rounded-xl border border-[#E5E2D9] bg-white px-3 py-2 text-sm outline-none focus:border-[#2D6A4F]"
-              />
-              <button
-                type="submit"
-                className="w-full rounded-xl bg-[#1B4332] py-2 text-xs font-semibold text-white transition hover:bg-[#2D6A4F]"
-              >
-                Konumu Uygula
-              </button>
-            </form>
+            <KonumFiltreFormu initial={konumBaslangic} kategori={kategori} tur={tur} q={q} siralama={siralama} />
           </div>
         </aside>
 
         {/* SAĞ ANA VİTRİN */}
         <div className="min-w-0 flex-1 space-y-5">
-          {/* Üst Arama Çubuğu */}
-          <form
-            method="get"
-            className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
-          >
-            {kategori && <input type="hidden" name="kategori" value={kategori} />}
-            {tur && <input type="hidden" name="tur" value={tur} />}
-            <div className="relative flex-1">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
-              <input
-                name="q"
-                defaultValue={q ?? ""}
-                placeholder="Ne arıyorsun? (ör. kitap, laptop, masa...)"
-                className="w-full rounded-xl border border-[#E5E2D9] bg-white py-3 pl-10 pr-4 text-sm shadow-2xs outline-none focus:border-[#2D6A4F]"
-              />
-            </div>
-
-            <div className="relative sm:w-56">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500"
-              >
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <input
-                name="konum"
-                defaultValue={konum ?? ""}
-                placeholder="Tüm Şehirler / Semt"
-                className="w-full rounded-xl border border-[#E5E2D9] bg-white py-3 pl-10 pr-4 text-sm shadow-2xs outline-none focus:border-[#2D6A4F]"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="rounded-xl bg-[#1B4332] px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#2D6A4F]"
-            >
-              Ara
-            </button>
-          </form>
-
           {/* Yatay İkonlu Kategori Şeridi */}
-          <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-8">
+          <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-8">
             <Link
               href={filtreUrl({ kategori: undefined })}
-              className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 text-center text-xs transition ${
+              className={`flex min-w-[82px] shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 text-center text-xs transition sm:min-w-0 sm:shrink ${
                 !kategori
                   ? "border-[#74C69D] bg-[#E8F5EC] font-bold text-[#1B4332] shadow-2xs"
                   : "border-[#E5E2D9] bg-white font-medium text-gray-700 hover:border-[#74C69D]"
@@ -323,7 +379,7 @@ export default async function AnaSayfa({
                 <Link
                   key={k.deger}
                   href={filtreUrl({ kategori: aktif ? undefined : k.deger })}
-                  className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 text-center text-xs transition ${
+                  className={`flex min-w-[82px] shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 text-center text-xs transition sm:min-w-0 sm:shrink ${
                     aktif
                       ? "border-[#74C69D] bg-[#E8F5EC] font-bold text-[#1B4332] shadow-2xs"
                       : "border-[#E5E2D9] bg-white font-medium text-gray-700 hover:border-[#74C69D]"
@@ -343,7 +399,7 @@ export default async function AnaSayfa({
                 Yeni Eklenen İlanlar
               </h1>
               <span className="text-sm text-gray-500">
-                {ilanlar.length} ilan
+                {count ?? 0} ilan
               </span>
             </div>
 
@@ -375,7 +431,11 @@ export default async function AnaSayfa({
           </div>
 
           {/* İlan Kartları Vitrini */}
-          {ilanlar.length === 0 ? (
+          {error ? (
+            <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">
+              İlanlar şu anda yüklenemedi. Lütfen biraz sonra tekrar dene.
+            </div>
+          ) : ilanlar.length === 0 ? (
             <div className="rounded-2xl border border-[#E5E2D9] bg-white py-16 text-center">
               <p className="text-base font-semibold text-gray-700">
                 Şu an bu kriterlere uygun aktif ilan yok.
@@ -391,11 +451,22 @@ export default async function AnaSayfa({
               </Link>
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
               {ilanlar.map((ilan) => (
                 <IlanKarti key={ilan.id} ilan={ilan} />
               ))}
             </div>
+          )}
+          {!error && toplamSayfa > 1 && (
+            <nav aria-label="İlan sayfaları" className="flex items-center justify-center gap-3 pt-4">
+              {sayfaNo > 1 ? (
+                <Link href={filtreUrl({ sayfa: String(sayfaNo - 1) })} className="rounded-lg border px-4 py-2 text-sm">Önceki</Link>
+              ) : <span className="rounded-lg border px-4 py-2 text-sm text-gray-400">Önceki</span>}
+              <span className="text-sm text-gray-600">{sayfaNo} / {toplamSayfa}</span>
+              {sayfaNo < toplamSayfa ? (
+                <Link href={filtreUrl({ sayfa: String(sayfaNo + 1) })} className="rounded-lg border px-4 py-2 text-sm">Sonraki</Link>
+              ) : <span className="rounded-lg border px-4 py-2 text-sm text-gray-400">Sonraki</span>}
+            </nav>
           )}
         </div>
       </div>

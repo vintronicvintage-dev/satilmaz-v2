@@ -1,0 +1,4362 @@
+{
+  "province_id": 34,
+  "province_name": "İstanbul",
+  "districts": [
+    {
+      "id": 1103,
+      "name": "Adalar",
+      "neighborhoods": [
+        {
+          "id": 40139,
+          "name": "Burgazada"
+        },
+        {
+          "id": 40142,
+          "name": "Heybeliada"
+        },
+        {
+          "id": 40143,
+          "name": "Kınalıada"
+        },
+        {
+          "id": 40140,
+          "name": "Maden"
+        },
+        {
+          "id": 40141,
+          "name": "Nizam"
+        }
+      ]
+    },
+    {
+      "id": 2048,
+      "name": "Arnavutköy",
+      "neighborhoods": [
+        {
+          "id": 40490,
+          "name": "Adnan Menderes"
+        },
+        {
+          "id": 99359,
+          "name": "Anadolu"
+        },
+        {
+          "id": 40478,
+          "name": "Arnavutköy Merkez"
+        },
+        {
+          "id": 40482,
+          "name": "Atatürk"
+        },
+        {
+          "id": 191981,
+          "name": "Baklalı"
+        },
+        {
+          "id": 191983,
+          "name": "Balaban"
+        },
+        {
+          "id": 40483,
+          "name": "Boğazköy İstiklal"
+        },
+        {
+          "id": 40487,
+          "name": "Bolluca"
+        },
+        {
+          "id": 191985,
+          "name": "Boyalık"
+        },
+        {
+          "id": 40494,
+          "name": "Çilingir"
+        },
+        {
+          "id": 40910,
+          "name": "Deliklikaya"
+        },
+        {
+          "id": 40911,
+          "name": "Dursunköy"
+        },
+        {
+          "id": 40915,
+          "name": "Durusu"
+        },
+        {
+          "id": 40495,
+          "name": "Fatih"
+        },
+        {
+          "id": 191975,
+          "name": "Hacımaşlı"
+        },
+        {
+          "id": 40913,
+          "name": "Hadımköy"
+        },
+        {
+          "id": 40489,
+          "name": "Haraççı"
+        },
+        {
+          "id": 40912,
+          "name": "Hastane"
+        },
+        {
+          "id": 40486,
+          "name": "Hicret"
+        },
+        {
+          "id": 40481,
+          "name": "İmrahor"
+        },
+        {
+          "id": 40479,
+          "name": "İslambey"
+        },
+        {
+          "id": 191987,
+          "name": "Karaburun"
+        },
+        {
+          "id": 40488,
+          "name": "Karlıbayır"
+        },
+        {
+          "id": 40493,
+          "name": "Mareşal Fevzi Çakmak"
+        },
+        {
+          "id": 40485,
+          "name": "Mavigöl"
+        },
+        {
+          "id": 40491,
+          "name": "Mehmet Akif Ersoy"
+        },
+        {
+          "id": 99358,
+          "name": "Mustafa Kemal Paşa"
+        },
+        {
+          "id": 99357,
+          "name": "Nenehatun"
+        },
+        {
+          "id": 40906,
+          "name": "Ömerli"
+        },
+        {
+          "id": 40907,
+          "name": "Sazlıbosna"
+        },
+        {
+          "id": 40492,
+          "name": "Taşoluk"
+        },
+        {
+          "id": 191977,
+          "name": "Tayakadın"
+        },
+        {
+          "id": 40914,
+          "name": "Terkos"
+        },
+        {
+          "id": 191989,
+          "name": "Yassıören"
+        },
+        {
+          "id": 40480,
+          "name": "Yavuz Selim"
+        },
+        {
+          "id": 191979,
+          "name": "Yeniköy"
+        },
+        {
+          "id": 40908,
+          "name": "Yeşilbayır"
+        },
+        {
+          "id": 40484,
+          "name": "Yunus Emre"
+        }
+      ]
+    },
+    {
+      "id": 2049,
+      "name": "Ataşehir",
+      "neighborhoods": [
+        {
+          "id": 98687,
+          "name": "Aşıkveysel"
+        },
+        {
+          "id": 99749,
+          "name": "Atatürk"
+        },
+        {
+          "id": 40527,
+          "name": "Barbaros"
+        },
+        {
+          "id": 40793,
+          "name": "Esatpaşa"
+        },
+        {
+          "id": 40577,
+          "name": "Ferhatpaşa"
+        },
+        {
+          "id": 40795,
+          "name": "Fetih"
+        },
+        {
+          "id": 40530,
+          "name": "İçerenköy"
+        },
+        {
+          "id": 40534,
+          "name": "İnönü"
+        },
+        {
+          "id": 40533,
+          "name": "Kayışdağı"
+        },
+        {
+          "id": 40531,
+          "name": "Küçükbakkalköy"
+        },
+        {
+          "id": 99516,
+          "name": "Mevlana"
+        },
+        {
+          "id": 99519,
+          "name": "Mimar Sinan"
+        },
+        {
+          "id": 40740,
+          "name": "Mustafa Kemal"
+        },
+        {
+          "id": 40816,
+          "name": "Örnek"
+        },
+        {
+          "id": 40746,
+          "name": "Yeni Çamlıca"
+        },
+        {
+          "id": 40526,
+          "name": "Yenisahra"
+        },
+        {
+          "id": 99517,
+          "name": "Yenişehir"
+        }
+      ]
+    },
+    {
+      "id": 2003,
+      "name": "Avcılar",
+      "neighborhoods": [
+        {
+          "id": 40146,
+          "name": "Ambarlı"
+        },
+        {
+          "id": 40148,
+          "name": "Cihangir"
+        },
+        {
+          "id": 40147,
+          "name": "Denizköşkler"
+        },
+        {
+          "id": 40152,
+          "name": "Firuzköy"
+        },
+        {
+          "id": 40151,
+          "name": "Gümüşpala"
+        },
+        {
+          "id": 40145,
+          "name": "Merkez"
+        },
+        {
+          "id": 40150,
+          "name": "Mustafa Kemalpaşa"
+        },
+        {
+          "id": 40154,
+          "name": "Tahtakale"
+        },
+        {
+          "id": 40149,
+          "name": "Üniversite"
+        },
+        {
+          "id": 40153,
+          "name": "Yeşilkent"
+        }
+      ]
+    },
+    {
+      "id": 2004,
+      "name": "Bağcılar",
+      "neighborhoods": [
+        {
+          "id": 40176,
+          "name": "100. Yıl"
+        },
+        {
+          "id": 40169,
+          "name": "15 Temmuz"
+        },
+        {
+          "id": 40155,
+          "name": "Bağlar"
+        },
+        {
+          "id": 40157,
+          "name": "Barbaros"
+        },
+        {
+          "id": 40163,
+          "name": "Çınar"
+        },
+        {
+          "id": 40171,
+          "name": "Demirkapı"
+        },
+        {
+          "id": 40172,
+          "name": "Fatih"
+        },
+        {
+          "id": 40173,
+          "name": "Fevzi Çakmak"
+        },
+        {
+          "id": 40175,
+          "name": "Göztepe"
+        },
+        {
+          "id": 40168,
+          "name": "Güneşli"
+        },
+        {
+          "id": 40156,
+          "name": "Hürriyet"
+        },
+        {
+          "id": 40159,
+          "name": "İnönü"
+        },
+        {
+          "id": 40158,
+          "name": "Kazım Karabekir"
+        },
+        {
+          "id": 40174,
+          "name": "Kemalpaşa"
+        },
+        {
+          "id": 40166,
+          "name": "Kirazlı"
+        },
+        {
+          "id": 40170,
+          "name": "Mahmutbey"
+        },
+        {
+          "id": 40162,
+          "name": "Merkez"
+        },
+        {
+          "id": 40164,
+          "name": "Sancaktepe"
+        },
+        {
+          "id": 40165,
+          "name": "Yavuz Selim"
+        },
+        {
+          "id": 40161,
+          "name": "Yenigün"
+        },
+        {
+          "id": 40167,
+          "name": "Yenimahalle"
+        },
+        {
+          "id": 40160,
+          "name": "Yıldıztepe"
+        }
+      ]
+    },
+    {
+      "id": 2005,
+      "name": "Bahçelievler",
+      "neighborhoods": [
+        {
+          "id": 40177,
+          "name": "Bahçelievler"
+        },
+        {
+          "id": 40181,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 40184,
+          "name": "Çobançeşme"
+        },
+        {
+          "id": 40185,
+          "name": "Fevzi Çakmak"
+        },
+        {
+          "id": 40187,
+          "name": "Hürriyet"
+        },
+        {
+          "id": 40182,
+          "name": "Kocasinan Merkez"
+        },
+        {
+          "id": 40179,
+          "name": "Siyavuşpaşa"
+        },
+        {
+          "id": 40180,
+          "name": "Soğanlı"
+        },
+        {
+          "id": 40178,
+          "name": "Şirinevler"
+        },
+        {
+          "id": 40183,
+          "name": "Yenibosna Merkez"
+        },
+        {
+          "id": 40186,
+          "name": "Zafer"
+        }
+      ]
+    },
+    {
+      "id": 1166,
+      "name": "Bakırköy",
+      "neighborhoods": [
+        {
+          "id": 40202,
+          "name": "Ataköy 1. Kısım"
+        },
+        {
+          "id": 40194,
+          "name": "Ataköy 2-5-6. Kısım"
+        },
+        {
+          "id": 40201,
+          "name": "Ataköy 3-4-11. Kısım"
+        },
+        {
+          "id": 40196,
+          "name": "Ataköy 7-8-9-10. Kısım"
+        },
+        {
+          "id": 40200,
+          "name": "Basınköy"
+        },
+        {
+          "id": 40192,
+          "name": "Cevizlik"
+        },
+        {
+          "id": 40197,
+          "name": "Kartaltepe"
+        },
+        {
+          "id": 40188,
+          "name": "Osmaniye"
+        },
+        {
+          "id": 40191,
+          "name": "Sakızağacı"
+        },
+        {
+          "id": 40199,
+          "name": "Şenlikköy"
+        },
+        {
+          "id": 40190,
+          "name": "Yenimahalle"
+        },
+        {
+          "id": 40189,
+          "name": "Yeşilköy"
+        },
+        {
+          "id": 140052,
+          "name": "Yeşilköy Sb"
+        },
+        {
+          "id": 40195,
+          "name": "Yeşilyurt"
+        },
+        {
+          "id": 40193,
+          "name": "Zeytinlik"
+        },
+        {
+          "id": 40198,
+          "name": "Zuhuratbaba"
+        }
+      ]
+    },
+    {
+      "id": 2050,
+      "name": "Başakşehir",
+      "neighborhoods": [
+        {
+          "id": 40598,
+          "name": "Altınşehir"
+        },
+        {
+          "id": 40871,
+          "name": "Bahçeşehir 1. Kısım"
+        },
+        {
+          "id": 40872,
+          "name": "Bahçeşehir 2. Kısım"
+        },
+        {
+          "id": 40357,
+          "name": "Başak"
+        },
+        {
+          "id": 40581,
+          "name": "Başakşehir"
+        },
+        {
+          "id": 40597,
+          "name": "Güvercintepe"
+        },
+        {
+          "id": 139666,
+          "name": "İkitelli Osb"
+        },
+        {
+          "id": 40583,
+          "name": "Kayabaşı"
+        },
+        {
+          "id": 40584,
+          "name": "Şahintepe"
+        },
+        {
+          "id": 191991,
+          "name": "Şamlar"
+        },
+        {
+          "id": 40585,
+          "name": "Ziya Gökalp"
+        }
+      ]
+    },
+    {
+      "id": 1886,
+      "name": "Bayrampaşa",
+      "neighborhoods": [
+        {
+          "id": 40207,
+          "name": "Altıntepsi"
+        },
+        {
+          "id": 40203,
+          "name": "Cevatpaşa"
+        },
+        {
+          "id": 40209,
+          "name": "İsmet Paşa"
+        },
+        {
+          "id": 40211,
+          "name": "Kartaltepe"
+        },
+        {
+          "id": 40212,
+          "name": "Kocatepe"
+        },
+        {
+          "id": 40213,
+          "name": "Muratpaşa"
+        },
+        {
+          "id": 40204,
+          "name": "Orta"
+        },
+        {
+          "id": 40206,
+          "name": "Terazidere"
+        },
+        {
+          "id": 40205,
+          "name": "Vatan"
+        },
+        {
+          "id": 40208,
+          "name": "Yenidoğan"
+        },
+        {
+          "id": 40210,
+          "name": "Yıldırım"
+        }
+      ]
+    },
+    {
+      "id": 1183,
+      "name": "Beşiktaş",
+      "neighborhoods": [
+        {
+          "id": 40219,
+          "name": "Abbasağa"
+        },
+        {
+          "id": 40234,
+          "name": "Akat"
+        },
+        {
+          "id": 40231,
+          "name": "Arnavutköy"
+        },
+        {
+          "id": 40223,
+          "name": "Balmumcu"
+        },
+        {
+          "id": 40232,
+          "name": "Bebek"
+        },
+        {
+          "id": 40217,
+          "name": "Cihannüma"
+        },
+        {
+          "id": 40221,
+          "name": "Dikilitaş"
+        },
+        {
+          "id": 40233,
+          "name": "Etiler"
+        },
+        {
+          "id": 40222,
+          "name": "Gayrettepe"
+        },
+        {
+          "id": 40236,
+          "name": "Konaklar"
+        },
+        {
+          "id": 40228,
+          "name": "Kuruçeşme"
+        },
+        {
+          "id": 40229,
+          "name": "Kültür"
+        },
+        {
+          "id": 40226,
+          "name": "Levazım"
+        },
+        {
+          "id": 40235,
+          "name": "Levent"
+        },
+        {
+          "id": 40224,
+          "name": "Mecidiye"
+        },
+        {
+          "id": 40216,
+          "name": "Muradiye"
+        },
+        {
+          "id": 40230,
+          "name": "Nisbetiye"
+        },
+        {
+          "id": 40225,
+          "name": "Ortaköy"
+        },
+        {
+          "id": 40215,
+          "name": "Sinanpaşa"
+        },
+        {
+          "id": 40218,
+          "name": "Türkali"
+        },
+        {
+          "id": 40227,
+          "name": "Ulus"
+        },
+        {
+          "id": 40214,
+          "name": "Vişnezade"
+        },
+        {
+          "id": 40220,
+          "name": "Yıldız"
+        }
+      ]
+    },
+    {
+      "id": 1185,
+      "name": "Beykoz",
+      "neighborhoods": [
+        {
+          "id": 40250,
+          "name": "Acarlar"
+        },
+        {
+          "id": 191701,
+          "name": "Akbaba"
+        },
+        {
+          "id": 191703,
+          "name": "Alibahadır"
+        },
+        {
+          "id": 40243,
+          "name": "Anadolu Hisarı"
+        },
+        {
+          "id": 40256,
+          "name": "Anadolu Kavağı"
+        },
+        {
+          "id": 191705,
+          "name": "Anadolufeneri"
+        },
+        {
+          "id": 40257,
+          "name": "Baklacı"
+        },
+        {
+          "id": 191725,
+          "name": "Bozhane"
+        },
+        {
+          "id": 191727,
+          "name": "Cumhuriyetköy"
+        },
+        {
+          "id": 40253,
+          "name": "Çamlıbahçe"
+        },
+        {
+          "id": 40259,
+          "name": "Çavuşbaşı Çiftlik"
+        },
+        {
+          "id": 40258,
+          "name": "Çengeldere"
+        },
+        {
+          "id": 40240,
+          "name": "Çiğdem"
+        },
+        {
+          "id": 40241,
+          "name": "Çubuklu"
+        },
+        {
+          "id": 191709,
+          "name": "Dereseki"
+        },
+        {
+          "id": 191711,
+          "name": "Elmalı"
+        },
+        {
+          "id": 40260,
+          "name": "Fatih"
+        },
+        {
+          "id": 40244,
+          "name": "Göksu"
+        },
+        {
+          "id": 191729,
+          "name": "Göllü"
+        },
+        {
+          "id": 191713,
+          "name": "Görele"
+        },
+        {
+          "id": 40246,
+          "name": "Göztepe"
+        },
+        {
+          "id": 40237,
+          "name": "Gümüşsuyu"
+        },
+        {
+          "id": 40238,
+          "name": "İncirköy"
+        },
+        {
+          "id": 191731,
+          "name": "İshaklı"
+        },
+        {
+          "id": 40242,
+          "name": "Kanlıca"
+        },
+        {
+          "id": 40247,
+          "name": "Kavacık"
+        },
+        {
+          "id": 191715,
+          "name": "Kaynarca"
+        },
+        {
+          "id": 191733,
+          "name": "Kılıçlı"
+        },
+        {
+          "id": 191723,
+          "name": "Mahmutşevketpaşa"
+        },
+        {
+          "id": 40251,
+          "name": "Merkez"
+        },
+        {
+          "id": 40254,
+          "name": "Ortaçeşme"
+        },
+        {
+          "id": 191735,
+          "name": "Öğümce"
+        },
+        {
+          "id": 191721,
+          "name": "Örnekköy"
+        },
+        {
+          "id": 40239,
+          "name": "Paşabahçe"
+        },
+        {
+          "id": 191737,
+          "name": "Paşamandıra"
+        },
+        {
+          "id": 191717,
+          "name": "Polonezköy"
+        },
+        {
+          "id": 191719,
+          "name": "Poyrazköy"
+        },
+        {
+          "id": 191707,
+          "name": "Riva"
+        },
+        {
+          "id": 40248,
+          "name": "Rüzgarlıbahçe"
+        },
+        {
+          "id": 40249,
+          "name": "Soğuksu"
+        },
+        {
+          "id": 40255,
+          "name": "Tokatköy"
+        },
+        {
+          "id": 40252,
+          "name": "Yalıköy"
+        },
+        {
+          "id": 40261,
+          "name": "Yavuz Selim"
+        },
+        {
+          "id": 40245,
+          "name": "Yeni Mahalle"
+        },
+        {
+          "id": 191739,
+          "name": "Zerzavatçı"
+        }
+      ]
+    },
+    {
+      "id": 2051,
+      "name": "Beylikdüzü",
+      "neighborhoods": [
+        {
+          "id": 40869,
+          "name": "Adnan Kahveci"
+        },
+        {
+          "id": 40875,
+          "name": "Barış"
+        },
+        {
+          "id": 40896,
+          "name": "Beylikdüzüosb"
+        },
+        {
+          "id": 40877,
+          "name": "Büyükşehir"
+        },
+        {
+          "id": 40874,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 40870,
+          "name": "Dereağzı"
+        },
+        {
+          "id": 40867,
+          "name": "Gürpınar"
+        },
+        {
+          "id": 40873,
+          "name": "Kavaklı"
+        },
+        {
+          "id": 40893,
+          "name": "Marmara"
+        },
+        {
+          "id": 40876,
+          "name": "Sahil"
+        },
+        {
+          "id": 40894,
+          "name": "Yakuplu"
+        }
+      ]
+    },
+    {
+      "id": 1186,
+      "name": "Beyoğlu",
+      "neighborhoods": [
+        {
+          "id": 40299,
+          "name": "Arap Cami"
+        },
+        {
+          "id": 40281,
+          "name": "Asmalı Mescit"
+        },
+        {
+          "id": 40300,
+          "name": "Bedrettin"
+        },
+        {
+          "id": 40298,
+          "name": "Bereketzade"
+        },
+        {
+          "id": 40291,
+          "name": "Bostan"
+        },
+        {
+          "id": 40292,
+          "name": "Bülbül"
+        },
+        {
+          "id": 40301,
+          "name": "Camiikebir"
+        },
+        {
+          "id": 40275,
+          "name": "Cihangir"
+        },
+        {
+          "id": 40283,
+          "name": "Çatma Mescit"
+        },
+        {
+          "id": 40293,
+          "name": "Çukur"
+        },
+        {
+          "id": 40269,
+          "name": "Emekyemez"
+        },
+        {
+          "id": 40282,
+          "name": "Evliya Çelebi"
+        },
+        {
+          "id": 40262,
+          "name": "Fetihtepe"
+        },
+        {
+          "id": 40276,
+          "name": "Firuzağa"
+        },
+        {
+          "id": 40278,
+          "name": "Gümüşsuyu"
+        },
+        {
+          "id": 40280,
+          "name": "Hacıahmet"
+        },
+        {
+          "id": 40285,
+          "name": "Hacımimi"
+        },
+        {
+          "id": 40304,
+          "name": "Halıcıoğlu"
+        },
+        {
+          "id": 40272,
+          "name": "Hüseyinağa"
+        },
+        {
+          "id": 40279,
+          "name": "İstiklal"
+        },
+        {
+          "id": 40267,
+          "name": "Kadımehmet Efendi"
+        },
+        {
+          "id": 40270,
+          "name": "Kalyoncu Kulluğu"
+        },
+        {
+          "id": 40271,
+          "name": "Kamer Hatun"
+        },
+        {
+          "id": 40264,
+          "name": "Kaptanpaşa"
+        },
+        {
+          "id": 40274,
+          "name": "Katipmustafa Çelebi"
+        },
+        {
+          "id": 40302,
+          "name": "Keçeci Piri"
+        },
+        {
+          "id": 40297,
+          "name": "Kemankeş Karamustafapaşa"
+        },
+        {
+          "id": 40296,
+          "name": "Kılıçali Paşa"
+        },
+        {
+          "id": 40277,
+          "name": "Kocatepe"
+        },
+        {
+          "id": 40266,
+          "name": "Kulaksız"
+        },
+        {
+          "id": 40288,
+          "name": "Kuloğlu"
+        },
+        {
+          "id": 40268,
+          "name": "Küçük Piyale"
+        },
+        {
+          "id": 40286,
+          "name": "Müeyyetzade"
+        },
+        {
+          "id": 40294,
+          "name": "Ömer Avni"
+        },
+        {
+          "id": 40305,
+          "name": "Örnektepe"
+        },
+        {
+          "id": 40303,
+          "name": "Piripaşa"
+        },
+        {
+          "id": 40263,
+          "name": "Piyalepaşa"
+        },
+        {
+          "id": 40295,
+          "name": "Pürtelaş Hasan Efendi"
+        },
+        {
+          "id": 40289,
+          "name": "Sururi Mehmet Efendi"
+        },
+        {
+          "id": 40306,
+          "name": "Sütlüce"
+        },
+        {
+          "id": 40284,
+          "name": "Şahkulu"
+        },
+        {
+          "id": 40273,
+          "name": "Şehit Muhtar"
+        },
+        {
+          "id": 40287,
+          "name": "Tomtom"
+        },
+        {
+          "id": 40290,
+          "name": "Yahya Kahya"
+        },
+        {
+          "id": 40265,
+          "name": "Yenişehir"
+        }
+      ]
+    },
+    {
+      "id": 1782,
+      "name": "Büyükçekmece",
+      "neighborhoods": [
+        {
+          "id": 40850,
+          "name": "19 Mayıs"
+        },
+        {
+          "id": 40891,
+          "name": "Ahmediye"
+        },
+        {
+          "id": 40844,
+          "name": "Alkent 2000"
+        },
+        {
+          "id": 40845,
+          "name": "Atatürk"
+        },
+        {
+          "id": 40882,
+          "name": "Bahçelievler"
+        },
+        {
+          "id": 40928,
+          "name": "Celaliye"
+        },
+        {
+          "id": 40846,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 99334,
+          "name": "Çakmaklı"
+        },
+        {
+          "id": 40847,
+          "name": "Dizdariye"
+        },
+        {
+          "id": 40886,
+          "name": "Ekinoba"
+        },
+        {
+          "id": 40848,
+          "name": "Fatih"
+        },
+        {
+          "id": 40883,
+          "name": "Güzelce"
+        },
+        {
+          "id": 40889,
+          "name": "Hürriyet"
+        },
+        {
+          "id": 40929,
+          "name": "Kamiloba"
+        },
+        {
+          "id": 40849,
+          "name": "Karaağaç"
+        },
+        {
+          "id": 40884,
+          "name": "Kumburgaz"
+        },
+        {
+          "id": 140376,
+          "name": "Mimaroba"
+        },
+        {
+          "id": 40887,
+          "name": "Mimarsinan"
+        },
+        {
+          "id": 40888,
+          "name": "Murat Çesme"
+        },
+        {
+          "id": 40868,
+          "name": "Pınartepe"
+        },
+        {
+          "id": 140374,
+          "name": "Sinanoba"
+        },
+        {
+          "id": 40892,
+          "name": "Türkoba"
+        },
+        {
+          "id": 40890,
+          "name": "Ulus"
+        },
+        {
+          "id": 40885,
+          "name": "Yenimahalle"
+        }
+      ]
+    },
+    {
+      "id": 1237,
+      "name": "Çatalca",
+      "neighborhoods": [
+        {
+          "id": 191781,
+          "name": "Akalan"
+        },
+        {
+          "id": 40903,
+          "name": "Atatürk"
+        },
+        {
+          "id": 191783,
+          "name": "Aydınlar"
+        },
+        {
+          "id": 40902,
+          "name": "Bahşayiş"
+        },
+        {
+          "id": 191821,
+          "name": "Başak"
+        },
+        {
+          "id": 191823,
+          "name": "Belgrat"
+        },
+        {
+          "id": 191825,
+          "name": "Celepköy"
+        },
+        {
+          "id": 40899,
+          "name": "Çakıl"
+        },
+        {
+          "id": 191785,
+          "name": "Çanakça"
+        },
+        {
+          "id": 40917,
+          "name": "Çiftlikköy"
+        },
+        {
+          "id": 191787,
+          "name": "Dağyenice"
+        },
+        {
+          "id": 191789,
+          "name": "Elbasan"
+        },
+        {
+          "id": 40904,
+          "name": "Fatih"
+        },
+        {
+          "id": 40897,
+          "name": "Ferhatpaşa"
+        },
+        {
+          "id": 140074,
+          "name": "Ferhatpaşa Sb"
+        },
+        {
+          "id": 191791,
+          "name": "Gökçeali"
+        },
+        {
+          "id": 191793,
+          "name": "Gümüşpınar"
+        },
+        {
+          "id": 191795,
+          "name": "Hallaçlı"
+        },
+        {
+          "id": 191827,
+          "name": "Hisarbeyli"
+        },
+        {
+          "id": 191797,
+          "name": "İhsaniye"
+        },
+        {
+          "id": 191799,
+          "name": "İnceğiz"
+        },
+        {
+          "id": 40900,
+          "name": "İzzettin"
+        },
+        {
+          "id": 191801,
+          "name": "Kabakça"
+        },
+        {
+          "id": 40898,
+          "name": "Kaleiçi"
+        },
+        {
+          "id": 191803,
+          "name": "Kalfa"
+        },
+        {
+          "id": 40916,
+          "name": "Karacaköy Merkez"
+        },
+        {
+          "id": 191829,
+          "name": "Karamandere"
+        },
+        {
+          "id": 191805,
+          "name": "Kestanelik"
+        },
+        {
+          "id": 191807,
+          "name": "Kızılcaali"
+        },
+        {
+          "id": 40905,
+          "name": "Muratbey Merkez"
+        },
+        {
+          "id": 40909,
+          "name": "Nakkaş"
+        },
+        {
+          "id": 191809,
+          "name": "Oklalı"
+        },
+        {
+          "id": 191831,
+          "name": "Ormanlı"
+        },
+        {
+          "id": 40901,
+          "name": "Ovayenice"
+        },
+        {
+          "id": 191811,
+          "name": "Örcünlü"
+        },
+        {
+          "id": 191813,
+          "name": "Örencik"
+        },
+        {
+          "id": 191815,
+          "name": "Subaşı"
+        },
+        {
+          "id": 191833,
+          "name": "Yalıköy"
+        },
+        {
+          "id": 191817,
+          "name": "Yaylacık"
+        },
+        {
+          "id": 191819,
+          "name": "Yazlık"
+        }
+      ]
+    },
+    {
+      "id": 2052,
+      "name": "Çekmeköy",
+      "neighborhoods": [
+        {
+          "id": 40749,
+          "name": "Alemdağ"
+        },
+        {
+          "id": 40766,
+          "name": "Aydınlar"
+        },
+        {
+          "id": 40769,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 40753,
+          "name": "Çamlık"
+        },
+        {
+          "id": 40750,
+          "name": "Çatalmeşe"
+        },
+        {
+          "id": 40751,
+          "name": "Ekşioğlu"
+        },
+        {
+          "id": 40768,
+          "name": "Güngören"
+        },
+        {
+          "id": 40754,
+          "name": "Hamidiye"
+        },
+        {
+          "id": 191993,
+          "name": "Hüseyinli"
+        },
+        {
+          "id": 40770,
+          "name": "Kirazlıdere"
+        },
+        {
+          "id": 191995,
+          "name": "Koçullu"
+        },
+        {
+          "id": 40755,
+          "name": "Mehmet Akif"
+        },
+        {
+          "id": 40756,
+          "name": "Merkez"
+        },
+        {
+          "id": 40757,
+          "name": "Mimar Sinan"
+        },
+        {
+          "id": 40752,
+          "name": "Nişantepe"
+        },
+        {
+          "id": 40758,
+          "name": "Ömerli"
+        },
+        {
+          "id": 191997,
+          "name": "Reşadiye"
+        },
+        {
+          "id": 191999,
+          "name": "Sırapınar"
+        },
+        {
+          "id": 40767,
+          "name": "Soğukpınar"
+        },
+        {
+          "id": 40764,
+          "name": "Sultançiftliği"
+        },
+        {
+          "id": 40765,
+          "name": "Taşdelen"
+        }
+      ]
+    },
+    {
+      "id": 2016,
+      "name": "Esenler",
+      "neighborhoods": [
+        {
+          "id": 317396,
+          "name": "15 Temmuz"
+        },
+        {
+          "id": 40354,
+          "name": "Atışalanı"
+        },
+        {
+          "id": 40348,
+          "name": "Birlik"
+        },
+        {
+          "id": 40340,
+          "name": "Çifte Havuzlar"
+        },
+        {
+          "id": 40342,
+          "name": "Davutpaşa"
+        },
+        {
+          "id": 40350,
+          "name": "Fatih"
+        },
+        {
+          "id": 40345,
+          "name": "Fevzi Çakmak"
+        },
+        {
+          "id": 40346,
+          "name": "Kazım Karabekir"
+        },
+        {
+          "id": 40352,
+          "name": "Kemer"
+        },
+        {
+          "id": 40347,
+          "name": "Menderes"
+        },
+        {
+          "id": 40341,
+          "name": "Mimar Sinan"
+        },
+        {
+          "id": 40344,
+          "name": "Namık Kemal"
+        },
+        {
+          "id": 40343,
+          "name": "Nine Hatun"
+        },
+        {
+          "id": 40355,
+          "name": "Oruçreis"
+        },
+        {
+          "id": 40351,
+          "name": "Tuna"
+        },
+        {
+          "id": 40353,
+          "name": "Turgut Reis"
+        },
+        {
+          "id": 40349,
+          "name": "Yavuz Selim"
+        }
+      ]
+    },
+    {
+      "id": 2053,
+      "name": "Esenyurt",
+      "neighborhoods": [
+        {
+          "id": 40880,
+          "name": "Akçaburgaz"
+        },
+        {
+          "id": 181498,
+          "name": "Akevler"
+        },
+        {
+          "id": 181504,
+          "name": "Akşemseddin"
+        },
+        {
+          "id": 40861,
+          "name": "Ardıçlı"
+        },
+        {
+          "id": 181518,
+          "name": "Aşık Veysel"
+        },
+        {
+          "id": 40881,
+          "name": "Atatürk"
+        },
+        {
+          "id": 181510,
+          "name": "Balıkyolu"
+        },
+        {
+          "id": 181488,
+          "name": "Barbaros Hayrettin Paşa"
+        },
+        {
+          "id": 181526,
+          "name": "Battalgazi"
+        },
+        {
+          "id": 40865,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 181514,
+          "name": "Çınar"
+        },
+        {
+          "id": 40862,
+          "name": "Esenkent"
+        },
+        {
+          "id": 40851,
+          "name": "Fatih"
+        },
+        {
+          "id": 181490,
+          "name": "Gökevler"
+        },
+        {
+          "id": 40895,
+          "name": "Güzelyurt"
+        },
+        {
+          "id": 181482,
+          "name": "Hürriyet"
+        },
+        {
+          "id": 40852,
+          "name": "İncirtepe"
+        },
+        {
+          "id": 40853,
+          "name": "İnönü"
+        },
+        {
+          "id": 40879,
+          "name": "İstiklal"
+        },
+        {
+          "id": 181522,
+          "name": "Koza"
+        },
+        {
+          "id": 181494,
+          "name": "Mehmet Akif Ersoy"
+        },
+        {
+          "id": 40854,
+          "name": "Mehterçeşme"
+        },
+        {
+          "id": 40855,
+          "name": "Merkez"
+        },
+        {
+          "id": 181492,
+          "name": "Mevlana"
+        },
+        {
+          "id": 40856,
+          "name": "Namık Kemal"
+        },
+        {
+          "id": 181484,
+          "name": "Necip Fazıl Kısakürek"
+        },
+        {
+          "id": 40863,
+          "name": "Orhan Gazi"
+        },
+        {
+          "id": 181480,
+          "name": "Osmangazi"
+        },
+        {
+          "id": 40857,
+          "name": "Örnek"
+        },
+        {
+          "id": 40864,
+          "name": "Pınar"
+        },
+        {
+          "id": 181486,
+          "name": "Piri Reis"
+        },
+        {
+          "id": 40858,
+          "name": "Saadetdere"
+        },
+        {
+          "id": 181516,
+          "name": "Selahaddin Eyyubi"
+        },
+        {
+          "id": 181508,
+          "name": "Sultaniye"
+        },
+        {
+          "id": 181512,
+          "name": "Süleymaniye"
+        },
+        {
+          "id": 181524,
+          "name": "Şehitler"
+        },
+        {
+          "id": 40859,
+          "name": "Talatpaşa"
+        },
+        {
+          "id": 181502,
+          "name": "Turgut Özal"
+        },
+        {
+          "id": 181496,
+          "name": "Üçevler"
+        },
+        {
+          "id": 40860,
+          "name": "Yenikent"
+        },
+        {
+          "id": 40866,
+          "name": "Yeşilkent"
+        },
+        {
+          "id": 181506,
+          "name": "Yunus Emre"
+        },
+        {
+          "id": 181500,
+          "name": "Zafer"
+        }
+      ]
+    },
+    {
+      "id": 1325,
+      "name": "Eyüpsultan",
+      "neighborhoods": [
+        {
+          "id": 116251,
+          "name": "5.levent"
+        },
+        {
+          "id": 191741,
+          "name": "Ağaçlı"
+        },
+        {
+          "id": 191743,
+          "name": "Akpınar"
+        },
+        {
+          "id": 40358,
+          "name": "Akşemsettin"
+        },
+        {
+          "id": 40359,
+          "name": "Alibeyköy"
+        },
+        {
+          "id": 40360,
+          "name": "Çırçır"
+        },
+        {
+          "id": 191745,
+          "name": "Çiftalan"
+        },
+        {
+          "id": 40361,
+          "name": "Defterdar"
+        },
+        {
+          "id": 40362,
+          "name": "Düğmeciler"
+        },
+        {
+          "id": 40363,
+          "name": "Emniyettepe"
+        },
+        {
+          "id": 40364,
+          "name": "Esentepe"
+        },
+        {
+          "id": 40379,
+          "name": "Göktürk Merkez"
+        },
+        {
+          "id": 40366,
+          "name": "Güzeltepe"
+        },
+        {
+          "id": 191747,
+          "name": "Işıklar"
+        },
+        {
+          "id": 191749,
+          "name": "İhsaniye"
+        },
+        {
+          "id": 40367,
+          "name": "İslambey"
+        },
+        {
+          "id": 40368,
+          "name": "Karadolap"
+        },
+        {
+          "id": 40365,
+          "name": "Merkez"
+        },
+        {
+          "id": 40369,
+          "name": "Mimar Sinan"
+        },
+        {
+          "id": 40370,
+          "name": "Mithatpaşa"
+        },
+        {
+          "id": 40371,
+          "name": "Nişancı"
+        },
+        {
+          "id": 191751,
+          "name": "Odayeri"
+        },
+        {
+          "id": 191753,
+          "name": "Pirinççi"
+        },
+        {
+          "id": 40372,
+          "name": "Rami Cuma"
+        },
+        {
+          "id": 40373,
+          "name": "Rami Yeni"
+        },
+        {
+          "id": 40374,
+          "name": "Sakarya"
+        },
+        {
+          "id": 40375,
+          "name": "Silahtarağa"
+        },
+        {
+          "id": 40376,
+          "name": "Topçular"
+        },
+        {
+          "id": 40378,
+          "name": "Yeşilpınar"
+        }
+      ]
+    },
+    {
+      "id": 1327,
+      "name": "Fatih",
+      "neighborhoods": [
+        {
+          "id": 99127,
+          "name": "Aksaray"
+        },
+        {
+          "id": 99137,
+          "name": "Akşemsettin"
+        },
+        {
+          "id": 40307,
+          "name": "Alemdar"
+        },
+        {
+          "id": 99141,
+          "name": "Ali Kuşçu"
+        },
+        {
+          "id": 99140,
+          "name": "Atikali"
+        },
+        {
+          "id": 99146,
+          "name": "Ayvansaray"
+        },
+        {
+          "id": 40308,
+          "name": "Balabanağa"
+        },
+        {
+          "id": 99145,
+          "name": "Balat"
+        },
+        {
+          "id": 40309,
+          "name": "Beyazıt"
+        },
+        {
+          "id": 40310,
+          "name": "Binbirdirek"
+        },
+        {
+          "id": 40311,
+          "name": "Cankurtaran"
+        },
+        {
+          "id": 99128,
+          "name": "Cerrahpaşa"
+        },
+        {
+          "id": 99143,
+          "name": "Cibali"
+        },
+        {
+          "id": 40312,
+          "name": "Demirtaş"
+        },
+        {
+          "id": 40422,
+          "name": "Derviş Ali"
+        },
+        {
+          "id": 40313,
+          "name": "Emin Sinan"
+        },
+        {
+          "id": 40314,
+          "name": "Hacı Kadın"
+        },
+        {
+          "id": 99129,
+          "name": "Haseki Sultan"
+        },
+        {
+          "id": 99138,
+          "name": "Hırka-İ Şerif"
+        },
+        {
+          "id": 40315,
+          "name": "Hobyar"
+        },
+        {
+          "id": 40316,
+          "name": "Hoca Gıyasettin"
+        },
+        {
+          "id": 40317,
+          "name": "Hocapaşa"
+        },
+        {
+          "id": 40397,
+          "name": "İskenderpaşa"
+        },
+        {
+          "id": 40319,
+          "name": "Kalenderhane"
+        },
+        {
+          "id": 99139,
+          "name": "Karagümrük"
+        },
+        {
+          "id": 40320,
+          "name": "Katip Kasım"
+        },
+        {
+          "id": 40318,
+          "name": "Kemalpaşa"
+        },
+        {
+          "id": 40390,
+          "name": "Koca Mustafapaşa"
+        },
+        {
+          "id": 40321,
+          "name": "Küçük Ayasofya"
+        },
+        {
+          "id": 40322,
+          "name": "Mercan"
+        },
+        {
+          "id": 40323,
+          "name": "Mesihpaşa"
+        },
+        {
+          "id": 99134,
+          "name": "Mevlanakapı"
+        },
+        {
+          "id": 40324,
+          "name": "Mimar Hayrettin"
+        },
+        {
+          "id": 40325,
+          "name": "Mimar Kemalettin"
+        },
+        {
+          "id": 40326,
+          "name": "Molla Fenari"
+        },
+        {
+          "id": 99136,
+          "name": "Molla Gürani"
+        },
+        {
+          "id": 40327,
+          "name": "Molla Hüsrev"
+        },
+        {
+          "id": 40328,
+          "name": "Muhsine Hatun"
+        },
+        {
+          "id": 40329,
+          "name": "Nişanca"
+        },
+        {
+          "id": 40330,
+          "name": "Rüstempaşa"
+        },
+        {
+          "id": 40331,
+          "name": "Saraç İshak"
+        },
+        {
+          "id": 40332,
+          "name": "Sarıdemir"
+        },
+        {
+          "id": 40387,
+          "name": "Seyyid Ömer"
+        },
+        {
+          "id": 99132,
+          "name": "Silivrikapı"
+        },
+        {
+          "id": 40333,
+          "name": "Sultan Ahmet"
+        },
+        {
+          "id": 40334,
+          "name": "Sururi"
+        },
+        {
+          "id": 40335,
+          "name": "Süleymaniye"
+        },
+        {
+          "id": 99131,
+          "name": "Sümbül Efendi"
+        },
+        {
+          "id": 99133,
+          "name": "Şehremini"
+        },
+        {
+          "id": 40336,
+          "name": "Şehsuvar Bey"
+        },
+        {
+          "id": 40337,
+          "name": "Tahtakale"
+        },
+        {
+          "id": 40338,
+          "name": "Taya Hatun"
+        },
+        {
+          "id": 99135,
+          "name": "Topkapı"
+        },
+        {
+          "id": 40339,
+          "name": "Yavuz Sinan"
+        },
+        {
+          "id": 99144,
+          "name": "Yavuz Sultan Selim"
+        },
+        {
+          "id": 99130,
+          "name": "Yedikule"
+        },
+        {
+          "id": 99142,
+          "name": "Zeyrek"
+        }
+      ]
+    },
+    {
+      "id": 1336,
+      "name": "Gaziosmanpaşa",
+      "neighborhoods": [
+        {
+          "id": 40454,
+          "name": "Bağlarbaşı"
+        },
+        {
+          "id": 40459,
+          "name": "Barbaros Hayrettin Paşa"
+        },
+        {
+          "id": 40457,
+          "name": "Fevzi Çakmak"
+        },
+        {
+          "id": 40458,
+          "name": "Hürriyet"
+        },
+        {
+          "id": 40464,
+          "name": "Karadeniz"
+        },
+        {
+          "id": 40463,
+          "name": "Karayolları"
+        },
+        {
+          "id": 40451,
+          "name": "Karlıtepe"
+        },
+        {
+          "id": 40461,
+          "name": "Kazım Karabekir"
+        },
+        {
+          "id": 40455,
+          "name": "Merkez"
+        },
+        {
+          "id": 40462,
+          "name": "Mevlana"
+        },
+        {
+          "id": 40450,
+          "name": "Pazariçi"
+        },
+        {
+          "id": 40453,
+          "name": "Sarıgöl"
+        },
+        {
+          "id": 40456,
+          "name": "Şemsipaşa"
+        },
+        {
+          "id": 40460,
+          "name": "Yeni Mahalle"
+        },
+        {
+          "id": 40452,
+          "name": "Yenidoğan"
+        },
+        {
+          "id": 40449,
+          "name": "Yıldıztabya"
+        }
+      ]
+    },
+    {
+      "id": 2010,
+      "name": "Güngören",
+      "neighborhoods": [
+        {
+          "id": 40504,
+          "name": "Abdurrahman Nafiz Gürman"
+        },
+        {
+          "id": 40497,
+          "name": "Akıncılar"
+        },
+        {
+          "id": 40498,
+          "name": "Gençosman"
+        },
+        {
+          "id": 40499,
+          "name": "Güneştepe"
+        },
+        {
+          "id": 40500,
+          "name": "Güven"
+        },
+        {
+          "id": 40501,
+          "name": "Haznedar"
+        },
+        {
+          "id": 40502,
+          "name": "Mareşal Çakmak"
+        },
+        {
+          "id": 40506,
+          "name": "Mehmet Nesih Özmen"
+        },
+        {
+          "id": 40496,
+          "name": "Merkez"
+        },
+        {
+          "id": 40503,
+          "name": "Sanayi"
+        },
+        {
+          "id": 40505,
+          "name": "Tozkoparan"
+        }
+      ]
+    },
+    {
+      "id": 1421,
+      "name": "Kadıköy",
+      "neighborhoods": [
+        {
+          "id": 40528,
+          "name": "19 Mayıs"
+        },
+        {
+          "id": 40509,
+          "name": "Acıbadem"
+        },
+        {
+          "id": 40523,
+          "name": "Bostancı"
+        },
+        {
+          "id": 40521,
+          "name": "Caddebostan"
+        },
+        {
+          "id": 40512,
+          "name": "Caferağa"
+        },
+        {
+          "id": 40518,
+          "name": "Dumlupınar"
+        },
+        {
+          "id": 40516,
+          "name": "Eğitim"
+        },
+        {
+          "id": 40524,
+          "name": "Erenköy"
+        },
+        {
+          "id": 40514,
+          "name": "Fenerbahçe"
+        },
+        {
+          "id": 40515,
+          "name": "Feneryolu"
+        },
+        {
+          "id": 40517,
+          "name": "Fikirtepe"
+        },
+        {
+          "id": 40520,
+          "name": "Göztepe"
+        },
+        {
+          "id": 40510,
+          "name": "Hasanpaşa"
+        },
+        {
+          "id": 40508,
+          "name": "Koşuyolu"
+        },
+        {
+          "id": 40529,
+          "name": "Kozyatağı"
+        },
+        {
+          "id": 40519,
+          "name": "Merdivenköy"
+        },
+        {
+          "id": 40511,
+          "name": "Osmanağa"
+        },
+        {
+          "id": 40507,
+          "name": "Rasimpaşa"
+        },
+        {
+          "id": 40525,
+          "name": "Sahrayıcedit"
+        },
+        {
+          "id": 40522,
+          "name": "Suadiye"
+        },
+        {
+          "id": 40513,
+          "name": "Zühtüpaşa"
+        }
+      ]
+    },
+    {
+      "id": 1810,
+      "name": "Kağıthane",
+      "neighborhoods": [
+        {
+          "id": 40535,
+          "name": "Çağlayan"
+        },
+        {
+          "id": 40536,
+          "name": "Çeliktepe"
+        },
+        {
+          "id": 40537,
+          "name": "Emniyet Evleri"
+        },
+        {
+          "id": 40538,
+          "name": "Gültepe"
+        },
+        {
+          "id": 40539,
+          "name": "Gürsel"
+        },
+        {
+          "id": 40541,
+          "name": "Hamidiye"
+        },
+        {
+          "id": 40540,
+          "name": "Harmantepe"
+        },
+        {
+          "id": 40542,
+          "name": "Hürriyet"
+        },
+        {
+          "id": 40544,
+          "name": "Mehmet Akif Ersoy"
+        },
+        {
+          "id": 40543,
+          "name": "Merkez"
+        },
+        {
+          "id": 40545,
+          "name": "Nurtepe"
+        },
+        {
+          "id": 40546,
+          "name": "Ortabayır"
+        },
+        {
+          "id": 40548,
+          "name": "Seyrantepe"
+        },
+        {
+          "id": 40547,
+          "name": "Sultan Selim"
+        },
+        {
+          "id": 40549,
+          "name": "Şirintepe"
+        },
+        {
+          "id": 40550,
+          "name": "Talatpaşa"
+        },
+        {
+          "id": 40551,
+          "name": "Telsizler"
+        },
+        {
+          "id": 40552,
+          "name": "Yahya Kemal"
+        },
+        {
+          "id": 40553,
+          "name": "Yeşilce"
+        }
+      ]
+    },
+    {
+      "id": 1449,
+      "name": "Kartal",
+      "neighborhoods": [
+        {
+          "id": 40554,
+          "name": "Atalar"
+        },
+        {
+          "id": 40555,
+          "name": "Cevizli"
+        },
+        {
+          "id": 40556,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 40558,
+          "name": "Çavuşoğlu"
+        },
+        {
+          "id": 40559,
+          "name": "Esentepe"
+        },
+        {
+          "id": 40560,
+          "name": "Gümüşpınar"
+        },
+        {
+          "id": 40561,
+          "name": "Hürriyet"
+        },
+        {
+          "id": 40562,
+          "name": "Karlıktepe"
+        },
+        {
+          "id": 40563,
+          "name": "Kordonboyu"
+        },
+        {
+          "id": 40564,
+          "name": "Orhantepe"
+        },
+        {
+          "id": 40565,
+          "name": "Orta"
+        },
+        {
+          "id": 40566,
+          "name": "Petrol İş"
+        },
+        {
+          "id": 40567,
+          "name": "Soğanlık Yeni"
+        },
+        {
+          "id": 40568,
+          "name": "Topselvi"
+        },
+        {
+          "id": 40569,
+          "name": "Uğur Mumcu"
+        },
+        {
+          "id": 40557,
+          "name": "Yakacık Çarşı"
+        },
+        {
+          "id": 40570,
+          "name": "Yakacık Yeni"
+        },
+        {
+          "id": 40571,
+          "name": "Yalı"
+        },
+        {
+          "id": 40572,
+          "name": "Yukarı"
+        },
+        {
+          "id": 40573,
+          "name": "Yunus"
+        }
+      ]
+    },
+    {
+      "id": 1823,
+      "name": "Küçükçekmece",
+      "neighborhoods": [
+        {
+          "id": 40582,
+          "name": "Atakent"
+        },
+        {
+          "id": 40591,
+          "name": "Atatürk"
+        },
+        {
+          "id": 40603,
+          "name": "Beşyol"
+        },
+        {
+          "id": 40607,
+          "name": "Cennet"
+        },
+        {
+          "id": 40601,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 40606,
+          "name": "Fatih"
+        },
+        {
+          "id": 40596,
+          "name": "Fevzi Çakmak"
+        },
+        {
+          "id": 40589,
+          "name": "Gültepe"
+        },
+        {
+          "id": 40590,
+          "name": "Halkalı Merkez"
+        },
+        {
+          "id": 40592,
+          "name": "İnönü"
+        },
+        {
+          "id": 40605,
+          "name": "İstasyon"
+        },
+        {
+          "id": 40604,
+          "name": "Kanarya"
+        },
+        {
+          "id": 40588,
+          "name": "Kartaltepe"
+        },
+        {
+          "id": 40594,
+          "name": "Kemalpaşa"
+        },
+        {
+          "id": 139762,
+          "name": "Küçükçekmece İkitelliosb"
+        },
+        {
+          "id": 40586,
+          "name": "Mehmet Akif"
+        },
+        {
+          "id": 40587,
+          "name": "Söğütlü Çeşme"
+        },
+        {
+          "id": 40595,
+          "name": "Sultan Murat"
+        },
+        {
+          "id": 40593,
+          "name": "Tevfikbey"
+        },
+        {
+          "id": 40599,
+          "name": "Yarımburgaz"
+        },
+        {
+          "id": 40600,
+          "name": "Yeni Mahalle"
+        },
+        {
+          "id": 40602,
+          "name": "Yeşilova"
+        }
+      ]
+    },
+    {
+      "id": 2012,
+      "name": "Maltepe",
+      "neighborhoods": [
+        {
+          "id": 40612,
+          "name": "Altayçeşme"
+        },
+        {
+          "id": 40613,
+          "name": "Altıntepe"
+        },
+        {
+          "id": 40617,
+          "name": "Aydınevler"
+        },
+        {
+          "id": 40615,
+          "name": "Bağlarbaşı"
+        },
+        {
+          "id": 40625,
+          "name": "Başıbüyük"
+        },
+        {
+          "id": 40624,
+          "name": "Büyükbakkalköy"
+        },
+        {
+          "id": 40614,
+          "name": "Cevizli"
+        },
+        {
+          "id": 40608,
+          "name": "Çınar"
+        },
+        {
+          "id": 40620,
+          "name": "Esenkent"
+        },
+        {
+          "id": 40610,
+          "name": "Feyzullah"
+        },
+        {
+          "id": 40619,
+          "name": "Fındıklı"
+        },
+        {
+          "id": 40618,
+          "name": "Girne"
+        },
+        {
+          "id": 40622,
+          "name": "Gülensu"
+        },
+        {
+          "id": 40621,
+          "name": "Gülsuyu"
+        },
+        {
+          "id": 40609,
+          "name": "İdealtepe"
+        },
+        {
+          "id": 40611,
+          "name": "Küçükyalı Merkez"
+        },
+        {
+          "id": 40616,
+          "name": "Yalı"
+        },
+        {
+          "id": 40623,
+          "name": "Zümrütevler"
+        }
+      ]
+    },
+    {
+      "id": 1835,
+      "name": "Pendik",
+      "neighborhoods": [
+        {
+          "id": 40632,
+          "name": "Ahmet Yesevi"
+        },
+        {
+          "id": 40628,
+          "name": "Bahçelievler"
+        },
+        {
+          "id": 191755,
+          "name": "Ballıca"
+        },
+        {
+          "id": 40633,
+          "name": "Batı"
+        },
+        {
+          "id": 40649,
+          "name": "Çamçeşme"
+        },
+        {
+          "id": 40656,
+          "name": "Çamlık"
+        },
+        {
+          "id": 40644,
+          "name": "Çınardere"
+        },
+        {
+          "id": 40627,
+          "name": "Doğu"
+        },
+        {
+          "id": 40626,
+          "name": "Dumlupınar"
+        },
+        {
+          "id": 191757,
+          "name": "Emirli"
+        },
+        {
+          "id": 40635,
+          "name": "Ertuğrul Gazi"
+        },
+        {
+          "id": 40638,
+          "name": "Esenler"
+        },
+        {
+          "id": 40643,
+          "name": "Esenyalı"
+        },
+        {
+          "id": 40647,
+          "name": "Fatih"
+        },
+        {
+          "id": 40629,
+          "name": "Fevzi Çakmak"
+        },
+        {
+          "id": 191759,
+          "name": "Göçbeyli"
+        },
+        {
+          "id": 40640,
+          "name": "Güllü Bağlar"
+        },
+        {
+          "id": 40634,
+          "name": "Güzelyalı"
+        },
+        {
+          "id": 40636,
+          "name": "Harmandere"
+        },
+        {
+          "id": 40646,
+          "name": "Kavakpınar"
+        },
+        {
+          "id": 40631,
+          "name": "Kaynarca"
+        },
+        {
+          "id": 191761,
+          "name": "Kurna"
+        },
+        {
+          "id": 191763,
+          "name": "Kurtdoğmuş"
+        },
+        {
+          "id": 40654,
+          "name": "Kurtköy"
+        },
+        {
+          "id": 40650,
+          "name": "Orhangazi"
+        },
+        {
+          "id": 40645,
+          "name": "Orta"
+        },
+        {
+          "id": 40639,
+          "name": "Ramazanoğlu"
+        },
+        {
+          "id": 40651,
+          "name": "Sanayi"
+        },
+        {
+          "id": 40637,
+          "name": "Sapan Bağları"
+        },
+        {
+          "id": 40655,
+          "name": "Sülüntepe"
+        },
+        {
+          "id": 40630,
+          "name": "Şeyhli"
+        },
+        {
+          "id": 40642,
+          "name": "Velibaba"
+        },
+        {
+          "id": 40641,
+          "name": "Yayalar"
+        },
+        {
+          "id": 40652,
+          "name": "Yeni"
+        },
+        {
+          "id": 40653,
+          "name": "Yenişehir"
+        },
+        {
+          "id": 40648,
+          "name": "Yeşilbağlar"
+        }
+      ]
+    },
+    {
+      "id": 2054,
+      "name": "Sancaktepe",
+      "neighborhoods": [
+        {
+          "id": 40579,
+          "name": "Abdurrahmangazi"
+        },
+        {
+          "id": 40575,
+          "name": "Akpınar"
+        },
+        {
+          "id": 98781,
+          "name": "Atatürk"
+        },
+        {
+          "id": 40759,
+          "name": "Emek"
+        },
+        {
+          "id": 40578,
+          "name": "Eyüp Sultan"
+        },
+        {
+          "id": 40576,
+          "name": "Fatih"
+        },
+        {
+          "id": 40776,
+          "name": "Hilal"
+        },
+        {
+          "id": 40760,
+          "name": "İnönü"
+        },
+        {
+          "id": 40761,
+          "name": "Kemal Türkler"
+        },
+        {
+          "id": 40762,
+          "name": "Meclis"
+        },
+        {
+          "id": 40775,
+          "name": "Merve"
+        },
+        {
+          "id": 40773,
+          "name": "Mevlana"
+        },
+        {
+          "id": 40580,
+          "name": "Osmangazi"
+        },
+        {
+          "id": 192001,
+          "name": "Paşaköy"
+        },
+        {
+          "id": 40771,
+          "name": "Safa"
+        },
+        {
+          "id": 40763,
+          "name": "Sarıgazi"
+        },
+        {
+          "id": 40574,
+          "name": "Veysel Karani"
+        },
+        {
+          "id": 40774,
+          "name": "Yenidoğan"
+        },
+        {
+          "id": 40772,
+          "name": "Yunus Emre"
+        }
+      ]
+    },
+    {
+      "id": 1604,
+      "name": "Sarıyer",
+      "neighborhoods": [
+        {
+          "id": 40686,
+          "name": "Ayazağa"
+        },
+        {
+          "id": 40684,
+          "name": "Bahçeköy Kemer"
+        },
+        {
+          "id": 40682,
+          "name": "Bahçeköy Merkez"
+        },
+        {
+          "id": 40683,
+          "name": "Bahçeköy Yeni"
+        },
+        {
+          "id": 40657,
+          "name": "Baltalimanı"
+        },
+        {
+          "id": 40658,
+          "name": "Büyükdere"
+        },
+        {
+          "id": 40659,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 40660,
+          "name": "Çamlıtepe"
+        },
+        {
+          "id": 40661,
+          "name": "Çayırbaşı"
+        },
+        {
+          "id": 40662,
+          "name": "Darüşşafaka"
+        },
+        {
+          "id": 191765,
+          "name": "Demirciköy"
+        },
+        {
+          "id": 40663,
+          "name": "Emirgan"
+        },
+        {
+          "id": 40664,
+          "name": "Fatih Sultan Mehmet"
+        },
+        {
+          "id": 40665,
+          "name": "Ferahevler"
+        },
+        {
+          "id": 191767,
+          "name": "Garipçe"
+        },
+        {
+          "id": 191769,
+          "name": "Gümüşdere"
+        },
+        {
+          "id": 40700,
+          "name": "Huzur"
+        },
+        {
+          "id": 40666,
+          "name": "İstinye"
+        },
+        {
+          "id": 40667,
+          "name": "Kazım Karabekir Paşa"
+        },
+        {
+          "id": 191771,
+          "name": "Kısırkaya"
+        },
+        {
+          "id": 40668,
+          "name": "Kireçburnu"
+        },
+        {
+          "id": 40669,
+          "name": "Kocataş"
+        },
+        {
+          "id": 191773,
+          "name": "Kumköy (kilyos)"
+        },
+        {
+          "id": 40670,
+          "name": "Maden"
+        },
+        {
+          "id": 40704,
+          "name": "Maslak"
+        },
+        {
+          "id": 40672,
+          "name": "Pınar"
+        },
+        {
+          "id": 40673,
+          "name": "Poligon"
+        },
+        {
+          "id": 40674,
+          "name": "Ptt Evleri"
+        },
+        {
+          "id": 40675,
+          "name": "Reşitpaşa"
+        },
+        {
+          "id": 191775,
+          "name": "Rumelifeneri"
+        },
+        {
+          "id": 40676,
+          "name": "Rumelihisarı"
+        },
+        {
+          "id": 40677,
+          "name": "Rumelikavağı"
+        },
+        {
+          "id": 40671,
+          "name": "Sarıyer Merkez"
+        },
+        {
+          "id": 40678,
+          "name": "Tarabya"
+        },
+        {
+          "id": 191777,
+          "name": "Uskumruköy"
+        },
+        {
+          "id": 40679,
+          "name": "Yeni"
+        },
+        {
+          "id": 40680,
+          "name": "Yeniköy"
+        },
+        {
+          "id": 191779,
+          "name": "Zekeriyaköy"
+        }
+      ]
+    },
+    {
+      "id": 1622,
+      "name": "Silivri",
+      "neighborhoods": [
+        {
+          "id": 191835,
+          "name": "Akören"
+        },
+        {
+          "id": 40920,
+          "name": "Alibey"
+        },
+        {
+          "id": 40927,
+          "name": "Alipaşa"
+        },
+        {
+          "id": 191845,
+          "name": "Bekirli"
+        },
+        {
+          "id": 191847,
+          "name": "Beyciler"
+        },
+        {
+          "id": 40941,
+          "name": "Büyük Çavuşlu"
+        },
+        {
+          "id": 191849,
+          "name": "Büyük Kılıçlı"
+        },
+        {
+          "id": 191843,
+          "name": "Büyük Sinekli"
+        },
+        {
+          "id": 40922,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 40930,
+          "name": "Çanta Balaban"
+        },
+        {
+          "id": 40931,
+          "name": "Çanta Sancaktepe"
+        },
+        {
+          "id": 191851,
+          "name": "Çayırdere"
+        },
+        {
+          "id": 191837,
+          "name": "Çeltik"
+        },
+        {
+          "id": 191853,
+          "name": "Danamandıra"
+        },
+        {
+          "id": 40933,
+          "name": "Değirmenköy Fevzipaşa"
+        },
+        {
+          "id": 40934,
+          "name": "Değirmenköy İsmetpaşa"
+        },
+        {
+          "id": 40918,
+          "name": "Fatih"
+        },
+        {
+          "id": 191839,
+          "name": "Fener"
+        },
+        {
+          "id": 40925,
+          "name": "Gazitepe"
+        },
+        {
+          "id": 40935,
+          "name": "Gümüşyaka"
+        },
+        {
+          "id": 40939,
+          "name": "Kadıköy"
+        },
+        {
+          "id": 40937,
+          "name": "Kavaklı Hürriyet"
+        },
+        {
+          "id": 40936,
+          "name": "Kavaklı İstiklal"
+        },
+        {
+          "id": 191855,
+          "name": "Kurfallı"
+        },
+        {
+          "id": 40924,
+          "name": "Küçük Kılıçlı"
+        },
+        {
+          "id": 191857,
+          "name": "Küçük Sinekli"
+        },
+        {
+          "id": 40923,
+          "name": "Mimar Sinan"
+        },
+        {
+          "id": 40938,
+          "name": "Ortaköy"
+        },
+        {
+          "id": 40919,
+          "name": "Piri Mehmet Paşa"
+        },
+        {
+          "id": 191859,
+          "name": "Sayalar"
+        },
+        {
+          "id": 40940,
+          "name": "Selimpaşa"
+        },
+        {
+          "id": 40926,
+          "name": "Semizkumlar"
+        },
+        {
+          "id": 191841,
+          "name": "Seymen"
+        },
+        {
+          "id": 40921,
+          "name": "Yeni"
+        },
+        {
+          "id": 40932,
+          "name": "Yolçatı"
+        }
+      ]
+    },
+    {
+      "id": 2014,
+      "name": "Sultanbeyli",
+      "neighborhoods": [
+        {
+          "id": 40949,
+          "name": "Abdurrahmangazi"
+        },
+        {
+          "id": 40943,
+          "name": "Adil"
+        },
+        {
+          "id": 40942,
+          "name": "Ahmet Yesevi"
+        },
+        {
+          "id": 40956,
+          "name": "Akşemsettin"
+        },
+        {
+          "id": 40944,
+          "name": "Battalgazi"
+        },
+        {
+          "id": 40951,
+          "name": "Fatih"
+        },
+        {
+          "id": 40952,
+          "name": "Hamidiye"
+        },
+        {
+          "id": 40948,
+          "name": "Hasanpaşa"
+        },
+        {
+          "id": 40945,
+          "name": "Mecidiye"
+        },
+        {
+          "id": 40950,
+          "name": "Mehmet Akif"
+        },
+        {
+          "id": 40946,
+          "name": "Mimar Sinan"
+        },
+        {
+          "id": 40954,
+          "name": "Necip Fazıl"
+        },
+        {
+          "id": 40955,
+          "name": "Orhangazi"
+        },
+        {
+          "id": 40947,
+          "name": "Turgut Reis"
+        },
+        {
+          "id": 40953,
+          "name": "Yavuz Selim"
+        }
+      ]
+    },
+    {
+      "id": 2055,
+      "name": "Sultangazi",
+      "neighborhoods": [
+        {
+          "id": 40471,
+          "name": "50. Yıl"
+        },
+        {
+          "id": 40467,
+          "name": "75. Yıl"
+        },
+        {
+          "id": 40474,
+          "name": "Cebeci"
+        },
+        {
+          "id": 40465,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 40470,
+          "name": "Esentepe"
+        },
+        {
+          "id": 40356,
+          "name": "Eski Habipler"
+        },
+        {
+          "id": 40469,
+          "name": "Gazi"
+        },
+        {
+          "id": 40477,
+          "name": "Habibler"
+        },
+        {
+          "id": 40475,
+          "name": "İsmetpaşa"
+        },
+        {
+          "id": 40476,
+          "name": "Malkoçoğlu"
+        },
+        {
+          "id": 40472,
+          "name": "Sultançiftliği"
+        },
+        {
+          "id": 40473,
+          "name": "Uğur Mumcu"
+        },
+        {
+          "id": 40377,
+          "name": "Yayla"
+        },
+        {
+          "id": 40466,
+          "name": "Yunus Emre"
+        },
+        {
+          "id": 40468,
+          "name": "Zübeyde Hanım"
+        }
+      ]
+    },
+    {
+      "id": 1659,
+      "name": "Şile",
+      "neighborhoods": [
+        {
+          "id": 191927,
+          "name": "Ağaçdere"
+        },
+        {
+          "id": 40961,
+          "name": "Ağva Merkez"
+        },
+        {
+          "id": 191861,
+          "name": "Ahmetli"
+        },
+        {
+          "id": 191863,
+          "name": "Akçakese"
+        },
+        {
+          "id": 191947,
+          "name": "Alacalı"
+        },
+        {
+          "id": 191949,
+          "name": "Avcıkoru"
+        },
+        {
+          "id": 40960,
+          "name": "Balibey"
+        },
+        {
+          "id": 191951,
+          "name": "Bıçkıdere"
+        },
+        {
+          "id": 191865,
+          "name": "Bozgoca"
+        },
+        {
+          "id": 191897,
+          "name": "Bucaklı"
+        },
+        {
+          "id": 191899,
+          "name": "Çataklı"
+        },
+        {
+          "id": 40959,
+          "name": "Çavuş"
+        },
+        {
+          "id": 191867,
+          "name": "Çayırbaşı"
+        },
+        {
+          "id": 191901,
+          "name": "Çelebi"
+        },
+        {
+          "id": 191929,
+          "name": "Çengilli"
+        },
+        {
+          "id": 191869,
+          "name": "Darlık"
+        },
+        {
+          "id": 191931,
+          "name": "Değirmençayırı"
+        },
+        {
+          "id": 191953,
+          "name": "Doğancılı"
+        },
+        {
+          "id": 191871,
+          "name": "Erenler"
+        },
+        {
+          "id": 191955,
+          "name": "Esenceli"
+        },
+        {
+          "id": 191903,
+          "name": "Geredeli"
+        },
+        {
+          "id": 191905,
+          "name": "Göçe"
+        },
+        {
+          "id": 191907,
+          "name": "Gökmaşlı"
+        },
+        {
+          "id": 191909,
+          "name": "Göksu"
+        },
+        {
+          "id": 40958,
+          "name": "Hacı Kasım"
+        },
+        {
+          "id": 191911,
+          "name": "Hacıllı"
+        },
+        {
+          "id": 191933,
+          "name": "Hasanlı"
+        },
+        {
+          "id": 191873,
+          "name": "İmrendere"
+        },
+        {
+          "id": 191875,
+          "name": "İmrenli"
+        },
+        {
+          "id": 191913,
+          "name": "İsaköy"
+        },
+        {
+          "id": 191877,
+          "name": "Kabakoz"
+        },
+        {
+          "id": 191915,
+          "name": "Kadıköy"
+        },
+        {
+          "id": 191917,
+          "name": "Kalem"
+        },
+        {
+          "id": 191879,
+          "name": "Karabeyli"
+        },
+        {
+          "id": 191881,
+          "name": "Karacaköy"
+        },
+        {
+          "id": 191957,
+          "name": "Karakiraz"
+        },
+        {
+          "id": 191883,
+          "name": "Karamandere"
+        },
+        {
+          "id": 191959,
+          "name": "Kervansaray"
+        },
+        {
+          "id": 191885,
+          "name": "Kızılca"
+        },
+        {
+          "id": 191887,
+          "name": "Korucu"
+        },
+        {
+          "id": 191961,
+          "name": "Kömürlük"
+        },
+        {
+          "id": 40957,
+          "name": "Kumbaba"
+        },
+        {
+          "id": 191919,
+          "name": "Kurfallı"
+        },
+        {
+          "id": 191963,
+          "name": "Kurna"
+        },
+        {
+          "id": 191889,
+          "name": "Meşrutiyet"
+        },
+        {
+          "id": 191965,
+          "name": "Oruçoğlu"
+        },
+        {
+          "id": 191935,
+          "name": "Osmanköy"
+        },
+        {
+          "id": 191891,
+          "name": "Ovacık"
+        },
+        {
+          "id": 191967,
+          "name": "Sahilköy"
+        },
+        {
+          "id": 191893,
+          "name": "Satmazlı"
+        },
+        {
+          "id": 191969,
+          "name": "Sofular"
+        },
+        {
+          "id": 191921,
+          "name": "Soğullu"
+        },
+        {
+          "id": 191937,
+          "name": "Sortullu"
+        },
+        {
+          "id": 191923,
+          "name": "Şuayipli"
+        },
+        {
+          "id": 191925,
+          "name": "Teke"
+        },
+        {
+          "id": 191971,
+          "name": "Ulupelit"
+        },
+        {
+          "id": 191973,
+          "name": "Üvezli"
+        },
+        {
+          "id": 191939,
+          "name": "Yaka"
+        },
+        {
+          "id": 191941,
+          "name": "Yaylalı"
+        },
+        {
+          "id": 191943,
+          "name": "Yazımanayır"
+        },
+        {
+          "id": 191895,
+          "name": "Yeniköy"
+        },
+        {
+          "id": 191945,
+          "name": "Yeşilvadi"
+        }
+      ]
+    },
+    {
+      "id": 1663,
+      "name": "Şişli",
+      "neighborhoods": [
+        {
+          "id": 40685,
+          "name": "19 Mayıs"
+        },
+        {
+          "id": 40687,
+          "name": "Bozkurt"
+        },
+        {
+          "id": 40688,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 40689,
+          "name": "Duatepe"
+        },
+        {
+          "id": 40690,
+          "name": "Ergenekon"
+        },
+        {
+          "id": 40691,
+          "name": "Esentepe"
+        },
+        {
+          "id": 40692,
+          "name": "Eskişehir"
+        },
+        {
+          "id": 40693,
+          "name": "Feriköy"
+        },
+        {
+          "id": 40694,
+          "name": "Fulya"
+        },
+        {
+          "id": 40695,
+          "name": "Gülbahar"
+        },
+        {
+          "id": 40698,
+          "name": "Halaskargazi"
+        },
+        {
+          "id": 40696,
+          "name": "Halide Edip Adıvar"
+        },
+        {
+          "id": 40697,
+          "name": "Halil Rıfat Paşa"
+        },
+        {
+          "id": 40699,
+          "name": "Harbiye"
+        },
+        {
+          "id": 40711,
+          "name": "İnönü"
+        },
+        {
+          "id": 40712,
+          "name": "İzzet Paşa"
+        },
+        {
+          "id": 40701,
+          "name": "Kaptanpaşa"
+        },
+        {
+          "id": 40702,
+          "name": "Kuştepe"
+        },
+        {
+          "id": 40703,
+          "name": "Mahmut Şevket Paşa"
+        },
+        {
+          "id": 40705,
+          "name": "Mecidiyeköy"
+        },
+        {
+          "id": 40706,
+          "name": "Merkez"
+        },
+        {
+          "id": 40707,
+          "name": "Meşrutiyet"
+        },
+        {
+          "id": 40708,
+          "name": "Paşa"
+        },
+        {
+          "id": 40709,
+          "name": "Teşvikiye"
+        },
+        {
+          "id": 40710,
+          "name": "Yayla"
+        }
+      ]
+    },
+    {
+      "id": 2015,
+      "name": "Tuzla",
+      "neighborhoods": [
+        {
+          "id": 40725,
+          "name": "Akfırat"
+        },
+        {
+          "id": 40730,
+          "name": "Anadolu"
+        },
+        {
+          "id": 40720,
+          "name": "Aydınlı"
+        },
+        {
+          "id": 40714,
+          "name": "Aydınlı - Birlik Osb"
+        },
+        {
+          "id": 40713,
+          "name": "Aydınlı - İstanbul Ayosb"
+        },
+        {
+          "id": 140050,
+          "name": "Aydınlı Sb"
+        },
+        {
+          "id": 98863,
+          "name": "Aydınlı-Kosb"
+        },
+        {
+          "id": 40717,
+          "name": "Aydıntepe"
+        },
+        {
+          "id": 40724,
+          "name": "Cami"
+        },
+        {
+          "id": 99254,
+          "name": "Deri Osb"
+        },
+        {
+          "id": 40718,
+          "name": "Evliya Çelebi"
+        },
+        {
+          "id": 40731,
+          "name": "Fatih"
+        },
+        {
+          "id": 40716,
+          "name": "İçmeler"
+        },
+        {
+          "id": 40723,
+          "name": "İstasyon"
+        },
+        {
+          "id": 40732,
+          "name": "Mescit"
+        },
+        {
+          "id": 40721,
+          "name": "Mimar Sinan"
+        },
+        {
+          "id": 40728,
+          "name": "Orhanlı"
+        },
+        {
+          "id": 40729,
+          "name": "Orta"
+        },
+        {
+          "id": 40719,
+          "name": "Postane"
+        },
+        {
+          "id": 40722,
+          "name": "Şifa"
+        },
+        {
+          "id": 40727,
+          "name": "Tepeoren İtosb"
+        },
+        {
+          "id": 40726,
+          "name": "Tepeören"
+        },
+        {
+          "id": 40715,
+          "name": "Yayla"
+        }
+      ]
+    },
+    {
+      "id": 1852,
+      "name": "Ümraniye",
+      "neighborhoods": [
+        {
+          "id": 98684,
+          "name": "Adem Yavuz"
+        },
+        {
+          "id": 98685,
+          "name": "Altınşehir"
+        },
+        {
+          "id": 98686,
+          "name": "Armağanevler"
+        },
+        {
+          "id": 40742,
+          "name": "Aşağı Dudullu"
+        },
+        {
+          "id": 40748,
+          "name": "Atakent"
+        },
+        {
+          "id": 40735,
+          "name": "Atatürk"
+        },
+        {
+          "id": 98688,
+          "name": "Cemil Meriç"
+        },
+        {
+          "id": 40738,
+          "name": "Çakmak"
+        },
+        {
+          "id": 98689,
+          "name": "Çamlık"
+        },
+        {
+          "id": 40734,
+          "name": "Dudullu Osb"
+        },
+        {
+          "id": 98690,
+          "name": "Dumlupınar"
+        },
+        {
+          "id": 98691,
+          "name": "Elmalıkent"
+        },
+        {
+          "id": 98692,
+          "name": "Esenevler"
+        },
+        {
+          "id": 98709,
+          "name": "Esenkent"
+        },
+        {
+          "id": 40747,
+          "name": "Esenşehir"
+        },
+        {
+          "id": 98693,
+          "name": "Fatih Sultan Mehmet"
+        },
+        {
+          "id": 199721,
+          "name": "Finanskent"
+        },
+        {
+          "id": 40744,
+          "name": "Hekimbaşı"
+        },
+        {
+          "id": 98694,
+          "name": "Huzur"
+        },
+        {
+          "id": 40745,
+          "name": "Ihlamurkuyu"
+        },
+        {
+          "id": 40737,
+          "name": "İnkılap"
+        },
+        {
+          "id": 40739,
+          "name": "İstiklal"
+        },
+        {
+          "id": 40743,
+          "name": "Kazım Karabekir"
+        },
+        {
+          "id": 98695,
+          "name": "Madenler"
+        },
+        {
+          "id": 98696,
+          "name": "Mehmet Akif"
+        },
+        {
+          "id": 40736,
+          "name": "Namık Kemal"
+        },
+        {
+          "id": 98699,
+          "name": "Necip Fazıl"
+        },
+        {
+          "id": 98700,
+          "name": "Parseller"
+        },
+        {
+          "id": 98702,
+          "name": "Site"
+        },
+        {
+          "id": 98703,
+          "name": "Şerifali"
+        },
+        {
+          "id": 98704,
+          "name": "Tantavi"
+        },
+        {
+          "id": 98705,
+          "name": "Tatlısu"
+        },
+        {
+          "id": 98706,
+          "name": "Tepeüstü"
+        },
+        {
+          "id": 98707,
+          "name": "Topağacı"
+        },
+        {
+          "id": 98708,
+          "name": "Yamanevler"
+        },
+        {
+          "id": 40741,
+          "name": "Yukarı Dudullu"
+        }
+      ]
+    },
+    {
+      "id": 1708,
+      "name": "Üsküdar",
+      "neighborhoods": [
+        {
+          "id": 40778,
+          "name": "Acıbadem"
+        },
+        {
+          "id": 98664,
+          "name": "Ahmediye"
+        },
+        {
+          "id": 40781,
+          "name": "Altunizade"
+        },
+        {
+          "id": 98665,
+          "name": "Aziz Mahmut Hüdayi"
+        },
+        {
+          "id": 40785,
+          "name": "Bahçelievler"
+        },
+        {
+          "id": 40786,
+          "name": "Barbaros"
+        },
+        {
+          "id": 40787,
+          "name": "Beylerbeyi"
+        },
+        {
+          "id": 40788,
+          "name": "Bulgurlu"
+        },
+        {
+          "id": 40789,
+          "name": "Burhaniye"
+        },
+        {
+          "id": 40790,
+          "name": "Cumhuriyet"
+        },
+        {
+          "id": 98666,
+          "name": "Çengelköy"
+        },
+        {
+          "id": 40794,
+          "name": "Ferah"
+        },
+        {
+          "id": 40797,
+          "name": "Güzeltepe"
+        },
+        {
+          "id": 40802,
+          "name": "İcadiye"
+        },
+        {
+          "id": 40806,
+          "name": "Kandilli"
+        },
+        {
+          "id": 40809,
+          "name": "Kısıklı"
+        },
+        {
+          "id": 40808,
+          "name": "Kirazlıtepe"
+        },
+        {
+          "id": 40810,
+          "name": "Kuleli"
+        },
+        {
+          "id": 40811,
+          "name": "Kuzguncuk"
+        },
+        {
+          "id": 98667,
+          "name": "Küçük Çamlıca"
+        },
+        {
+          "id": 40812,
+          "name": "Küçüksu"
+        },
+        {
+          "id": 40813,
+          "name": "Küplüce"
+        },
+        {
+          "id": 40814,
+          "name": "Mehmet Akif Ersoy"
+        },
+        {
+          "id": 98668,
+          "name": "Mimar Sinan"
+        },
+        {
+          "id": 40815,
+          "name": "Muratreis"
+        },
+        {
+          "id": 40804,
+          "name": "Salacak"
+        },
+        {
+          "id": 40819,
+          "name": "Selami Ali"
+        },
+        {
+          "id": 40820,
+          "name": "Selimiye"
+        },
+        {
+          "id": 98669,
+          "name": "Sultantepe"
+        },
+        {
+          "id": 40827,
+          "name": "Ünalan"
+        },
+        {
+          "id": 40828,
+          "name": "Valide-İ Atik"
+        },
+        {
+          "id": 40830,
+          "name": "Yavuztürk"
+        },
+        {
+          "id": 98670,
+          "name": "Zeynep Kamil"
+        }
+      ]
+    },
+    {
+      "id": 1739,
+      "name": "Zeytinburnu",
+      "neighborhoods": [
+        {
+          "id": 40838,
+          "name": "Beştelsiz"
+        },
+        {
+          "id": 40837,
+          "name": "Çırpıcı"
+        },
+        {
+          "id": 40834,
+          "name": "Gökalp"
+        },
+        {
+          "id": 40840,
+          "name": "Kazlıçeşme"
+        },
+        {
+          "id": 40843,
+          "name": "Maltepe"
+        },
+        {
+          "id": 40842,
+          "name": "Merkezefendi"
+        },
+        {
+          "id": 40832,
+          "name": "Nuripaşa"
+        },
+        {
+          "id": 40841,
+          "name": "Seyitnizam"
+        },
+        {
+          "id": 40831,
+          "name": "Sümer"
+        },
+        {
+          "id": 40839,
+          "name": "Telsiz"
+        },
+        {
+          "id": 40836,
+          "name": "Veliefendi"
+        },
+        {
+          "id": 40833,
+          "name": "Yenidoğan"
+        },
+        {
+          "id": 40835,
+          "name": "Yeşiltepe"
+        }
+      ]
+    }
+  ],
+  "universities": [
+    {
+      "id": "acibadem-mehmet-ali-aydinlar-universitesi",
+      "name": "Acıbadem Mehmet Ali Aydınlar Üniversitesi"
+    },
+    {
+      "id": "altinbas-universitesi",
+      "name": "Altınbaş Üniversitesi"
+    },
+    {
+      "id": "bahcesehir-universitesi",
+      "name": "Bahçeşehir Üniversitesi"
+    },
+    {
+      "id": "beykoz-universitesi",
+      "name": "Beykoz Üniversitesi"
+    },
+    {
+      "id": "bezm-i-alem-vakif-universitesi",
+      "name": "Bezm-i Âlem Vakıf Üniversitesi"
+    },
+    {
+      "id": "biruni-universitesi",
+      "name": "Biruni Üniversitesi"
+    },
+    {
+      "id": "bogazici-universitesi",
+      "name": "Boğaziçi Üniversitesi"
+    },
+    {
+      "id": "demiroglu-bilim-universitesi",
+      "name": "Demiroğlu Bilim Üniversitesi"
+    },
+    {
+      "id": "dogus-universitesi",
+      "name": "Doğuş Üniversitesi"
+    },
+    {
+      "id": "fatih-sultan-mehmet-vakif-universitesi",
+      "name": "Fatih Sultan Mehmet Vakıf Üniversitesi"
+    },
+    {
+      "id": "fenerbahce-universitesi",
+      "name": "Fenerbahçe Üniversitesi"
+    },
+    {
+      "id": "galatasaray-universitesi",
+      "name": "Galatasaray Üniversitesi"
+    },
+    {
+      "id": "halic-universitesi",
+      "name": "Haliç Üniversitesi"
+    },
+    {
+      "id": "isik-universitesi",
+      "name": "Işık Üniversitesi"
+    },
+    {
+      "id": "ibn-haldun-universitesi",
+      "name": "İbn Haldun Üniversitesi"
+    },
+    {
+      "id": "istanbul-29-mayis-universitesi",
+      "name": "İstanbul 29 Mayıs Üniversitesi"
+    },
+    {
+      "id": "istanbul-arel-universitesi",
+      "name": "İstanbul Arel Üniversitesi"
+    },
+    {
+      "id": "istanbul-atlas-universitesi",
+      "name": "İstanbul Atlas Üniversitesi"
+    },
+    {
+      "id": "istanbul-aydin-universitesi",
+      "name": "İstanbul Aydın Üniversitesi"
+    },
+    {
+      "id": "istanbul-beykent-universitesi",
+      "name": "İstanbul Beykent Üniversitesi"
+    },
+    {
+      "id": "istanbul-bilgi-universitesi",
+      "name": "İstanbul Bilgi Üniversitesi"
+    },
+    {
+      "id": "istanbul-esenyurt-universitesi",
+      "name": "İstanbul Esenyurt Üniversitesi"
+    },
+    {
+      "id": "istanbul-galata-universitesi",
+      "name": "İstanbul Galata Üniversitesi"
+    },
+    {
+      "id": "istanbul-gedik-universitesi",
+      "name": "İstanbul Gedik Üniversitesi"
+    },
+    {
+      "id": "istanbul-gelisim-universitesi",
+      "name": "İstanbul Gelişim Üniversitesi"
+    },
+    {
+      "id": "istanbul-kent-universitesi",
+      "name": "İstanbul Kent Üniversitesi"
+    },
+    {
+      "id": "istanbul-kultur-universitesi",
+      "name": "İstanbul Kültür Üniversitesi"
+    },
+    {
+      "id": "istanbul-medeniyet-universitesi",
+      "name": "İstanbul Medeniyet Üniversitesi"
+    },
+    {
+      "id": "istanbul-medipol-universitesi",
+      "name": "İstanbul Medipol Üniversitesi"
+    },
+    {
+      "id": "istanbul-nisantasi-universitesi",
+      "name": "İstanbul Nişantaşı Üniversitesi"
+    },
+    {
+      "id": "istanbul-okan-universitesi",
+      "name": "İstanbul Okan Üniversitesi"
+    },
+    {
+      "id": "istanbul-rumeli-universitesi",
+      "name": "İstanbul Rumeli Üniversitesi"
+    },
+    {
+      "id": "istanbul-sabahattin-zaim-universitesi",
+      "name": "İstanbul Sabahattin Zaim Üniversitesi"
+    },
+    {
+      "id": "istanbul-saglik-ve-teknoloji-universitesi",
+      "name": "İstanbul Sağlık ve Teknoloji Üniversitesi"
+    },
+    {
+      "id": "istanbul-teknik-universitesi",
+      "name": "İstanbul Teknik Üniversitesi"
+    },
+    {
+      "id": "istanbul-ticaret-universitesi",
+      "name": "İstanbul Ticaret Üniversitesi"
+    },
+    {
+      "id": "istanbul-topkapi-universitesi",
+      "name": "İstanbul Topkapı Üniversitesi"
+    },
+    {
+      "id": "istanbul-universitesi",
+      "name": "İstanbul Üniversitesi"
+    },
+    {
+      "id": "istanbul-universitesi-cerrahpasa",
+      "name": "İstanbul Üniversitesi-Cerrahpaşa"
+    },
+    {
+      "id": "istanbul-yeni-yuzyil-universitesi",
+      "name": "İstanbul Yeni Yüzyıl Üniversitesi"
+    },
+    {
+      "id": "istinye-universitesi",
+      "name": "İstinye Üniversitesi"
+    },
+    {
+      "id": "kadir-has-universitesi",
+      "name": "Kadir Has Üniversitesi"
+    },
+    {
+      "id": "koc-universitesi",
+      "name": "Koç Üniversitesi"
+    },
+    {
+      "id": "maltepe-universitesi",
+      "name": "Maltepe Üniversitesi"
+    },
+    {
+      "id": "marmara-universitesi",
+      "name": "Marmara Üniversitesi"
+    },
+    {
+      "id": "mef-universitesi",
+      "name": "MEF Üniversitesi"
+    },
+    {
+      "id": "milli-savunma-universitesi",
+      "name": "Milli Savunma Üniversitesi"
+    },
+    {
+      "id": "mimar-sinan-guzel-sanatlar-universitesi",
+      "name": "Mimar Sinan Güzel Sanatlar Üniversitesi"
+    },
+    {
+      "id": "ozyegin-universitesi",
+      "name": "Özyeğin Üniversitesi"
+    },
+    {
+      "id": "piri-reis-universitesi",
+      "name": "Piri Reis Üniversitesi"
+    },
+    {
+      "id": "sabanci-universitesi",
+      "name": "Sabancı Üniversitesi"
+    },
+    {
+      "id": "saglik-bilimleri-universitesi",
+      "name": "Sağlık Bilimleri Üniversitesi"
+    },
+    {
+      "id": "turk-alman-universitesi",
+      "name": "Türk-Alman Üniversitesi"
+    },
+    {
+      "id": "turkiye-uluslararasi-islam-bilim-ve-teknoloji-universitesi",
+      "name": "Türkiye Uluslararası İslam, Bilim ve Teknoloji Üniversitesi"
+    },
+    {
+      "id": "uskudar-universitesi",
+      "name": "Üsküdar Üniversitesi"
+    },
+    {
+      "id": "yeditepe-universitesi",
+      "name": "Yeditepe Üniversitesi"
+    },
+    {
+      "id": "yildiz-teknik-universitesi",
+      "name": "Yıldız Teknik Üniversitesi"
+    }
+  ]
+}

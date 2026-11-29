@@ -10,11 +10,23 @@ export default async function IlanEklePage() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/giris");
 
-  const { data: profil } = await supabase
+  const { data: yeniProfil, error: profilHata } = await supabase
     .from("profiles")
-    .select("username, campus_or_district")
+    .select("username, campus_or_district, location_type, district_id, neighborhood_id, university_id, campus_name")
     .eq("id", user.id)
     .maybeSingle();
+
+  const profil = (
+    profilHata
+      ? (
+          await supabase
+            .from("profiles")
+            .select("username, campus_or_district")
+            .eq("id", user.id)
+            .maybeSingle()
+        ).data
+      : yeniProfil
+  ) as typeof yeniProfil;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -28,7 +40,14 @@ export default async function IlanEklePage() {
       </nav>
 
       <IlanForm
-        varsayilanKonum={profil?.campus_or_district ?? ""}
+        varsayilanKonum={{
+          location_type: profil?.location_type === "kampus" ? "kampus" : "mahalle",
+          district_id: profil?.district_id ? String(profil.district_id) : "",
+          neighborhood_id: profil?.neighborhood_id ? String(profil.neighborhood_id) : "",
+          university_id: profil?.university_id ?? "",
+          campus_name: profil?.campus_name ?? "",
+          campus_or_district: profil?.campus_or_district ?? "",
+        }}
         userId={user.id}
         username={profil?.username ?? "kullanıcı"}
       />

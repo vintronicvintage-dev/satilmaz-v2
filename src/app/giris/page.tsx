@@ -2,6 +2,8 @@
 
 import { useActionState, useState } from "react";
 import { girisYap, kayitOl, type FormState } from "./actions";
+import KonumSecici from "@/components/KonumSecici";
+import { konumEtiketi, type KonumSecimi } from "@/lib/location";
 
 const baslangic: FormState = {};
 
@@ -9,6 +11,13 @@ export default function GirisSayfasi() {
   const [mod, setMod] = useState<"giris" | "kayit">("giris");
   const [girisDurum, girisAksiyon, girisBekliyor] = useActionState(girisYap, baslangic);
   const [kayitDurum, kayitAksiyon, kayitBekliyor] = useActionState(kayitOl, baslangic);
+  const [kayitKonumu, setKayitKonumu] = useState<KonumSecimi>({
+    location_type: "mahalle",
+    district_id: "",
+    neighborhood_id: "",
+    university_id: "",
+    campus_name: "",
+  });
 
   const durum = mod === "giris" ? girisDurum : kayitDurum;
   const bekliyor = mod === "giris" ? girisBekliyor : kayitBekliyor;
@@ -43,7 +52,8 @@ export default function GirisSayfasi() {
           {mod === "kayit" && (
             <>
               <input name="username" placeholder="Kullanıcı adı" required className={girdi} autoComplete="username" />
-              <input name="campus_or_district" placeholder="Kampüs / semt (ör. Kadıköy)" required className={girdi} />
+              <input type="hidden" name="campus_or_district" value={konumEtiketi(kayitKonumu)} />
+              <KonumSecici initial={kayitKonumu} onChange={setKayitKonumu} />
             </>
           )}
           <input name="email" type="email" placeholder="E-posta" required className={girdi} autoComplete="email" />
