@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ilkGorsel, ilanTuruBilgisi, zamanOnce } from "@/lib/ilan";
 import { ilceAdi } from "@/lib/location";
@@ -26,16 +27,14 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-[#E5E2D9] bg-white shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F0EEE9]">
         <Link href={`/ilan/${ilan.id}`} className="block h-full w-full">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={ilkGorsel(ilan.images)}
             alt={ilan.title}
-            loading="lazy"
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw"
+            className="object-cover transition duration-300 group-hover:scale-105"
           />
         </Link>
-
-        {/* Sol üst: Ücretsiz / Takas rozeti */}
         <span
           className={`pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold shadow-xs ${tur.rozetRenk}`}
         >
@@ -54,7 +53,6 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
           )}
           {tur.kisaEtiket}
         </span>
-
       </div>
 
       <div className="flex flex-1 flex-col justify-between space-y-2.5 p-3.5">
@@ -64,7 +62,6 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
               {ilan.title}
             </h3>
           </Link>
-
           <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-gray-500">
             <span className="flex items-center gap-1 truncate">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 shrink-0 text-gray-400">
@@ -85,26 +82,20 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
             <p className="mt-1 text-xs font-medium text-gray-600">Adet: {ilan.quantity}</p>
           )}
         </div>
-
         <div className="flex items-center justify-between border-t border-[#F0EEE9] pt-2.5 text-xs">
           <div className="flex items-center gap-2 min-w-0">
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E8F5EC] text-[11px] font-bold text-[#1B4332]">
               {basHarf}
             </span>
             {kullanici ? (
-              <Link
-                href={`/profil/${kullanici}`}
-                className="truncate font-semibold text-gray-800 hover:text-[#1B4332] hover:underline"
-              >
+              <Link href={`/profil/${kullanici}`} className="truncate font-semibold text-gray-800 hover:text-[#1B4332] hover:underline">
                 {kullanici}
               </Link>
             ) : (
               <span className="truncate font-semibold text-gray-700">kullanıcı</span>
             )}
           </div>
-          <span className="shrink-0 font-medium text-gray-500">
-            ⭐ {ilan.profiles?.trust_score ?? 0}
-          </span>
+          <span className="shrink-0 font-medium text-gray-500">⭐ {ilan.profiles?.trust_score ?? 0}</span>
         </div>
       </div>
     </div>
