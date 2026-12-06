@@ -78,6 +78,17 @@ export default async function IlanDetay({
   const ilanDurum = ILAN_DURUM_ETIKET[ilan.status];
   const tur = ilanTuruBilgisi(ilan.listing_type);
   const sahibiMi = !!user && user.id === ilan.owner_id;
+  let kendiAktifIlanlar: { id: string; title: string; category: string }[] = [];
+  if (user && !sahibiMi && ilan.listing_type === "takas") {
+    const { data: kendiIlanlar } = await supabase
+      .from("listings")
+      .select("id, title, category")
+      .eq("owner_id", user.id)
+      .eq("status", "aktif")
+      .order("created_at", { ascending: false })
+      .limit(30);
+    kendiAktifIlanlar = kendiIlanlar ?? [];
+  }
   const gorseller: string[] = ilan.images?.length
     ? ilan.images
     : [YER_TUTUCU_GORSEL];
@@ -361,7 +372,7 @@ export default async function IlanDetay({
               )}
 
               {user && !sahibiMi && !benimTalebim && ilan.status === "aktif" && (
-                <TalepFormu listingId={ilan.id} ilanTuru={ilan.listing_type} />
+                <TalepFormu listingId={ilan.id} ilanTuru={ilan.listing_type} ownListings={kendiAktifIlanlar} />
               )}
 
               {user && !sahibiMi && !benimTalebim && ilan.status !== "aktif" && (
