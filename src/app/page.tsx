@@ -92,6 +92,7 @@ export default async function AnaSayfa({
   const sayfaNo = Math.max(1, Number.parseInt(sayfa ?? "1", 10) || 1);
   const sayfaBoyutu = 16;
   const supabase = await createClient();
+  await supabase.rpc("expire_stale_reservations");
 
   let sorgu = supabase
     .from("listings")
