@@ -113,6 +113,8 @@ declare
   v_count integer := 0;
   v_source uuid;
   v_title text;
+  v_limit integer;
+  v_active_count integer;
 begin
   if v_uid is null then return 'yetkisiz'; end if;
   if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) < 1 or jsonb_array_length(p_items) > 10 then
@@ -125,6 +127,10 @@ begin
   if v_owner=v_uid then return 'kendi_ilanin'; end if;
   if v_type <> 'takas' or v_status <> 'aktif' then return 'takas_kapali'; end if;
   if exists(select 1 from public.requests where listing_id=p_listing_id and requester_id=v_uid) then return 'zaten_var'; end if;
+  select coalesce(active_request_limit,2) into v_limit from public.profiles where id=v_uid;
+  select count(*) into v_active_count from public.requests
+   where requester_id=v_uid and status in ('beklemede','kabul');
+  if v_active_count >= coalesce(v_limit,2) then return 'limit'; end if;
   insert into public.requests(listing_id,requester_id,note,status)
   values(p_listing_id,v_uid,nullif(left(coalesce(p_note,''),300),''),'beklemede')
   returning id into v_request_id;
@@ -168,6 +174,8 @@ declare
   v_item jsonb;
   v_source uuid;
   v_title text;
+  v_pending_proposer uuid;
+  v_pending_expires timestamptz;
 begin
   if v_uid is null then return 'yetkisiz'; end if;
   if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) < 1 or jsonb_array_length(p_items) > 10 then return 'gecersiz_kalem'; end if;
@@ -177,6 +185,12 @@ begin
   if not found then return 'bulunamadi'; end if;
   if v_uid <> v_owner and v_uid <> v_requester then return 'yetkisiz'; end if;
   if v_req_status <> 'beklemede' or v_listing_status <> 'aktif' then return 'gecersiz_durum'; end if;
+  select proposer_id, expires_at into v_pending_proposer, v_pending_expires
+   from public.trade_offer_versions where request_id=p_request_id and status='pending'
+   order by version_no desc limit 1 for update;
+  if not found then return 'gecersiz_durum'; end if;
+  if v_pending_expires <= now() then return 'suresi_doldu'; end if;
+  if v_pending_proposer = v_uid then return 'sira_sende_degil'; end if;
   update public.trade_offer_versions set status='superseded'
    where request_id=p_request_id and status='pending';
   select coalesce(max(version_no),0)+1 into v_version_no from public.trade_offer_versions where request_id=p_request_id;
