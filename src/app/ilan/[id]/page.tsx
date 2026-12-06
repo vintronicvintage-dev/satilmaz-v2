@@ -40,7 +40,6 @@ export default async function IlanDetay({
   const { id } = await params;
   const { hata, guncellendi } = await searchParams;
   const supabase = await createClient();
-  await supabase.rpc("expire_stale_reservations");
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -163,7 +162,7 @@ export default async function IlanDetay({
   const ilanIlce = ilceAdi(ilan.district_id);
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <main className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6">
       {/* Breadcrumb */}
       <nav className="mb-5 flex flex-wrap items-center gap-2 text-xs text-gray-500">
         <Link href="/" className="hover:text-[#1B4332] hover:underline">
@@ -181,7 +180,7 @@ export default async function IlanDetay({
       </nav>
 
       {/* ÜST 3 SÜTUNLU DETAY ALANI */}
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+      <div className="grid min-w-0 gap-4 sm:gap-6 lg:grid-cols-12 lg:items-start">
         {/* SOL SÜTUN: Fotoğraf Galerisi */}
         <div className="lg:col-span-5">
           <IlanGaleri
@@ -196,7 +195,7 @@ export default async function IlanDetay({
         {/* ORTA SÜTUN: Başlık, Açıklama, Özellik Tablosu ve Satılmaz İlkesi */}
         <div className="space-y-5 lg:col-span-4">
           <div className="flex items-start justify-between gap-3">
-            <h1 className="text-2xl font-bold leading-snug text-[#1C2520]">
+            <h1 className="text-xl font-bold leading-snug text-[#1C2520] sm:text-2xl">
               {ilan.title}
             </h1>
           </div>
@@ -436,7 +435,7 @@ export default async function IlanDetay({
 
       {/* TALEP SAHİBİ: Mesajlaşma */}
       {user && !sahibiMi && benimTalebim && (
-        <section className="mt-8 rounded-2xl border border-[#E5E2D9] bg-white p-5 shadow-xs">
+        <section className="mt-6 rounded-2xl border border-[#E5E2D9] bg-white p-3 shadow-xs sm:mt-8 sm:p-5">
           <h2 className="mb-2 text-lg font-bold text-[#1C2520]">
             İlan Sahibiyle Mesajlaş
           </h2>
