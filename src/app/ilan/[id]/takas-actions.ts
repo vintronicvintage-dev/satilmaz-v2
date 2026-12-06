@@ -48,6 +48,7 @@ export async function takasTeklifiGonder(
     takas_kapali: "Bu ilan şu anda takas teklifi almıyor.",
     zaten_var: "Bu ilana zaten teklif göndermişsin.",
     gecersiz_kalem: "Teklif ürünlerini kontrol et.",
+    limit: "Aktif talep sınırına ulaştın. Önce mevcut taleplerinin sonuçlanmasını bekle.",
   };
   if (data !== "ok") return { hata: messages[String(data)] ?? "Teklif gönderilemedi." };
   revalidatePath(`/ilan/${listingId}`);
@@ -79,6 +80,8 @@ export async function takasKarsiTeklifGonder(
     bulunamadi: "Talep bulunamadı.",
     gecersiz_durum: "Bu talep artık karşı teklif alamıyor.",
     gecersiz_kalem: "Teklif ürünlerini kontrol et.",
+    sira_sende_degil: "Son teklifi sen gönderdin. Karşı tarafın yanıtını beklemelisin.",
+    suresi_doldu: "Son teklifin yanıt süresi dolmuş. Yeni teklif başlatılamaz; yeni bir talep oluşturulmalı.",
   };
   if (data !== "ok") return { hata: messages[String(data)] ?? "Karşı teklif gönderilemedi." };
   revalidatePath("/", "layout");
