@@ -35,7 +35,7 @@ export default function IlanGaleri({
           src={aktifGorsel}
           alt={baslik}
           fill
-          priority
+          preload
           sizes="(max-width: 1024px) 100vw, 42vw"
           className="object-cover"
         />
