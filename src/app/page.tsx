@@ -90,15 +90,14 @@ export default async function AnaSayfa({
 }) {
   const { kategori, konum, location_type, district_id, neighborhood_id, university_id, campus_name, q, tur, siralama, sayfa } = await searchParams;
   const sayfaNo = Math.max(1, Number.parseInt(sayfa ?? "1", 10) || 1);
-  const sayfaBoyutu = 24;
+  const sayfaBoyutu = 16;
   const supabase = await createClient();
-  await supabase.rpc("expire_stale_reservations");
 
   let sorgu = supabase
     .from("listings")
     .select(
       "id, title, category, condition, campus_or_district, district_id, listing_type, quantity, created_at, images, profiles!listings_owner_id_fkey(username, trust_score)",
-      { count: "exact" }
+      { count: "estimated" }
     )
     .eq("status", "aktif")
     .order("created_at", { ascending: siralama === "eski" })
@@ -207,14 +206,14 @@ export default async function AnaSayfa({
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <section className="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-[#2D8A5F] via-[#1B6B48] to-[#124A35] px-5 py-7 text-white shadow-md sm:px-8 sm:py-9">
+    <main className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6">
+      <section className="relative mb-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#2D8A5F] via-[#1B6B48] to-[#124A35] px-4 py-5 text-white shadow-sm sm:mb-6 sm:rounded-3xl sm:px-8 sm:py-9">
         <div aria-hidden="true" className="absolute -right-12 -top-20 h-64 w-64 rounded-full border-[34px] border-white/10 sm:right-8 sm:top-[-7rem]" />
         <div className="relative max-w-3xl">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-100">Paylaş, takas et, yeniden değerlendir</p>
-          <h1 className="max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">İyi eşyalar yeni sahiplerini bekliyor.</h1>
+          <h1 className="max-w-2xl text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">İyi eşyalar yeni sahiplerini bekliyor.</h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-emerald-50 sm:text-base">Aradığını bul, kullanmadığını toplulukla paylaş.</p>
-          <form method="get" className="mt-5 grid gap-2 rounded-2xl bg-white p-2 shadow-lg md:grid-cols-[minmax(0,1fr)_auto]">
+          <form method="get" className="mt-4 grid gap-2 rounded-xl bg-white p-2 shadow-md md:grid-cols-[minmax(0,1fr)_auto] sm:mt-5 sm:rounded-2xl">
             {kategori && <input type="hidden" name="kategori" value={kategori} />}
             {tur && <input type="hidden" name="tur" value={tur} />}
             {location_type && <input type="hidden" name="location_type" value={location_type} />}
@@ -451,7 +450,7 @@ export default async function AnaSayfa({
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
               {ilanlar.map((ilan) => (
                 <IlanKarti key={ilan.id} ilan={ilan} />
               ))}
