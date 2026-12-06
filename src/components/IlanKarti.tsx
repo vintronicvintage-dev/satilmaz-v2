@@ -24,7 +24,7 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
   const gorunenKonum = ilceAdi(ilan.district_id) || ilan.campus_or_district;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-[#E5E2D9] bg-white shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <div className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#E5E2D9] bg-white shadow-xs transition duration-200 hover:shadow-md sm:rounded-2xl sm:hover:-translate-y-0.5">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F0EEE9]">
         <Link href={`/ilan/${ilan.id}`} className="block h-full w-full">
           <Image
@@ -36,7 +36,7 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
           />
         </Link>
         <span
-          className={`pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold shadow-xs ${tur.rozetRenk}`}
+          className={`pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[10px] font-semibold shadow-xs sm:px-3 sm:text-xs ${tur.rozetRenk}`}
         >
           {tur.deger === "takas" ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-3.5 w-3.5">
@@ -55,10 +55,10 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between space-y-2.5 p-3.5">
+      <div className="flex flex-1 flex-col justify-between space-y-2 p-2.5 sm:space-y-2.5 sm:p-3.5">
         <div>
           <Link href={`/ilan/${ilan.id}`}>
-            <h3 className="line-clamp-1 text-[15px] font-bold text-[#1C2520] transition group-hover:text-[#1B4332]">
+            <h3 className="line-clamp-1 text-sm font-bold text-[#1C2520] sm:text-[15px] transition group-hover:text-[#1B4332]">
               {ilan.title}
             </h3>
           </Link>
