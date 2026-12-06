@@ -81,6 +81,7 @@ export async function takasKarsiTeklifGonder(
     gecersiz_kalem: "Teklif ürünlerini kontrol et.",
   };
   if (data !== "ok") return { hata: messages[String(data)] ?? "Karşı teklif gönderilemedi." };
+  revalidatePath("/", "layout");
   revalidatePath("/taleplerim");
   return { bilgi: "Yeni teklif sürümü gönderildi. Önceki sürüm geçmişte saklandı." };
 }
