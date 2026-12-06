@@ -30,13 +30,13 @@ export default function IlanGaleri({
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#E5E2D9] bg-[#F0EEE9] shadow-xs">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl sm:rounded-2xl border border-[#E5E2D9] bg-[#F0EEE9] shadow-xs">
         <Image
           src={aktifGorsel}
           alt={baslik}
           fill
           preload
-          sizes="(max-width: 1024px) 100vw, 42vw"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 42vw"
           className="object-cover"
         />
         <span className={`absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-xs ${turRozetRenk}`}>
