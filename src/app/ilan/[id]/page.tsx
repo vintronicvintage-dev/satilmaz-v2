@@ -40,6 +40,7 @@ export default async function IlanDetay({
   const { id } = await params;
   const { hata, guncellendi } = await searchParams;
   const supabase = await createClient();
+  await supabase.rpc("expire_stale_reservations");
   const {
     data: { user },
   } = await supabase.auth.getUser();
