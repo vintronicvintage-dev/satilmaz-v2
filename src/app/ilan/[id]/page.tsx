@@ -11,6 +11,9 @@ import {
   zamanOnce,
 } from "@/lib/ilan";
 import TalepFormu from "@/components/TalepFormu";
+import TakasTeklifFormu from "@/components/TakasTeklifFormu";
+import TakasTeklifGecmisi from "@/components/TakasTeklifGecmisi";
+import { takasKarsiTeklifGonder } from "./takas-actions";
 import MesajKutusu from "@/components/MesajKutusu";
 import TeslimatFormu from "@/components/TeslimatFormu";
 import IlanKarti, { type IlanOzet } from "@/components/IlanKarti";
@@ -79,7 +82,7 @@ export default async function IlanDetay({
   const tur = ilanTuruBilgisi(ilan.listing_type);
   const sahibiMi = !!user && user.id === ilan.owner_id;
   let kendiAktifIlanlar: { id: string; title: string; category: string }[] = [];
-  if (user && !sahibiMi && ilan.listing_type === "takas") {
+  if (user) {
     const { data: kendiIlanlar } = await supabase
       .from("listings")
       .select("id, title, category")
@@ -144,6 +147,17 @@ export default async function IlanDetay({
       ).data
     : yeniBenzer;
   const benzerIlanlar = (benzerData ?? []) as unknown as IlanOzet[];
+
+  const takasTalepIds = [...gelenTalepler.map((t) => t.id), ...(benimTalebim ? [benimTalebim.id] : [])];
+  const { data: takasSurumleri } = user && ilan.listing_type === "takas" && takasTalepIds.length
+    ? await supabase.from("trade_offer_versions").select("id, request_id, version_no, proposer_id, note, status, expires_at, created_at, trade_offer_items(id, title, description, source_listing_id)").in("request_id", takasTalepIds).order("created_at", { ascending: true })
+    : { data: [] };
+  const surumlerByTalep = new Map<string, Array<{ id: string; version_no: number; proposer_id: string; note: string | null; status: string; expires_at: string; created_at: string; trade_offer_items: { id: string; title: string; description: string; source_listing_id: string | null }[] | null }>>();
+  for (const surum of takasSurumleri ?? []) {
+    const list = surumlerByTalep.get(surum.request_id) ?? [];
+    list.push(surum as unknown as (typeof list)[number]);
+    surumlerByTalep.set(surum.request_id, list);
+  }
 
   const sahipBasHarf = (sahip?.username ?? "K").charAt(0).toUpperCase();
   const ilanIlce = ilceAdi(ilan.district_id);
@@ -359,6 +373,8 @@ export default async function IlanDetay({
                   {benimTalebim.note && (
                     <p className="mt-1 text-gray-600">“{benimTalebim.note}”</p>
                   )}
+                  {ilan.listing_type === "takas" && <TakasTeklifGecmisi versions={(surumlerByTalep.get(benimTalebim.id) ?? []).map((v) => ({ ...v, items: v.trade_offer_items ?? [] }))} userId={user.id} />}
+                  {ilan.listing_type === "takas" && benimTalebim.status === "beklemede" && <TakasTeklifFormu requestId={benimTalebim.id} ownListings={kendiAktifIlanlar} action={takasKarsiTeklifGonder} buttonLabel="Karşı teklif gönder" />}
                   {benimTalebim.status === "kabul" && benimTalebim.delivery_code && (
                     <p className="mt-2 rounded-lg bg-[#E8F5EC] p-2.5 text-[#1B4332]">
                       Teslimat kodun:{" "}
@@ -467,6 +483,12 @@ export default async function IlanDetay({
                 </div>
                 {t.note && (
                   <p className="mt-2 text-sm text-gray-700">“{t.note}”</p>
+                )}
+                {ilan.listing_type === "takas" && (
+                  <>
+                    <TakasTeklifGecmisi versions={(surumlerByTalep.get(t.id) ?? []).map((v) => ({ ...v, items: v.trade_offer_items ?? [] }))} userId={user!.id} />
+                    {t.status === "beklemede" && <TakasTeklifFormu requestId={t.id} ownListings={kendiAktifIlanlar} action={takasKarsiTeklifGonder} buttonLabel="Karşı teklif gönder" />}
+                  </>
                 )}
 
                 {t.status === "beklemede" && ilan.status === "aktif" && (
