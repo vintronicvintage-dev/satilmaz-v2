@@ -25,8 +25,7 @@ create table if not exists public.trade_offer_items (
   description text not null default '' check (char_length(description) <= 500),
   condition text not null default 'belirtilmedi',
   images text[] not null default '{}',
-  created_at timestamptz not null default now(),
-  check (source_listing_id is null or source_listing_id is not null)
+  created_at timestamptz not null default now()
 );
 create index if not exists trade_offer_items_version on public.trade_offer_items(version_id);
 create index if not exists trade_offer_items_source on public.trade_offer_items(source_listing_id) where source_listing_id is not null;
