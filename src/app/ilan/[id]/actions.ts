@@ -95,66 +95,20 @@ export async function talepGonder(
   formData: FormData
 ): Promise<TalepState> {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/giris");
-
-  const listing_id = String(formData.get("listing_id") ?? "");
+  const listingId = String(formData.get("listing_id") ?? "");
   const note = String(formData.get("note") ?? "").trim();
+  if (!listingId) return { hata: "İlan bilgisi eksik." };
   if (note.length > 300) return { hata: "Not en fazla 300 karakter olabilir." };
-
-  const { data: ilan } = await supabase
-    .from("listings")
-    .select("id, owner_id, status")
-    .eq("id", listing_id)
-    .maybeSingle();
-  if (!ilan) return { hata: "İlan bulunamadı." };
-  if (ilan.owner_id === user.id)
-    return { hata: "Kendi ilanına talep gönderemezsin." };
-  if (ilan.status !== "aktif")
-    return { hata: "Bu ilan artık talep almıyor." };
-
-  // Aynı ilana ikinci talep engeli
-  const { data: mevcut } = await supabase
-    .from("requests")
-    .select("id")
-    .eq("listing_id", listing_id)
-    .eq("requester_id", user.id)
-    .maybeSingle();
-  if (mevcut) return { hata: "Bu ilana zaten talep gönderdin." };
-
-  // Aktif talep kotası
-  const { data: profil } = await supabase
-    .from("profiles")
-    .select("active_request_limit")
-    .eq("id", user.id)
-    .maybeSingle();
-  const limit = profil?.active_request_limit ?? 2;
-
-  const { count } = await supabase
-    .from("requests")
-    .select("id", { count: "exact", head: true })
-    .eq("requester_id", user.id)
-    .in("status", ["beklemede", "kabul"]);
-  if ((count ?? 0) >= limit)
-    return {
-      hata: `Aynı anda en fazla ${limit} aktif talebin olabilir. Mevcut taleplerin sonuçlanınca yenisini gönderebilirsin.`,
-    };
-
-  const { error } = await supabase.from("requests").insert({
-    listing_id,
-    requester_id: user.id,
-    note: note || null,
-    status: "beklemede",
-  });
-  if (error) return { hata: "Talep gönderilemedi: " + error.message };
-
-  revalidatePath(`/ilan/${listing_id}`);
+  const { data, error } = await supabase.rpc("create_listing_request", { p_listing_id: listingId, p_note: note });
+  if (error) return { hata: "Talep güvenli biçimde kaydedilemedi. Veritabanı güncellemesi gerekli olabilir." };
+  const mesajlar: Record<string, string> = { yetkisiz: "Oturumunu yenileyip tekrar dene.", bulunamadi: "İlan bulunamadı.", kendi_ilanin: "Kendi ilanına talep gönderemezsin.", aktif_degil: "Bu ilan artık talep almıyor.", zaten_var: "Bu ilana zaten talep gönderdin.", limit: "Aktif talep sınırına ulaştın. Önce mevcut taleplerinin sonuçlanmasını bekle." };
+  if (data !== "ok") return { hata: mesajlar[String(data)] ?? "Talep gönderilemedi." };
+  revalidatePath("/ilan/" + listingId);
   revalidatePath("/taleplerim");
   return { bilgi: "Talebin ilan sahibine iletildi." };
 }
-
 export async function talepKarar(formData: FormData) {
   const supabase = await createClient();
   const {
@@ -177,32 +131,7 @@ export async function talepKarar(formData: FormData) {
     p_request_id: request_id,
     p_decision: karar,
   });
-  if (error) {
-    // 0004 RPC henüz uygulanmadıysa doğrudan tablo güncellemesiyle devam et
-    const ilan = talep.listings as unknown as {
-      id: string;
-      owner_id: string;
-      status: string;
-    };
-    if (ilan.owner_id !== user.id || talep.status !== "beklemede") return;
-    if (karar === "reddedildi") {
-      await supabase.from("requests").update({ status: "reddedildi" }).eq("id", request_id);
-    } else {
-      if (ilan.status !== "aktif") return;
-      const delivery_code = String(Math.floor(1000 + Math.random() * 9000));
-      const reserved_until = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString();
-      await supabase.from("requests").update({ status: "kabul", delivery_code }).eq("id", request_id);
-      await supabase.from("listings").update({ status: "rezerve", reserved_until }).eq("id", ilan.id);
-      await supabase
-        .from("requests")
-        .update({ status: "reddedildi" })
-        .eq("listing_id", ilan.id)
-        .eq("status", "beklemede")
-        .neq("id", request_id);
-    }
-  } else if (result !== "ok") {
-    return;
-  }
+  if (error || result !== "ok") return;
 
   revalidatePath(`/ilan/${talep.listing_id}`);
   revalidatePath("/taleplerim");
