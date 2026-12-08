@@ -25,14 +25,17 @@ export async function middleware(request: NextRequest) {
     }
   );
 
+  const path = request.nextUrl.pathname;
+
+  // Public pages perform their own user lookup when needed; skip this extra
+  // network round-trip for listing/category navigation.
+  const publicPath =
+    path === "/" || path.startsWith("/ilan/") || path.startsWith("/profil/");
+  if (publicPath) return response;
+
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  const path = request.nextUrl.pathname;
-
-  const publicPath =
-    path === "/" || path.startsWith("/ilan/") || path.startsWith("/profil/");
 
   if (!user && !path.startsWith("/giris") && !publicPath) {
     const url = request.nextUrl.clone();
