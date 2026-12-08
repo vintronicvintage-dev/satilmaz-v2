@@ -82,59 +82,49 @@ export default async function IlanDetay({
   const ilanDurum = ILAN_DURUM_ETIKET[ilan.status];
   const tur = ilanTuruBilgisi(ilan.listing_type);
   const sahibiMi = !!user && user.id === ilan.owner_id;
-  let kendiAktifIlanlar: { id: string; title: string; category: string }[] = [];
-  if (user) {
-    const { data: kendiIlanlar } = await supabase
+  // Detay sayfasının birbirinden bağımsız verilerini aynı anda al.
+  // Böylece her sorgunun öncekinin bitmesini beklemesi gerekmez.
+  const [kendiIlanlarResult, gelenTaleplerResult, benimTalebimResult, benzerResult] = await Promise.all([
+    user
+      ? supabase
+          .from("listings")
+          .select("id, title, category")
+          .eq("owner_id", user.id)
+          .eq("status", "aktif")
+          .neq("id", id)
+          .order("created_at", { ascending: false })
+          .limit(30)
+      : Promise.resolve({ data: [] }),
+    sahibiMi
+      ? supabase
+          .from("requests")
+          .select("id, note, status, requester_id, profiles!requests_requester_id_fkey(username, trust_score)")
+          .eq("listing_id", id)
+          .order("created_at", { ascending: true })
+      : Promise.resolve({ data: [] }),
+    user && !sahibiMi
+      ? supabase
+          .from("requests")
+          .select("id, note, status, delivery_code")
+          .eq("listing_id", id)
+          .eq("requester_id", user.id)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+    supabase
       .from("listings")
-      .select("id, title, category")
-      .eq("owner_id", user.id)
+      .select("id, title, category, condition, campus_or_district, district_id, listing_type, quantity, created_at, images, profiles!listings_owner_id_fkey(username, trust_score)")
       .eq("status", "aktif")
       .neq("id", id)
       .order("created_at", { ascending: false })
-      .limit(30);
-    kendiAktifIlanlar = kendiIlanlar ?? [];
-  }
-  const gorseller: string[] = ilan.images?.length
-    ? ilan.images
-    : [YER_TUTUCU_GORSEL];
+      .limit(4),
+  ]);
 
-  let gelenTalepler: GelenTalep[] = [];
-  let benimTalebim: {
-    id: string;
-    note: string | null;
-    status: string;
-    delivery_code: string | null;
-  } | null = null;
+  const kendiAktifIlanlar = kendiIlanlarResult.data ?? [];
+  const gelenTalepler = (gelenTaleplerResult.data ?? []) as unknown as GelenTalep[];
+  const benimTalebim = benimTalebimResult.data;
+  const benzerHata = benzerResult.error;
+  const yeniBenzer = benzerResult.data;
 
-  if (sahibiMi) {
-    const { data } = await supabase
-      .from("requests")
-      .select(
-        "id, note, status, requester_id, profiles!requests_requester_id_fkey(username, trust_score)"
-      )
-      .eq("listing_id", id)
-      .order("created_at", { ascending: true });
-    gelenTalepler = (data ?? []) as unknown as GelenTalep[];
-  } else if (user) {
-    const { data } = await supabase
-      .from("requests")
-      .select("id, note, status, delivery_code")
-      .eq("listing_id", id)
-      .eq("requester_id", user.id)
-      .maybeSingle();
-    benimTalebim = data;
-  }
-
-  // Benzer ilanlar (aynı kategorideki veya son eklenen diğer aktif ilanlar)
-  const { data: yeniBenzer, error: benzerHata } = await supabase
-    .from("listings")
-    .select(
-      "id, title, category, condition, campus_or_district, district_id, listing_type, quantity, created_at, images, profiles!listings_owner_id_fkey(username, trust_score)"
-    )
-    .eq("status", "aktif")
-    .neq("id", id)
-    .order("created_at", { ascending: false })
-    .limit(4);
   const benzerData = benzerHata
     ? (
         await supabase
