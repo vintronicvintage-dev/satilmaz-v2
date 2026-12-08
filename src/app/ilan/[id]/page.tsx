@@ -151,6 +151,9 @@ export default async function IlanDetay({
     surumlerByTalep.set(surum.request_id, list);
   }
 
+  const gorseller: string[] = ilan.images?.length
+    ? ilan.images
+    : [YER_TUTUCU_GORSEL];
   const sahipBasHarf = (sahip?.username ?? "K").charAt(0).toUpperCase();
   const ilanIlce = ilceAdi(ilan.district_id);
 
