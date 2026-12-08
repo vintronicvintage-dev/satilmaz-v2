@@ -21,6 +21,7 @@ import IlanGaleri from "./IlanGaleri";
 import IlanDuzenleForm from "./IlanDuzenleForm";
 import { ilanGeriCek, talepKarar } from "./actions";
 import { ilceAdi } from "@/lib/location";
+import IlanToplulukIslemleri from "@/components/IlanToplulukIslemleri";
 
 type GelenTalep = {
   id: string;
@@ -35,10 +36,10 @@ export default async function IlanDetay({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ hata?: string; guncellendi?: string }>;
+  searchParams: Promise<{ hata?: string; guncellendi?: string; sikayet?: string }>;
 }) {
   const { id } = await params;
-  const { hata, guncellendi } = await searchParams;
+  const { hata, guncellendi, sikayet } = await searchParams;
   const supabase = await createClient();
   const [userResult, ilanResult] = await Promise.all([
     supabase.auth.getUser(),
@@ -84,7 +85,7 @@ export default async function IlanDetay({
   const sahibiMi = !!user && user.id === ilan.owner_id;
   // Detay sayfasının birbirinden bağımsız verilerini aynı anda al.
   // Böylece her sorgunun öncekinin bitmesini beklemesi gerekmez.
-  const [kendiIlanlarResult, gelenTaleplerResult, benimTalebimResult, benzerResult] = await Promise.all([
+  const [kendiIlanlarResult, gelenTaleplerResult, benimTalebimResult, benzerResult, favoriteResult] = await Promise.all([
     user
       ? supabase
           .from("listings")
@@ -117,6 +118,14 @@ export default async function IlanDetay({
       .neq("id", id)
       .order("created_at", { ascending: false })
       .limit(4),
+    user && !sahibiMi
+      ? supabase
+          .from("favorites")
+          .select("listing_id")
+          .eq("user_id", user.id)
+          .eq("listing_id", id)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
   ]);
 
   const kendiAktifIlanlar = kendiIlanlarResult.data ?? [];
@@ -124,6 +133,7 @@ export default async function IlanDetay({
   const benimTalebim = benimTalebimResult.data;
   const benzerHata = benzerResult.error;
   const yeniBenzer = benzerResult.data;
+  const isFavorite = Boolean(favoriteResult.data);
 
   const benzerData = benzerHata
     ? (
@@ -195,6 +205,23 @@ export default async function IlanDetay({
               {ilan.title}
             </h1>
           </div>
+
+          <IlanToplulukIslemleri
+            listingId={id}
+            ownerId={ilan.owner_id}
+            currentUserId={user?.id ?? null}
+            isFavorite={isFavorite}
+          />
+          {sikayet === "gonderildi" && (
+            <p role="status" className="rounded-xl bg-[#E8F5EC] px-3 py-2 text-xs font-medium text-[#1B4332]">
+              Şikâyetin moderasyon ekibine iletildi.
+            </p>
+          )}
+          {sikayet === "tekrar" && (
+            <p role="alert" className="rounded-xl bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">
+              Bu ilan için incelemede olan bir şikâyetin zaten mevcut.
+            </p>
+          )}
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500">
             <span className="flex items-center gap-1">

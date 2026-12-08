@@ -86,8 +86,28 @@ export default async function Navbar() {
               Mesajlar &amp; Taleplerim
             </Link>
             <Link
+              href="/favorilerim"
+              className="rounded-xl px-3 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white"
+            >
+              Favoriler
+            </Link>
+            <Link
+              href="/bildirimler"
+              className="rounded-xl px-3 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white"
+            >
+              Bildirimler
+            </Link>
+            {user.app_metadata?.role === "moderator" && (
+              <Link
+                href="/moderasyon"
+                className="rounded-xl px-3 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white"
+              >
+                Moderasyon
+              </Link>
+            )}
+            <Link
               href={username ? `/profil/${username}` : "/taleplerim"}
-              className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white"
+              className="hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white lg:flex"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -104,9 +124,31 @@ export default async function Navbar() {
         {user ? (
           <div className="flex shrink-0 items-center gap-1 sm:gap-2.5 md:gap-3 text-sm">
             <Link
+              href="/bildirimler"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-100 transition hover:bg-[#2D6A4F] md:hidden"
+              title="Bildirimler"
+              aria-label="Bildirimler"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+              </svg>
+            </Link>
+            <Link
+              href="/favorilerim"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-100 transition hover:bg-[#2D6A4F] md:hidden"
+              title="Favorilerim"
+              aria-label="Favorilerim"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </Link>
+            <Link
               href="/taleplerim"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-emerald-100 transition hover:bg-[#2D6A4F] md:hidden"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-emerald-100 transition hover:bg-[#2D6A4F] md:hidden"
               title="Mesajlar & Taleplerim"
+              aria-label="Mesajlar ve Taleplerim"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
