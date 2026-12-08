@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { ILAN_DURUM_ETIKET, TALEP_ETIKET } from "@/lib/ilan";
+import { ILAN_DURUM_ETIKET, ilanTuruBilgisi, TALEP_ETIKET } from "@/lib/ilan";
 import TeslimatFormu from "@/components/TeslimatFormu";
 
 type IlanRow = {
   id: string;
   title: string;
   status: string;
+  listing_type: string | null;
   requests: { id: string; status: string }[] | null;
 };
 
@@ -17,7 +18,7 @@ type TalepRow = {
   note: string | null;
   delivery_code: string | null;
   listing_id: string;
-  listings: { title: string; status: string } | null;
+  listings: { title: string; status: string; listing_type: string | null } | null;
 };
 
 export default async function Taleplerim() {
@@ -27,15 +28,17 @@ export default async function Taleplerim() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/giris");
 
+  await supabase.rpc("expire_stale_reservations");
+
   const { data: ilanData } = await supabase
     .from("listings")
-    .select("id, title, status, requests(id, status)")
+    .select("id, title, status, listing_type, requests(id, status)")
     .eq("owner_id", user.id)
     .order("created_at", { ascending: false });
 
   const { data: talepData } = await supabase
     .from("requests")
-    .select("id, status, note, delivery_code, listing_id, listings(title, status)")
+    .select("id, status, note, delivery_code, listing_id, listings(title, status, listing_type)")
     .eq("requester_id", user.id)
     .order("created_at", { ascending: false });
 
@@ -55,11 +58,17 @@ export default async function Taleplerim() {
             const bekleyen = talepler.filter((t) => t.status === "beklemede").length;
             const kabul = talepler.find((t) => t.status === "kabul");
             const durum = ILAN_DURUM_ETIKET[i.status];
+            const tur = ilanTuruBilgisi(i.listing_type);
             return (
               <div key={i.id} className="rounded-2xl border border-gray-200 bg-white p-4">
                 <Link href={`/ilan/${i.id}`} className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold">{i.title}</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-semibold">{i.title}</p>
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${tur.rozetRenk}`}>
+                        {tur.kisaEtiket}
+                      </span>
+                    </div>
                     <p className="text-xs text-gray-500">Toplam talep: {talepler.length}</p>
                   </div>
                   <div className="flex flex-col items-end gap-1">

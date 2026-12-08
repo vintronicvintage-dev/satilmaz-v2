@@ -88,6 +88,7 @@ export default async function IlanDetay({
       .select("id, title, category")
       .eq("owner_id", user.id)
       .eq("status", "aktif")
+      .neq("id", id)
       .order("created_at", { ascending: false })
       .limit(30);
     kendiAktifIlanlar = kendiIlanlar ?? [];
@@ -365,27 +366,56 @@ export default async function IlanDetay({
                 </Link>
               )}
 
-              {user && !sahibiMi && benimTalebim && (
-                <div className="rounded-xl border border-[#E5E2D9] bg-[#FAF9F5] p-3 text-xs">
-                  <p className="font-bold text-[#1C2520]">
-                    Talebin: {TALEP_ETIKET[benimTalebim.status] ?? benimTalebim.status}
-                  </p>
-                  {benimTalebim.note && (
-                    <p className="mt-1 text-gray-600">“{benimTalebim.note}”</p>
-                  )}
-                  {ilan.listing_type === "takas" && <TakasTeklifGecmisi versions={(surumlerByTalep.get(benimTalebim.id) ?? []).map((v) => ({ ...v, items: v.trade_offer_items ?? [] }))} userId={user.id} />}
-                  {ilan.listing_type === "takas" && benimTalebim.status === "beklemede" && <TakasTeklifFormu requestId={benimTalebim.id} ownListings={kendiAktifIlanlar} action={takasKarsiTeklifGonder} buttonLabel="Karşı teklif gönder" />}
-                  {benimTalebim.status === "kabul" && benimTalebim.delivery_code && (
-                    <p className="mt-2 rounded-lg bg-[#E8F5EC] p-2.5 text-[#1B4332]">
-                      Teslimat kodun:{" "}
-                      <span className="font-mono text-base font-bold">
-                        {benimTalebim.delivery_code}
-                      </span>{" "}
-                      - Eşyayı teslim alırken ilan sahibine bu kodu söyle
+              {user && !sahibiMi && benimTalebim && (() => {
+                const benimSurumler = surumlerByTalep.get(benimTalebim.id) ?? [];
+                const bekleyenSurum = [...benimSurumler].reverse().find((v) => v.status === "pending");
+                const karsiTeklifSirasiBende =
+                  ilan.listing_type === "takas" &&
+                  benimTalebim.status === "beklemede" &&
+                  ilan.status === "aktif" &&
+                  Boolean(bekleyenSurum && bekleyenSurum.proposer_id !== user.id);
+                return (
+                  <div className="rounded-xl border border-[#E5E2D9] bg-[#FAF9F5] p-3 text-xs">
+                    <p className="font-bold text-[#1C2520]">
+                      Talebin: {TALEP_ETIKET[benimTalebim.status] ?? benimTalebim.status}
                     </p>
-                  )}
-                </div>
-              )}
+                    {benimTalebim.note && (
+                      <p className="mt-1 text-gray-600">“{benimTalebim.note}”</p>
+                    )}
+                    {ilan.listing_type === "takas" && (
+                      <TakasTeklifGecmisi
+                        versions={benimSurumler.map((v) => ({ ...v, items: v.trade_offer_items ?? [] }))}
+                        userId={user.id}
+                      />
+                    )}
+                    {ilan.listing_type === "takas" &&
+                      benimTalebim.status === "beklemede" &&
+                      bekleyenSurum &&
+                      bekleyenSurum.proposer_id === user.id && (
+                        <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[11px] text-amber-800">
+                          Son teklifi sen gönderdin. Karşı tarafın yanıtı bekleniyor.
+                        </p>
+                      )}
+                    {karsiTeklifSirasiBende && (
+                      <TakasTeklifFormu
+                        requestId={benimTalebim.id}
+                        ownListings={kendiAktifIlanlar}
+                        action={takasKarsiTeklifGonder}
+                        buttonLabel="Karşı teklif gönder"
+                      />
+                    )}
+                    {benimTalebim.status === "kabul" && benimTalebim.delivery_code && (
+                      <p className="mt-2 rounded-lg bg-[#E8F5EC] p-2.5 text-[#1B4332]">
+                        Teslimat kodun:{" "}
+                        <span className="font-mono text-base font-bold">
+                          {benimTalebim.delivery_code}
+                        </span>{" "}
+                        - Eşyayı teslim alırken ilan sahibine bu kodu söyle
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
 
               {user && !sahibiMi && !benimTalebim && ilan.status === "aktif" && (
                 <TalepFormu listingId={ilan.id} ilanTuru={ilan.listing_type} ownListings={kendiAktifIlanlar} />
@@ -484,14 +514,41 @@ export default async function IlanDetay({
                 {t.note && (
                   <p className="mt-2 text-sm text-gray-700">“{t.note}”</p>
                 )}
-                {ilan.listing_type === "takas" && (
-                  <>
-                    <TakasTeklifGecmisi versions={(surumlerByTalep.get(t.id) ?? []).map((v) => ({ ...v, items: v.trade_offer_items ?? [] }))} userId={user!.id} />
-                    {t.status === "beklemede" && <TakasTeklifFormu requestId={t.id} ownListings={kendiAktifIlanlar} action={takasKarsiTeklifGonder} buttonLabel="Karşı teklif gönder" />}
-                  </>
-                )}
+                {ilan.listing_type === "takas" && (() => {
+                  const talepSurumleri = surumlerByTalep.get(t.id) ?? [];
+                  const bekleyenSurum = [...talepSurumleri].reverse().find((v) => v.status === "pending");
+                  const karsiTeklifAcik =
+                    t.status === "beklemede" &&
+                    ilan.status === "aktif" &&
+                    Boolean(bekleyenSurum && bekleyenSurum.proposer_id !== user!.id);
+                  return (
+                    <>
+                      <TakasTeklifGecmisi
+                        versions={talepSurumleri.map((v) => ({ ...v, items: v.trade_offer_items ?? [] }))}
+                        userId={user!.id}
+                      />
+                      {t.status === "beklemede" &&
+                        bekleyenSurum &&
+                        bekleyenSurum.proposer_id === user!.id && (
+                          <p className="mt-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800">
+                            Son karşı teklifi sen gönderdin. Karşı tarafın yanıtı bekleniyor.
+                          </p>
+                        )}
+                      {karsiTeklifAcik && (
+                        <TakasTeklifFormu
+                          requestId={t.id}
+                          ownListings={kendiAktifIlanlar}
+                          action={takasKarsiTeklifGonder}
+                          buttonLabel="Karşı teklif gönder"
+                        />
+                      )}
+                    </>
+                  );
+                })()}
 
-                {t.status === "beklemede" && ilan.status === "aktif" && (
+                {(ilan.listing_type !== "takas" || (surumlerByTalep.get(t.id)?.length ?? 0) === 0) &&
+                  t.status === "beklemede" &&
+                  ilan.status === "aktif" && (
                   <form action={talepKarar} className="mt-3 flex gap-2">
                     <input type="hidden" name="request_id" value={t.id} />
                     <button
