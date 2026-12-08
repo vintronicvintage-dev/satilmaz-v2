@@ -40,16 +40,17 @@ export default async function IlanDetay({
   const { id } = await params;
   const { hata, guncellendi } = await searchParams;
   const supabase = await createClient();
+  // The detail page must not wait for reservation maintenance.
+  // Fetch only the data needed to render the listing and viewer state.
   const [userResult, ilanResult] = await Promise.all([
     supabase.auth.getUser(),
     supabase
-    .from("listings")
-    .select(
-      "id, owner_id, title, description, category, condition, campus_or_district, location_type, district_id, neighborhood_id, university_id, campus_name, listing_type, quantity, created_at, story, images, status, profiles!listings_owner_id_fkey(username, campus_or_district, district_id, trust_score, given_count, received_count)"
-    )
-    .eq("id", id)
-    .maybeSingle(),
-    supabase.rpc("expire_stale_reservations"),
+      .from("listings")
+      .select(
+        "id, owner_id, title, description, category, condition, campus_or_district, location_type, district_id, neighborhood_id, university_id, campus_name, listing_type, quantity, created_at, story, images, status, profiles!listings_owner_id_fkey(username, campus_or_district, district_id, trust_score, given_count, received_count)"
+      )
+      .eq("id", id)
+      .maybeSingle(),
   ]);
   const { data: { user } } = userResult;
   const { data: yeniIlan, error: ilanHata } = ilanResult;
