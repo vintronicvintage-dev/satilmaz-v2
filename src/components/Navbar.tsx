@@ -23,10 +23,10 @@ export default async function Navbar() {
 
   return (
     <nav className="sticky top-0 z-30 border-b border-[#163829] bg-[#1B4332] text-white shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex w-full max-w-7xl min-w-0 items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6">
         {/* Sol: Logo ve Slogan */}
-        <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2D6A4F] text-emerald-200 shadow-inner">
+        <Link href="/" className="flex min-w-0 shrink items-center gap-2 sm:gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10 bg-[#2D6A4F] text-emerald-200 shadow-inner">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -42,7 +42,7 @@ export default async function Navbar() {
             </svg>
           </div>
           <div>
-            <span className="block text-xl font-bold leading-none tracking-tight text-white">
+            <span className="block whitespace-nowrap text-base font-bold leading-none tracking-tight text-white sm:text-xl">
               Satılmaz.com
             </span>
             <span className="mt-1 hidden text-[11px] text-emerald-100/80 sm:block">
@@ -102,7 +102,7 @@ export default async function Navbar() {
 
         {/* Sağ: Profil, Çıkış ve + İlan Ver */}
         {user ? (
-          <div className="flex items-center gap-2.5 sm:gap-3 text-sm">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2.5 md:gap-3 text-sm">
             <Link
               href="/taleplerim"
               className="flex h-9 w-9 items-center justify-center rounded-full text-emerald-100 transition hover:bg-[#2D6A4F] md:hidden"
@@ -115,7 +115,7 @@ export default async function Navbar() {
 
             <Link
               href={username ? `/profil/${username}` : "/taleplerim"}
-              className="flex items-center gap-2 rounded-full bg-[#245540] py-1 pl-1 pr-3 text-sm font-medium text-white transition hover:bg-[#2D6A4F]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#245540] p-1 text-sm font-medium text-white transition hover:bg-[#2D6A4F] sm:h-auto sm:w-auto sm:gap-2 sm:py-1 sm:pl-1 sm:pr-3"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-200 text-xs font-bold text-[#1B4332]">
                 {basHarf}
@@ -127,19 +127,21 @@ export default async function Navbar() {
 
             <Link
               href="/ilan-ekle"
-              className="flex items-center gap-1.5 rounded-xl bg-[#40916C] px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#52B788]"
+              className="flex h-9 shrink-0 items-center justify-center gap-1 rounded-xl bg-[#40916C] px-2 py-2 text-sm font-semibold leading-none text-white shadow-sm transition hover:bg-[#52B788] sm:gap-1.5 sm:px-3.5 whitespace-nowrap"
             >
               <span className="text-base leading-none">+</span>
-              <span>İlan Ver</span>
+              <span className="sm:hidden">İlan</span><span className="hidden sm:inline">İlan Ver</span>
             </Link>
 
             <form action={cikisYap}>
               <button
                 type="submit"
                 title="Çıkış Yap"
-                className="rounded-xl border border-emerald-700/80 bg-[#163829]/60 px-2.5 py-2 text-xs font-medium text-emerald-100 transition hover:bg-[#245540] hover:text-white"
+                aria-label="Çıkış Yap"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-700/80 bg-[#163829]/60 px-2 py-2 text-xs font-medium text-emerald-100 transition hover:bg-[#245540] hover:text-white sm:h-auto sm:w-auto sm:px-2.5"
               >
-                Çıkış
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 sm:hidden" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" /></svg>
+                <span className="hidden sm:inline">Çıkış</span>
               </button>
             </form>
           </div>
