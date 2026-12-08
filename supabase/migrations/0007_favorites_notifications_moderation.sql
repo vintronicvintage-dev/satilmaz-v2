@@ -40,9 +40,9 @@ drop policy if exists notifications_select_own on public.notifications;
 create policy notifications_select_own on public.notifications for select to authenticated using ((select auth.uid()) = user_id);
 drop policy if exists notifications_update_own on public.notifications;
 create policy notifications_update_own on public.notifications for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
-grant select, update on public.notifications to authenticated;
 revoke all on public.notifications from anon, authenticated;
-grant select, update on public.notifications to authenticated;
+grant select on public.notifications to authenticated;
+grant update (read_at) on public.notifications to authenticated;
 
 create table if not exists public.reports (
   id uuid primary key default gen_random_uuid(),
