@@ -92,7 +92,6 @@ export default async function AnaSayfa({
   const sayfaNo = Math.max(1, Number.parseInt(sayfa ?? "1", 10) || 1);
   const sayfaBoyutu = 16;
   const supabase = await createClient();
-  await supabase.rpc("expire_stale_reservations");
 
   let sorgu = supabase
     .from("listings")
@@ -130,7 +129,13 @@ export default async function AnaSayfa({
     if (temizQ) sorgu = sorgu.ilike("title", `%${temizQ}%`);
   }
 
-  let { data, count, error } = await sorgu;
+  // Run expiry maintenance alongside the listing query so it does not delay
+  // the first visible results.
+  const [sonuc] = await Promise.all([
+    sorgu,
+    supabase.rpc("expire_stale_reservations"),
+  ]);
+  let { data, count, error } = sonuc;
   if (error) {
     // 0004/0005 migration'ları henüz uygulanmadıysa mevcut sütunlarla yedek sorgu çalıştır
     let yedek = supabase
