@@ -85,6 +85,9 @@ export default async function Navbar() {
               </svg>
               Mesajlar &amp; Taleplerim
             </Link>
+            <Link href="/favorilerim" className="rounded-xl px-3.5 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white">Favoriler</Link>
+            <Link href="/bildirimler" className="rounded-xl px-3.5 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white">Bildirimler</Link>
+            {user.app_metadata?.role === "moderator" && <Link href="/moderasyon" className="rounded-xl px-3.5 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white">Moderasyon</Link>}
             <Link
               href={username ? `/profil/${username}` : "/taleplerim"}
               className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white"
@@ -103,6 +106,7 @@ export default async function Navbar() {
         {/* Sağ: Profil, Çıkış ve + İlan Ver */}
         {user ? (
           <div className="flex items-center gap-2.5 sm:gap-3 text-sm">
+            <Link href="/bildirimler" className="flex h-9 w-9 items-center justify-center rounded-full text-emerald-100 transition hover:bg-[#2D6A4F] md:hidden" title="Bildirimler">🔔</Link>
             <Link
               href="/taleplerim"
               className="flex h-9 w-9 items-center justify-center rounded-full text-emerald-100 transition hover:bg-[#2D6A4F] md:hidden"

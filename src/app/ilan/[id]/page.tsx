@@ -21,6 +21,7 @@ import IlanGaleri from "./IlanGaleri";
 import IlanDuzenleForm from "./IlanDuzenleForm";
 import { ilanGeriCek, talepKarar } from "./actions";
 import { ilceAdi } from "@/lib/location";
+import IlanToplulukIslemleri from "@/components/IlanToplulukIslemleri";
 
 type GelenTalep = {
   id: string;
@@ -69,6 +70,10 @@ export default async function IlanDetay({
   ) as typeof yeniIlan;
 
   if (!ilan) notFound();
+
+  const { data: favoriteRow } = user
+    ? await supabase.from("favorites").select("listing_id").eq("user_id", user.id).eq("listing_id", id).maybeSingle()
+    : { data: null };
 
   const sahip = ilan.profiles as unknown as {
     username: string;
@@ -193,6 +198,7 @@ export default async function IlanDetay({
             </h1>
           </div>
 
+          <IlanToplulukIslemleri listingId={id} ownerId={ilan.owner_id} currentUserId={user?.id ?? null} isFavorite={!!favoriteRow} />
           <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500">
             <span className="flex items-center gap-1">
               📍 {ilan.campus_or_district}
