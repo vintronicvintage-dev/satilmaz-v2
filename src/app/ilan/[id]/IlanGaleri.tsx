@@ -36,7 +36,8 @@ export default function IlanGaleri({
           alt={baslik}
           fill
           preload
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 42vw"
+          quality={75}
+          sizes="(max-width: 640px) 94vw, (max-width: 1024px) 48vw, 40vw"
           className="object-cover"
         />
         <span className={`absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-xs ${turRozetRenk}`}>
@@ -63,7 +64,15 @@ export default function IlanGaleri({
             aria-pressed={idx === aktifIndeks}
             className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-white transition ${idx === aktifIndeks ? "border-[#1B4332] ring-2 ring-[#1B4332]/20" : "border-[#E5E2D9] opacity-80 hover:opacity-100"}`}
           >
-            <Image src={g} alt="" fill sizes="(max-width: 640px) 20vw, 10vw" className="object-cover" />
+            <Image
+              src={g}
+              alt=""
+              fill
+              quality={45}
+              loading={idx === 0 ? "eager" : "lazy"}
+              sizes="(max-width: 640px) 18vw, 9vw"
+              className="object-cover"
+            />
           </button>
         ))}
       </div>
