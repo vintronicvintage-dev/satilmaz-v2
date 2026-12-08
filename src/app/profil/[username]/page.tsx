@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import IlanKarti, { type IlanOzet } from "@/components/IlanKarti";
 import { ilceAdi } from "@/lib/location";
+import KullaniciSikayetFormu from "@/components/KullaniciSikayetFormu";
 
 export default async function ProfilSayfasi({
   params,
@@ -10,6 +11,7 @@ export default async function ProfilSayfasi({
 }) {
   const { username } = await params;
   const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
 
   // E-posta / telefon gibi kişisel veriler seçilmez
   const { data: yeniProfil, error: profilHata } = await supabase
@@ -63,7 +65,7 @@ export default async function ProfilSayfasi({
   return (
     <main className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:py-8">
       <section className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
-        <h1 className="text-2xl font-bold">{profil.username}</h1>
+        <div className="flex flex-wrap items-center justify-between gap-2"><h1 className="text-2xl font-bold">{profil.username}</h1><KullaniciSikayetFormu targetUserId={profil.id} currentUserId={user?.id ?? null} /></div>
         <p className="text-sm text-gray-600">📍 {ilceAdi(profil.district_id) || profil.campus_or_district}</p>
         <div className="mt-4 grid grid-cols-3 gap-3 text-center">
           <div className="rounded-xl bg-emerald-50 p-3">
