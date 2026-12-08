@@ -87,6 +87,7 @@ export default async function Navbar() {
             </Link>
             <Link href="/favorilerim" className="rounded-xl px-3.5 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white">Favoriler</Link>
             <Link href="/bildirimler" className="rounded-xl px-3.5 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white">Bildirimler</Link>
+            {user.app_metadata?.role === "moderator" && <Link href="/moderasyon" className="rounded-xl px-3.5 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white">Moderasyon</Link>}
             <Link
               href={username ? `/profil/${username}` : "/taleplerim"}
               className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white"
