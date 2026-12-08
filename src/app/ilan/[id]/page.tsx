@@ -42,8 +42,8 @@ export default async function IlanDetay({
   const supabase = await createClient();
   // The detail page must not wait for reservation maintenance.
   // Fetch only the data needed to render the listing and viewer state.
-  const [userResult, ilanResult] = await Promise.all([
-    supabase.auth.getUser(),
+  const [claimsResult, ilanResult] = await Promise.all([
+    supabase.auth.getClaims(),
     supabase
       .from("listings")
       .select(
@@ -52,7 +52,9 @@ export default async function IlanDetay({
       .eq("id", id)
       .maybeSingle(),
   ]);
-  const { data: { user } } = userResult;
+  const claims = claimsResult.data?.claims;
+  const userId = typeof claims?.sub === "string" ? claims.sub : null;
+  const user = userId ? { id: userId } : null;
   const { data: yeniIlan, error: ilanHata } = ilanResult;
 
   const ilan = (
