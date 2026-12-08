@@ -158,3 +158,21 @@ create trigger notifications_new_trade_offer after insert on public.trade_offer_
 for each row execute function public.notify_trade_offer();
 
 notify pgrst, 'reload schema';
+
+
+create or replace function public.notify_trade_offer_decision() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare v_requester uuid; v_owner uuid; v_listing uuid; v_title text; v_recipient uuid; v_heading text;
+begin
+  if new.status is not distinct from old.status or new.status not in ('accepted','rejected','expired') then return new; end if;
+  select r.requester_id,l.owner_id,l.id,l.title into v_requester,v_owner,v_listing,v_title
+  from public.requests r join public.listings l on l.id=r.listing_id where r.id=new.request_id;
+  v_recipient := case when new.proposer_id=v_owner then v_requester else v_owner end;
+  v_heading := case new.status when 'accepted' then 'Takas teklifin kabul edildi' when 'rejected' then 'Takas teklifin reddedildi' else 'Takas teklifinin süresi doldu' end;
+  perform public.notify_user(v_recipient,new.proposer_id,'trade_offer_update',v_heading,
+    coalesce(v_title,'İlan') || ' için takas teklifinin durumu güncellendi.','/ilan/'||v_listing::text);
+  return new;
+end; $$;
+drop trigger if exists notifications_trade_offer_decision on public.trade_offer_versions;
+create trigger notifications_trade_offer_decision after update of status on public.trade_offer_versions
+for each row execute function public.notify_trade_offer_decision();
