@@ -129,12 +129,9 @@ export default async function AnaSayfa({
     if (temizQ) sorgu = sorgu.ilike("title", `%${temizQ}%`);
   }
 
-  // Run expiry maintenance alongside the listing query so it does not delay
-  // the first visible results.
-  const [sonuc] = await Promise.all([
-    sorgu,
-    supabase.rpc("expire_stale_reservations"),
-  ]);
+  // Keep reservation maintenance out of the public listing request.
+  // Waiting for the RPC here delayed the entire homepage response.
+  const sonuc = await sorgu;
   let { data, count, error } = sonuc;
   if (error) {
     // 0004/0005 migration'ları henüz uygulanmadıysa mevcut sütunlarla yedek sorgu çalıştır
@@ -365,7 +362,7 @@ export default async function AnaSayfa({
         {/* SAĞ ANA VİTRİN */}
         <div className="min-w-0 flex-1 space-y-5">
           {/* Yatay İkonlu Kategori Şeridi */}
-          <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-8">
+          <div className="scrollbar-none mx-0 flex max-w-full gap-2 overflow-x-auto px-0 pb-2 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-8">
             <Link
               href={filtreUrl({ kategori: undefined })}
               className={`flex min-w-[82px] shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 text-center text-xs transition sm:min-w-0 sm:shrink ${
