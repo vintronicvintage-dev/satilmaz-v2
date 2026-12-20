@@ -244,7 +244,7 @@ export default async function AnaSayfa({
         </Link>
         <Link href="/?tur=takas" className="group flex min-h-28 flex-col justify-between rounded-2xl border border-[#D9E5DC] bg-white p-3 shadow-xs transition hover:-translate-y-0.5 hover:border-[#74C69D] hover:shadow-sm sm:min-h-32 sm:p-4">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F5EC] text-xl text-[#17603F]" aria-hidden="true">⇄</span>
-          <span><span className="block text-sm font-bold text-[#174F36] sm:text-base">İlan &amp; Takas</span><span className="mt-0.5 hidden text-xs text-gray-500 sm:block">Paylaş, keşfet, takas et</span></span>
+          <span><span className="block text-sm font-bold text-[#174F36] sm:text-base">Ücretsiz &amp; Takas</span><span className="mt-0.5 hidden text-xs text-gray-500 sm:block">Ücretsiz ürünler ve takas ilanları</span></span>
         </Link>
         <Link href="/kampanyalar" className="group flex min-h-28 flex-col justify-between rounded-2xl border border-[#D9E5DC] bg-white p-3 shadow-xs transition hover:-translate-y-0.5 hover:border-[#74C69D] hover:shadow-sm sm:min-h-32 sm:p-4">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF4DF] text-xl text-[#9A6417]" aria-hidden="true">♡</span>
