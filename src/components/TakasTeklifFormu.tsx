@@ -26,7 +26,11 @@ export default function TakasTeklifFormu({
 
   function toggleListing(id: string, checked: boolean) {
     setSelectedIds((current) =>
-      checked ? [...current, id].slice(0, 10) : current.filter((item) => item !== id)
+      checked
+        ? current.length + (newItemTitle.trim().length >= 2 ? 1 : 0) < 10
+          ? [...current, id]
+          : current
+        : current.filter((item) => item !== id)
     );
   }
 
@@ -101,7 +105,7 @@ export default function TakasTeklifFormu({
       <textarea name="note" maxLength={500} rows={2} placeholder="Teklif notu (isteğe bağlı)" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
       {state.hata && <p role="alert" className="text-xs text-red-700">{state.hata}</p>}
       {state.bilgi && <p role="status" className="text-xs text-emerald-700">{state.bilgi}</p>}
-      <button disabled={pending || selectedCount < 1} className="w-full rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60">
+      <button disabled={pending || selectedCount < 1 || selectedCount > 10} className="w-full rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60">
         {pending ? "Gönderiliyor..." : buttonLabel}
       </button>
       <p className="text-[11px] leading-4 text-gray-500">Her iki taraf da teklifi kabul edip teslimatı doğruladığında takas tamamlanır. Para farkı veya nakit ödeme yoktur; teklifler 48 saat geçerlidir.</p>
