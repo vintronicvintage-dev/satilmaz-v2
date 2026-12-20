@@ -18,7 +18,7 @@ export default function HaftalikOylama() {
       <div>
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2D8A5F]">Topluluk kararı</p>
         <h2 className="mt-2 text-2xl font-extrabold text-[#1C2520]">Gelecek haftanın temasını seç</h2>
-        <p className="mt-2 text-sm leading-6 text-gray-600">Bir sonraki hafta Satılmaz'da hangi ürün ve paylaşım türünü öne çıkaralım? Bir seçenek belirle.</p>
+        <p className="mt-2 text-sm leading-6 text-gray-600">Bir sonraki hafta Satılmaz&apos;da hangi ürün ve paylaşım türünü öne çıkaralım? Bir seçenek belirle.</p>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {secenekler.map((item) => {

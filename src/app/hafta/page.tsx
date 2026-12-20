@@ -1,9 +1,10 @@
+import Link from "next/link";
 import HaftalikOylama from "@/components/HaftalikOylama";
 
 export default function HaftaPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <a href="/" className="text-sm font-semibold text-[#17603F] hover:underline">← Ana sayfaya dön</a>
+      <Link href="/" className="text-sm font-semibold text-[#17603F] hover:underline">← Ana sayfaya dön</Link>
 
       <section className="mt-5 rounded-3xl bg-gradient-to-br from-[#2D8A5F] via-[#1B6B48] to-[#124A35] p-6 text-white sm:p-9">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-100">Satılmaz · Haftalık etkinlik</p>

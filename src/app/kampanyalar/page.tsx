@@ -1,27 +1,35 @@
+import Link from "next/link";
+import ToplulukEtkiPaneli from "@/components/ToplulukEtkiPaneli";
+
 export default function KampanyalarPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <a href="/" className="text-sm font-semibold text-[#17603F] hover:underline">← Ana sayfaya dön</a>
-      <div className="mt-5 rounded-3xl border border-[#E9D8B8] bg-gradient-to-br from-[#FFF8EA] to-white p-6 sm:p-9">
-        <span className="inline-flex rounded-full bg-[#F7E8C9] px-3 py-1.5 text-xs font-bold text-[#80551A]">PİLOT · GÖSTERİM AMAÇLI</span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#174F36] sm:text-4xl">Ortak kampanyalar</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-600">Topluluk olarak desteklemek istediğimiz fikirleri burada keşfedebiliriz. Bu deneme alanında gerçek bağış, para toplama veya ödeme işlemi yapılmaz.</p>
+      <Link href="/" className="text-sm font-semibold text-[#17603F] hover:underline">← Ana sayfaya dön</Link>
+      <div className="mt-5 rounded-3xl border border-[#D9E5DC] bg-gradient-to-br from-[#F1F8F2] to-white p-6 sm:p-9">
+        <span className="inline-flex rounded-full bg-[#E2F1E5] px-3 py-1.5 text-xs font-bold text-[#245D3D]">TOPLULUK ETKİSİ</span>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#174F36] sm:text-4xl">Ücretsiz &amp; Takas İstatistikleri</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-600">Satılmaz&apos;da kullanılabilir eşyalar yeniden dolaşıma giriyor. Ücretsiz verilen ürünleri ve tamamlanan takasları gerçek teslimat kayıtlarından takip ediyoruz.</p>
       </div>
-      <section className="mt-7">
-        <h2 className="text-xl font-bold text-[#1C2520]">Örnek kampanya fikri</h2>
-        <article className="mt-3 overflow-hidden rounded-2xl border border-[#D9E5DC] bg-white shadow-xs">
-          <div className="bg-[#E8F5EC] p-6">
-            <span className="text-3xl" aria-hidden="true">📚</span>
-            <h3 className="mt-3 text-xl font-bold text-[#174F36]">Bir okul için kitap paylaşımı</h3>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-700">Kullanılabilir durumdaki kitapları bir araya getirerek ihtiyaç duyan bir okulun kütüphanesine ulaştırma fikri.</p>
-          </div>
-          <div className="grid gap-4 p-5 sm:grid-cols-2">
-            <div><p className="text-xs text-gray-500">Durum</p><p className="mt-1 font-semibold text-[#80551A]">Örnek fikir · İnceleme bekliyor</p></div>
-            <div><p className="text-xs text-gray-500">Destek türü</p><p className="mt-1 font-semibold text-[#174F36]">İlgi ve fikir bildirimi</p></div>
-          </div>
-        </article>
+
+      <div className="mt-6">
+        <ToplulukEtkiPaneli />
+      </div>
+
+      <section className="mt-7 rounded-2xl border border-[#D9E5DC] bg-white p-5">
+        <h2 className="text-lg font-bold text-[#174F36]">Bu sayılar ne anlatıyor?</h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <article className="rounded-xl bg-[#F4F8F3] p-4">
+            <span className="text-2xl" aria-hidden="true">🎁</span>
+            <h3 className="mt-2 font-bold text-[#174F36]">Ücretsiz paylaşım</h3>
+            <p className="mt-1 text-sm leading-6 text-gray-600">Bir ürün ihtiyaç sahibine ulaşıp teslimat onaylandığında tamamlanmış paylaşım sayılır.</p>
+          </article>
+          <article className="rounded-xl bg-[#F4F8F3] p-4">
+            <span className="text-2xl" aria-hidden="true">⇄</span>
+            <h3 className="mt-2 font-bold text-[#174F36]">Takas</h3>
+            <p className="mt-1 text-sm leading-6 text-gray-600">Taraflar takası kabul edip teslimatı doğruladığında tamamlanmış takas olarak sayılır.</p>
+          </article>
+        </div>
       </section>
-      <p className="mt-5 rounded-xl border border-[#E9D8B8] bg-[#FFF8EA] p-4 text-sm leading-6 text-[#6F4B18]">Not: Gerçek kampanyalar ancak doğrulama, yasal gereklilikler ve şeffaf raporlama süreçleri hazır olduğunda açılacaktır.</p>
     </main>
   );
 }

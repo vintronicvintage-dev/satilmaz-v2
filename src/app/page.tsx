@@ -4,6 +4,7 @@ import IlanKarti, { type IlanOzet } from "@/components/IlanKarti";
 import { KATEGORILER } from "@/lib/ilan";
 import KonumFiltreFormu from "@/components/KonumFiltreFormu";
 import { ISTANBUL_UNIVERSITELERI, ilceAdi, mahalleAdi, type KonumTuru } from "@/lib/location";
+import ToplulukEtkiPaneli from "@/components/ToplulukEtkiPaneli";
 
 function KategoriIkon({ deger }: { deger: string }) {
   switch (deger) {
@@ -236,6 +237,8 @@ export default async function AnaSayfa({
         </div>
       </section>
 
+      <ToplulukEtkiPaneli />
+
       {/* Topluluk kısayolları */}
       <section aria-label="Topluluk kısayolları" className="mb-5 grid grid-cols-3 gap-2.5 sm:mb-6 sm:gap-3">
         <Link href="/hafta" className="group flex min-h-28 flex-col justify-between rounded-2xl border border-[#D9E5DC] bg-white p-3 shadow-xs transition hover:-translate-y-0.5 hover:border-[#74C69D] hover:shadow-sm sm:min-h-32 sm:p-4">
@@ -248,7 +251,7 @@ export default async function AnaSayfa({
         </Link>
         <Link href="/kampanyalar" className="group flex min-h-28 flex-col justify-between rounded-2xl border border-[#D9E5DC] bg-white p-3 shadow-xs transition hover:-translate-y-0.5 hover:border-[#74C69D] hover:shadow-sm sm:min-h-32 sm:p-4">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF4DF] text-xl text-[#9A6417]" aria-hidden="true">♡</span>
-          <span><span className="block text-sm font-bold text-[#174F36] sm:text-base">Kampanyalar</span><span className="mt-0.5 hidden text-xs text-gray-500 sm:block">Topluluk fikirleri · Pilot</span></span>
+          <span><span className="block text-sm font-bold text-[#174F36] sm:text-base">Ücretsiz &amp; Takas</span><span className="mt-0.5 hidden text-xs text-gray-500 sm:block">Topluluk etkisi ve istatistikler</span></span>
         </Link>
       </section>
 
