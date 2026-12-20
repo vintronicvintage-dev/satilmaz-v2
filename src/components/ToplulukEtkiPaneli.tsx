@@ -49,8 +49,8 @@ export default async function ToplulukEtkiPaneli() {
       <div className="grid grid-cols-2 gap-px bg-[#E5E2D9] sm:grid-cols-4">
         {[
           { label: "Toplam üye", value: stats.members, icon: "👥" },
-          { label: "Son 30 günde aktif", value: stats.active_users_30d, icon: "🌱" },
-          { label: "Ücretsiz paylaşım", value: stats.free_shares, icon: "🎁" },
+          { label: "Son 30 günde giriş yapan", value: stats.active_users_30d, icon: "🌱" },
+          { label: "Tamamlanan ücretsiz paylaşım", value: stats.free_shares, icon: "🎁" },
           { label: "Tamamlanan takas", value: stats.completed_trades, icon: "⇄" },
         ].map((item) => (
           <div key={item.label} className="bg-white px-3 py-4 sm:px-4">
