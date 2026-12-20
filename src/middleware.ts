@@ -27,14 +27,18 @@ export async function middleware(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
 
-  // Supabase must be able to exchange the recovery code before auth is required.
+  // Supabase must exchange recovery codes before authentication is required.
   if (path === "/auth/callback") return response;
+
+  // Password recovery pages must be reachable without an active session.
+  const passwordRecoveryPath =
+    path === "/parolami-unuttum" || path === "/sifre-yenile";
 
   // Public pages perform their own user lookup when needed; skip this extra
   // network round-trip for listing/category navigation.
   const publicPath =
     path === "/" || path.startsWith("/ilan/") || path.startsWith("/profil/");
-  if (publicPath) return response;
+  if (publicPath || passwordRecoveryPath) return response;
 
   const {
     data: { user },
