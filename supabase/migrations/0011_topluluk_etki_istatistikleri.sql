@@ -1,12 +1,43 @@
 -- 0011: Public-safe aggregate community impact statistics.
--- Exposes counts only; no personal or transaction-level data is returned.
+-- Only aggregate counters are exposed; no personal or transaction-level data is returned.
 
-create or replace function public.get_community_impact_stats()
+alter table public.requests
+  add column if not exists completed_at timestamptz;
+
+-- Existing completed records have no completion timestamp. Use request creation
+-- time as a one-time historical approximation; new completions are timestamped exactly.
+update public.requests
+set completed_at = created_at
+where status = 'tamamlandi' and completed_at is null;
+
+create or replace function public.set_request_completed_at()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.status = 'tamamlandi' and old.status is distinct from new.status then
+    new.completed_at := now();
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists requests_set_completed_at on public.requests;
+create trigger requests_set_completed_at
+before update of status on public.requests
+for each row execute function public.set_request_completed_at();
+
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to anon, authenticated;
+
+create or replace function private.get_community_impact_stats_internal()
 returns jsonb
 language sql
 stable
 security definer
-set search_path = public, auth
+set search_path = ''
 as $$
   with monthly as (
     select
@@ -20,8 +51,8 @@ as $$
     ) as m(month_start)
     left join public.requests r
       on r.status = 'tamamlandi'
-     and r.created_at >= m.month_start
-     and r.created_at < m.month_start + interval '1 month'
+     and coalesce(r.completed_at, r.created_at) >= m.month_start
+     and coalesce(r.completed_at, r.created_at) < m.month_start + interval '1 month'
     left join public.listings l on l.id = r.listing_id
     group by m.month_start
     order by m.month_start
@@ -50,6 +81,21 @@ as $$
     )
   )
   from totals;
+$$;
+
+revoke all on function private.get_community_impact_stats_internal() from public;
+grant execute on function private.get_community_impact_stats_internal() to anon, authenticated;
+
+-- PostgREST exposes only this invoker wrapper in public; the privileged
+-- aggregate implementation remains in the non-exposed private schema.
+create or replace function public.get_community_impact_stats()
+returns jsonb
+language sql
+stable
+security invoker
+set search_path = ''
+as $$
+  select private.get_community_impact_stats_internal();
 $$;
 
 revoke all on function public.get_community_impact_stats() from public;
