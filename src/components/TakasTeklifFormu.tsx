@@ -39,13 +39,13 @@ export default function TakasTeklifFormu({
     () => ownListings.filter((item) => selectedIds.includes(item.id)),
     [ownListings, selectedIds]
   );
-  const customReady = newItemTitle.trim().length >= 2;
+  const customReady = showCustomItem && newItemTitle.trim().length >= 2;
   const selectedCount = selectedIds.length + (customReady ? 1 : 0);
   const progress = Math.min(100, (selectedCount / 3) * 100);
 
   function toggleListing(id: string, checked: boolean) {
     setSelectedIds((current) => {
-      if (checked) return current.length < 10 ? [...current, id] : current;
+      if (checked) return current.length + (showCustomItem && newItemTitle.trim().length >= 2 ? 1 : 0) < 10 ? [...current, id] : current;
       return current.filter((item) => item !== id);
     });
   }
