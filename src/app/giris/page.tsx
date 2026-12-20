@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import Link from "next/link";
 import { girisYap, kayitOl, type FormState } from "./actions";
 import KonumSecici from "@/components/KonumSecici";
 import { konumEtiketi, type KonumSecimi } from "@/lib/location";
@@ -78,6 +79,13 @@ export default function GirisSayfasi() {
             {bekliyor ? "Bekleyin..." : mod === "giris" ? "Giriş Yap" : "Kayıt Ol"}
           </button>
         </form>
+        {mod === "giris" && (
+          <div className="mt-3 text-right">
+            <Link href="/parolami-unuttum" className="text-sm font-medium text-emerald-700 hover:underline">
+              Parolamı Unuttum
+            </Link>
+          </div>
+        )}
         <p className="mt-4 text-xs text-gray-500">
           E-posta adresin hiçbir yerde herkese açık gösterilmez.
         </p>
