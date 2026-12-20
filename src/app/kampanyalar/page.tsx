@@ -1,7 +1,7 @@
 export default function KampanyalarPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <a href="/" className="text-sm font-semibold text-[#17603F] hover:underline">← Ana sayfaya dön</a>
+      <Link href="/" className="text-sm font-semibold text-[#17603F] hover:underline">← Ana sayfaya dön</Link>
       <div className="mt-5 rounded-3xl border border-[#E9D8B8] bg-gradient-to-br from-[#FFF8EA] to-white p-6 sm:p-9">
         <span className="inline-flex rounded-full bg-[#F7E8C9] px-3 py-1.5 text-xs font-bold text-[#80551A]">PİLOT · GÖSTERİM AMAÇLI</span>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#174F36] sm:text-4xl">Ortak kampanyalar</h1>
