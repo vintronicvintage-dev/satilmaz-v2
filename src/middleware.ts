@@ -27,6 +27,9 @@ export async function middleware(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
 
+  // Supabase must be able to exchange the recovery code before auth is required.
+  if (path === "/auth/callback") return response;
+
   // Public pages perform their own user lookup when needed; skip this extra
   // network round-trip for listing/category navigation.
   const publicPath =
