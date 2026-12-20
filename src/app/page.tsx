@@ -236,6 +236,22 @@ export default async function AnaSayfa({
         </div>
       </section>
 
+      {/* Topluluk kısayolları */}
+      <section aria-label="Topluluk kısayolları" className="mb-5 grid grid-cols-3 gap-2.5 sm:mb-6 sm:gap-3">
+        <Link href="/hafta" className="group flex min-h-28 flex-col justify-between rounded-2xl border border-[#D9E5DC] bg-white p-3 shadow-xs transition hover:-translate-y-0.5 hover:border-[#74C69D] hover:shadow-sm sm:min-h-32 sm:p-4">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F5EC] text-xl text-[#17603F]" aria-hidden="true">✦</span>
+          <span><span className="block text-sm font-bold text-[#174F36] sm:text-base">Hafta</span><span className="mt-0.5 hidden text-xs text-gray-500 sm:block">Tema ve topluluk oylaması</span></span>
+        </Link>
+        <Link href="/?tur=takas" className="group flex min-h-28 flex-col justify-between rounded-2xl border border-[#D9E5DC] bg-white p-3 shadow-xs transition hover:-translate-y-0.5 hover:border-[#74C69D] hover:shadow-sm sm:min-h-32 sm:p-4">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F5EC] text-xl text-[#17603F]" aria-hidden="true">⇄</span>
+          <span><span className="block text-sm font-bold text-[#174F36] sm:text-base">İlan &amp; Takas</span><span className="mt-0.5 hidden text-xs text-gray-500 sm:block">Paylaş, keşfet, takas et</span></span>
+        </Link>
+        <Link href="/kampanyalar" className="group flex min-h-28 flex-col justify-between rounded-2xl border border-[#D9E5DC] bg-white p-3 shadow-xs transition hover:-translate-y-0.5 hover:border-[#74C69D] hover:shadow-sm sm:min-h-32 sm:p-4">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF4DF] text-xl text-[#9A6417]" aria-hidden="true">♡</span>
+          <span><span className="block text-sm font-bold text-[#174F36] sm:text-base">Kampanyalar</span><span className="mt-0.5 hidden text-xs text-gray-500 sm:block">Topluluk fikirleri · Pilot</span></span>
+        </Link>
+      </section>
+
       <details className="mb-5 rounded-2xl border border-[#D9E5DC] bg-white p-4 shadow-xs lg:hidden">
         <summary className="cursor-pointer list-none font-bold text-[#174F36] marker:hidden">Filtreler <span className="float-right text-sm font-medium text-gray-500">Aç / Kapat</span></summary>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
