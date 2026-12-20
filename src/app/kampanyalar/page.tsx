@@ -8,7 +8,7 @@ export default function KampanyalarPage() {
       <div className="mt-5 rounded-3xl border border-[#D9E5DC] bg-gradient-to-br from-[#F1F8F2] to-white p-6 sm:p-9">
         <span className="inline-flex rounded-full bg-[#E2F1E5] px-3 py-1.5 text-xs font-bold text-[#245D3D]">TOPLULUK ETKİSİ</span>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#174F36] sm:text-4xl">Ücretsiz &amp; Takas İstatistikleri</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-600">Satılmaz'da kullanılabilir eşyalar yeniden dolaşıma giriyor. Ücretsiz verilen ürünleri ve tamamlanan takasları gerçek teslimat kayıtlarından takip ediyoruz.</p>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-600">Satılmaz&apos;da kullanılabilir eşyalar yeniden dolaşıma giriyor. Ücretsiz verilen ürünleri ve tamamlanan takasları gerçek teslimat kayıtlarından takip ediyoruz.</p>
       </div>
 
       <div className="mt-6">
