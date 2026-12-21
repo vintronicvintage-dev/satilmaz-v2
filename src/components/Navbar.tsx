@@ -4,16 +4,18 @@ import { cikisYap } from "@/app/giris/actions";
 
 export default async function Navbar() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Verify the signed JWT locally; middleware performs the authoritative user check
+  // on protected routes. This avoids a second Auth network round-trip per page.
+  const { data: { claims } } = await supabase.auth.getClaims();
+  const userId = claims?.sub;
+  const isModerator = claims?.app_metadata?.role === "moderator";
 
   let username: string | null = null;
-  if (user) {
+  if (userId) {
     const { data } = await supabase
       .from("profiles")
       .select("username")
-      .eq("id", user.id)
+      .eq("id", userId)
       .maybeSingle();
     username = data?.username ?? null;
   }
@@ -52,7 +54,7 @@ export default async function Navbar() {
         </Link>
 
         {/* Orta: Navigasyon Bağlantıları */}
-        {user && (
+        {userId && (
           <div className="hidden items-center gap-1 md:flex">
             <Link
               href="/"
@@ -97,7 +99,7 @@ export default async function Navbar() {
             >
               Bildirimler
             </Link>
-            {user.app_metadata?.role === "moderator" && (
+            {isModerator && (
               <Link
                 href="/moderasyon"
                 className="rounded-xl px-3 py-2 text-sm font-medium text-emerald-100 transition hover:bg-[#2D6A4F]/60 hover:text-white"
@@ -121,7 +123,7 @@ export default async function Navbar() {
         )}
 
         {/* Sağ: Profil, Çıkış ve + İlan Ver */}
-        {user ? (
+        {userId ? (
           <div className="flex shrink-0 items-center gap-1 sm:gap-2.5 md:gap-3 text-sm">
             <Link
               href="/bildirimler"
