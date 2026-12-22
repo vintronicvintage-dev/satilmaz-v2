@@ -4,19 +4,23 @@ import { cikisYap } from "@/app/giris/actions";
 
 export default async function Navbar() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Verify the session token locally where possible; the navbar only
+  // needs the user ID, not a fresh Auth user record.
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const userId = typeof claimsData?.claims?.sub === "string"
+    ? claimsData.claims.sub
+    : null;
 
   let username: string | null = null;
-  if (user) {
+  if (userId) {
     const { data } = await supabase
       .from("profiles")
       .select("username")
-      .eq("id", user.id)
+      .eq("id", userId)
       .maybeSingle();
     username = data?.username ?? null;
   }
+  const user = userId ? { id: userId } : null;
 
   const gorunenAd = username ?? "kullanıcı";
   const basHarf = gorunenAd.charAt(0).toUpperCase();

@@ -17,7 +17,7 @@ export type IlanOzet = {
   profiles: { username: string; trust_score: number | null } | null;
 };
 
-export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
+export default function IlanKarti({ ilan, priority = false }: { ilan: IlanOzet; priority?: boolean }) {
   const tur = ilanTuruBilgisi(ilan.listing_type);
   const kullanici = ilan.profiles?.username;
   const basHarf = (kullanici ?? "K").charAt(0).toUpperCase();
@@ -31,7 +31,11 @@ export default function IlanKarti({ ilan }: { ilan: IlanOzet }) {
             src={ilkGorsel(ilan.images)}
             alt={ilan.title}
             fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw"
+            quality={70}
+            priority={priority}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+            sizes="(max-width: 640px) 46vw, (max-width: 1280px) 30vw, 25vw"
             className="object-cover transition duration-300 group-hover:scale-105"
           />
         </Link>
